@@ -1,0 +1,156 @@
+# SONG FILE: Chaar Kadam (PK). All times are seconds in the video (song time minus 103.60)
+# (The song's words are not included: capital words like LANAB are filler of the same length, so sizes and times stay true.)
+exec(open('stage.py').read()); exec(open('worlds.py').read()); exec(open('fly.py').read()); exec(open('worlds8.py').read()); exec(open('worlds9.py').read()); exec(open('fx.py').read()); exec(open('worlds10.py').read()); exec(open('worlds11.py').read())
+# 1. LENGTH, BEAT, CHANGES
+start(1038,.639,.38,[0,4.95,244/30,10.62,474/30,553/30,24.42,27.7],[(0,1.2),(4.7,1.2),(5.4,0),(24.4,0),(24.75,2.4),(27.3,2.4),(27.7,0),(60,0)],
+      styles=[('grow','rise'),('cut','cut'),('rise','grow'),('cut','cut'),('cut','cut'),('slide','rise'),('rise','rise')])
+YB=cy(10); YE=cy(27.8); Yd=cy(2.5)
+LEAP=[(27.78,28.12,9,-5),(28.45,28.79,10,-5),(28.98,29.33,10,-5),(29.70,30.24,13,-6)]                     # from, landing, metres forward, metres down
+_w=[tuple(w.oi) for w in WD]
+for i in range(len(_y)): _y[i]+=sum(d*sm(i/240,a,b) for a,b,d,_ in LEAP)
+ZB=lambda t:sum(z*sm(t,a,b) for a,b,_,z in LEAP)
+ZP=lambda t:ZB(t)+sum(1.5*4*u*(1-u) for a,b,_,_z in LEAP for u in [min(1,max(0,(t-a)/(b-a)))])
+ISL=[(YE,0)]
+for a,b,d,z in LEAP: ISL.append((ISL[-1][0]+d,ISL[-1][1]+z))
+GX=.95
+# 2. WORLDS
+WD[1].q=.6; WD[2].q=.5; WD[3].q=.5; WD[6].q=.55; WD[7].q=.4
+SUN=V3((PX+3,Yd-100,50))
+GL={'gloomA':glowmat('gloomA','#7f95c8'),'gloomB':glowmat('gloomB','#6a80b6'),'gloomC':glowmat('gloomC','#586ca2'),'void':glowmat('void','#020206'),'gred':glowmat('gred','#c8243a')}
+dhoop(WD[0],Yd,tuple(SUN)); chaanv(WD[1],YB,5.42); andhera(WD[2],YB); falak(WD[3],YB,10.85); udaasi(WD[4],YB,GX); latife(WD[5],YB,21.49); sargam(WD[6],YB,YE); kadam4(WD[7],ISL,[q[1] for q in LEAP])
+carpet(10.66,T[4]); I0=int(YB)
+HO=V3((HOLE[0]+.5,I0+HOLE[1]+1.0,3.0)); patch(HO+V3((0,.02,0)),(3,.04,4),GL['void'],T[1]+.4,T[2])                 # black hollow in the tree
+patch((PX,I0+17.0,2.5),(6,.04,6),GL['void'],T[2],T[2]+.9)
+for sg in (-1,1):                                                                                                 # the end of the hollow log opens like an eye
+    o=cubes([((0,0,0),(4.4,.1,2.6))],GL['void'],None,'lid'); show(o,T[2],T[2]+.5); o.visible_shadow=False
+    for t,z in ((T[2],1.29),(T[2]+.02,1.29),(T[2]+.17,3.9)): o.location=(PX,I0+10.2,2.5+sg*z); o.keyframe_insert('location',frame=t*FPS)
+# 3. SKY
+sky([('#ffd9a0','#3f9fd8','#ffd9a0',4.6,(.35,-.55,.62),.0034,150,'#fff0e0','#c89a7c','#ffc878',170),
+ ('#ffd8e8','#4fb0ee','#ffe8b8',3.6,(-.35,.45,.75),.0022,70,'#fff0e2','#a878a0','#fff0a8',150),
+ ('#4a3a90','#0e0a2c','#9aa8ff',1.2,(-.5,.35,.7),.0095,110,'#ffd8b0','#46488a','#8af0ff',230),
+ ('#8a6ad8','#141a58','#ffe2c0',1.7,(.25,.7,.55),.0014,130,'#fff0e6','#6a66b8','#ffd8a0',210),
+ ('#6e8cc8','#2c4688','#cfe0ff',1.6,(.4,.5,.75),.0045,105,'#fff0e4','#6880b8','#ffcf90',190),
+ ('#ffc4dc','#58b0f4','#fff0d8',2.6,(-.35,.65,.6),.0020,130,'#fff2e8','#b08cb0','#ffd8a0',170),
+ ('#ffc09a','#6a68cc','#ffd49c',3.4,(-.55,.45,.5),.0022,130,'#fff0e4','#a090c8','#ffc080',180),
+ ('#b07adc','#171a5c','#ffe4cc',2.0,(-.35,.55,.6),.0012,130,'#fff0e4','#7672c0','#ffd0a0',210)])
+# 4. PEOPLE
+cast(['dhoop','chaanv','raat','falak','udaas','joker','sargam','kadam'])
+BO=[(0,(-.5,0)),(8.12,(-.5,0)),(8.13,(-.30,0)),(10.7,(-.30,0)),(11.2,(-.5,0)),(15.79,(-.5,0)),(15.8,(-4.6,.55)),(16.1,(-4.4,.55)),(17.35,(-.05,.45)),(18.42,(-.05,.45)),(18.43,(-.75,0)),(24.4,(-.75,0)),(24.8,(-.5,0)),(60,(-.5,0))]
+GO=[(0,(.5,0)),(8.12,(.5,0)),(8.13,(.26,.06)),(10.7,(.26,.06)),(11.2,(.5,0)),(15.79,(.5,0)),(15.8,(GX,.02)),(18.42,(GX,.02)),(18.43,(.75,0)),(24.4,(.75,0)),(24.8,(.5,0)),(60,(.5,0))]
+BY=[(0,180),(8.12,180),(8.13,186),(10.7,186),(11.2,180),(12.2,180),(12.8,138),(14.2,138),(14.8,35),(15.79,35),(15.8,92),(17.1,92),(17.5,165),(18.42,165),(18.43,180),(60,180)]
+GY=[(0,180),(5.7,180),(7.3,900),(8.12,900),(8.13,870),(10.7,870),(11.2,900),(12.2,900),(12.8,945),(14.2,945),(14.8,1040),(15.79,1040),(15.8,900),(60,900)]
+def WIND(t): return pk([(0,.3),(5,.4),(8.1,.25),(10.6,.6),(12.5,.9),(15.8,.25),(24.4,.4),(27.6,.9),(31,.5),(99,.5)],t)
+bt=lambda t:sin(beat(t)*pi)
+ov('girl',.6,3.2,.35,lambda t:dict(armL=(-118,-22,0),elbL=(-58,0,0),head=(-4,0,4*sin(t*2))))                                    # hand over her eyes
+ov('boy',1.6,3.2,.35,lambda t:dict(armR=(-112,24,0),elbR=(-72+10*sin(t*7),0,0),head=(6,0,-6)))                                  # wipes his face
+ov('girl',3.45,4.8,.3,lambda t:dict(armL=(-120,-24,0),elbL=(-60,0,0),armR=(-30,-30,0),elbR=(-50,0,0),head=(-10,0,-34),body=(8,0,-10)))
+ov('boy',3.45,4.8,.3,lambda t:dict(armR=(0,-128,0),elbR=(-20,0,0),head=(-8,0,30),body=(4,0,12)))                                # hand up against the sun
+ov('boy',5.2,6.9,.28,lambda t:dict(armL=(lerp(-30,-168,sm(t,5.2,5.55)),lerp(10,40,sm(t,5.6,6.6)),0),armR=(lerp(-30,-168,sm(t,5.2,5.55)),-lerp(10,40,sm(t,5.6,6.6)),0),elbL=(-8,0,0),elbR=(-8,0,0),head=(-20,0,0),body=(-5,0,0)))
+ov('girl',5.6,7.4,.3,lambda t:dict(armL=(-20,104,0),armR=(-20,-104,0),elbL=(-14,0,0),elbR=(-14,0,0),head=(-22,0,0),hipz=.05*abs(sin(t*6))))
+ov('boy',7.2,8.1,.2,lambda t:dict(armL=(-60,16,0),elbL=(-30,0,0),head=(-4,0,20)))
+ov('boy',8.13,10.5,.02,lambda t:dict(armR=(-104+3*sin(t*3),-16,0),elbR=(-24,0,0),armL=(-30,-24,0),elbL=(-60,0,0),head=(-4,0,24*sin(t*1.9)),body=(2,0,0)))      # lifts the lantern, looks round
+ov('girl',8.13,10.5,.02,lambda t:dict(armR=(-62,24,0),armL=(-58,-24,0),elbR=(-84,0,0),elbL=(-84,0,0),head=(6+2*sin(t*22),0,16*sin(t*2.6+1)),body=(9+.8*sin(t*24),0,-4),legL=(-6,0,0),legR=(4,0,0)))   # holds on, shivers
+ov('boy',10.75,12.3,.4,lambda t:dict(armL=(-8,72+8*sin(t*5),0),armR=(-8,-72-8*sin(t*5+1),0),head=(-26,0,0),legL=(-6,6,0),legR=(6,-6,0)))
+ov('girl',10.75,12.3,.4,lambda t:dict(armL=(-8,78+8*sin(t*5+2),0),armR=(-8,-78-8*sin(t*5),0),head=(-26,0,0)))
+ov('boy',12.6,14.3,.3,lambda t:dict(armR=(-142+22*sm(t,13.7,14.0)*sin(t*8),-6,0),elbR=(-10,0,0),head=(-20,0,0)))                 # hangs the lights on the moon
+ov('girl',12.8,14.3,.35,lambda t:dict(armL=(-60,-22,0),armR=(-60,22,0),elbL=(-98,0,16),elbR=(-98,0,-16),head=(-20,0,0)))
+act_heart('girl',14.6,15.8); ov('boy',14.6,15.8,.3,lambda t:dict(armR=(0,-150,0),elbR=(-12,0,0),armL=(-20,20,0),head=(-8,0,-8+4*sin(t*3))))
+wk=lambda t:dict(legL=(-30*sin(t*10),0,0),legR=(30*sin(t*10),0,0),kneL=(14+14*cos(t*10),0,0),kneR=(14-14*cos(t*10),0,0),armL=(20*sin(t*10),6,0))
+ov('boy',15.8,17.35,.1,wk); ov('boy',15.8,18.42,.01,lambda t:{**(wk(t) if t<17.3 else {}),'armR':(-122,-4-24*sm(t,17.1,17.6),0),'elbR':(-34,0,0),'head':(8*sm(t,17.2,17.6),0,-16*sm(t,17.2,17.6))})
+ov('girl',15.8,18.42,.01,lambda t:dict(legL=(-84,5,0),legR=(-84,-5,0),kneL=(80,0,0),kneR=(80,0,0),hipz=-.10,body=(lerp(22,4,sm(t,17.3,17.7)),0,0),armL=(-44,-8,0),armR=(-44,8,0),elbL=(-62,0,0),elbR=(-62,0,0),head=(lerp(24,-16,sm(t,17.3,17.7)),0,lerp(4*sin(t*2),26,sm(t,17.3,17.7)))))
+jg=lambda t:dict(armL=(-46+16*sin(t*13),12,0),armR=(-46-16*sin(t*13),-12,0),elbL=(-62,0,0),elbR=(-62,0,0),head=(-14,8*sin(t*4),10*sin(t*3)),body=(0,5*bt(t),0),hipz=.03*abs(bt(t)))
+ov('boy',18.43,21.4,.02,jg)
+ov('girl',18.43,19.4,.02,lambda t:dict(head=(2,0,-16),armL=(-14,8,0),armR=(-14,-8,0)))
+ov('girl',19.3,21.4,.25,lambda t:dict(armL=(-62,-12+10*sin(t*20),0),armR=(-62,12-10*sin(t*20),0),elbL=(-66,0,0),elbR=(-66,0,0),head=(-12+5*sin(t*12),6*bt(t),-14),body=(-3+4*sin(t*12),0,0),hipz=.04*abs(sin(t*12))))
+act_groove(21.5,24.2)
+for who,s_,sg in (('boy','L',1),('girl','R',-1)):
+    ov(who,24.5,27.55,.25,lambda t,s_=s_,sg=sg,o=('R' if s_=='L' else 'L'):{'arm'+s_:(-6+14*bt(t),24*sg,0),'elb'+s_:(-10,0,0),'arm'+o:(-10,-(70+36*bt(t))*sg,0),'elb'+o:(-24,0,0),'hipz':.13*abs(sin(beat(t)*pi)),'head':(-6,9*bt(t),5*bt(t)),'body':(0,5*bt(t),0)})
+def leap(who):
+    sg=1 if who=='boy' else -1; a,b=('L','R') if who=='boy' else ('R','L')
+    def f(t):
+        for (t0,t1,_,_z) in LEAP:
+            if t0-.12<t<t1+.22:
+                if t<t0: return dict(legL=(-34,0,0),legR=(-34,0,0),kneL=(56,0,0),kneR=(56,0,0),hipz=-.13,body=(14,0,0),armL=(30,14,0),armR=(30,-14,0))
+                if t<t1: u=(t-t0)/(t1-t0); return {'leg'+a:(-62,0,0),'kne'+a:(24,0,0),'leg'+b:(38,0,0),'kne'+b:(30,0,0),'arm'+a:(-14,30*sg,0),'arm'+b:(-10,-142*sg,0),'elb'+b:(-10,0,0),'body':(8,0,0),'head':(-8,0,0),'hipz':.05}
+                return dict(legL=(-26,0,0),legR=(-26,0,0),kneL=(44,0,0),kneR=(44,0,0),hipz=-.09,body=(12,0,0),armL=(-10,40,0),armR=(-10,-40,0),head=(4,0,0))
+        return {'arm'+a:(-6,16*sg,0),'head':(-4,0,6*sg)}
+    return f
+ov('boy',27.64,30.5,.12,leap('boy')); ov('girl',27.64,30.5,.12,leap('girl'))
+ov('boy',30.7,60,.4,lambda t:dict(armL=(-6,15,0),elbL=(-8,0,0),armR=(-20,-128-14*sin(t*5),0),elbR=(-14,0,0),head=(-6,4*bt(t),lerp(-16,6,sm(t,31.8,32.4))),hipz=.05*abs(sin(beat(t)*pi/2))))
+ov('girl',30.7,60,.4,lambda t:dict(armR=(-6,-15,0),elbR=(-8,0,0),armL=(-20,128+14*sin(t*5),0),elbL=(-14,0,0),head=(-6,-4*bt(t),lerp(16,-6,sm(t,31.8,32.4))),hipz=.05*abs(sin(beat(t)*pi/2+.6))))
+animate(gown=[(10.6,15.79),(27.6,99)])
+UM=lambda t:C(t)+V3((pk([(15.8,-4.6),(16.1,-4.4),(17.35,.18),(17.8,.42),(99,.42)],t),.40,2.42+.03*sin(t*9)*(1-sm(t,17.1,17.4))))
+umbrella(WD[4],UM,'#e02a40','#ff5a6a',T[4]-.3,T[5])
+LN={}; fillb(LN,0,4,0,4,1,6,'lampbox'); fillb(LN,0,4,0,4,0,1,'gold'); fillb(LN,0,4,0,4,6,7,'gold'); LN[(1,1,7)]=LN[(2,2,7)]='gold'
+for o in solo(LN,.075,(-.15,-.15,-.30),2.0,'lantern',T[2],10.7): o.parent=boy.J['elbR']; o.location=(0,-.10,-.42); o.rotation_euler=(rad(118),0,0); o.visible_shadow=False
+fl_=flashlamp((PX-.6,YB+1.1,1.75),'#ffb860',[(T[2],0),(T[2]+.05,150),(10.5,150),(10.7,0)],.5)
+held(boy,'head',{(0,0,0):'curt',(1,0,0):'curt',(0,0,1):'curt',(1,0,1):'curt',(0,1,0):'curt',(1,1,0):'curt',(0,1,1):'curt',(1,1,1):'curt'},.085,(0,-.27,.17),(0,0,0),T[5]-.3,24.35,.35,'nose')
+for i,c in enumerate(('#ffd23c','#4ac0f4','#8ae06a','#ff5a8a')):                                                            # juggling
+    o=cubes([((0,0,0),(.17,.17,.17))],plainmat('jug'+c,c,.5),None,'jug'); show(o,T[5],21.62); o.visible_shadow=False
+    for f in range(int(T[5]*FPS)-1,652):
+        t=f/FPS; u=(t/1.0+i/4)%1.0; up=u<.5; k=u*2 if up else u*2-1; x=(-.24+.48*k)*(1 if up else -1); o.location=(PX-.75+x,YB+.52,1.10+4*1.15*k*(1-k)+(max(0,t-21.4)*26)); o.rotation_euler=(t*6,t*4,0); [o.keyframe_insert(p,frame=f) for p in('location','rotation_euler')]
+# 5. CAMERA
+SB=SUN+V3((0,5.0,3)); CD=V3((.40,.80,.42)).normalized(); GP=V3((PX+4.6,YB+1.6,5.6)); SC=V3((PX+GX-.6,YB-6.5,7.6))+V3((0,2.1,1.0)); CU=V3((PX,YB-4.25,5.6)); fy_=V3((0,1,0)); up_=V3((0,.02,1))
+UT=UM(T[5])+V3((-.2,-.35,.40))
+fly([(-.4,At(SB+fy_*13),At(SB-fy_*3),24,0),(.12,At(SB+fy_*24),At(SB-fy_*3),24,0,'line'),
+ (1.30,(0,6.6,7.0),(0,3.9,0),21,-5,'hit'),(3.2,(.1,5.4,6.9),(0,2.8,0),21,4),                                                        # out of the sun, over them, straight down on the road
+ (3.55,(-1.6,6.7,.55),(.3,-6,7.4),18.5,7,'whip'),(4.85,(1.0,6.1,.6),(.2,-6,7.6),18.5,-4),
+ (5.55,(2.5,5.4,.5),(0,-5,7.4),18,-10,'hit'),(6.02,(1.9,5.7,.6),(0,-5,7.0),18,-6),(6.5,(-1.9,6.6,1.2),(0,-6,5.6),18.5,6,'whip'),(7.6,(-.7,5.2,1.6),(0,-6,5.2),19.5,1),
+ (T[2],off(HO,fy_,.45),At(tuple(HO)),24,0,'rush'),(T[2],At((PX,I0+14.2,2.5)),At((PX,I0,2.5)),24,0,'cut'),                                 # INTO the hollow, OUT of the hollow log
+ (8.72,(.8,5.9,1.3),(0,-4,4.4),18.5,-6,'hit'),(10.40,(-1.6,3.9,.75),(.2,-4,4.6),18.5,8),
+ (10.72,(-4.6,.2,5.0),(0,0,.8),19,-4,'glide'),(11.04,(-.6,-2.9,11.6),(0,-.2,-1),20,-3,'glide'),(12.46,(.3,-2.8,9.9),(0,-.2,-1),20,3,'glide'),    # spiral up, the village falls away
+ (12.84,(-1.0,-8.8,1.3),(0,20,7.0),18,-5,'whip'),(14.3,(1.7,-7.9,1.0),(0,20,7.2),18,4),(15.25,(1.3,-7.6,1.2),(.3,20,7.0),18,2),
+ (T[4],off(GP,-CD,1.65),At(tuple(GP)),24,0,'rush'),(T[4],off(SC,fy_,.40),At(tuple(SC)),24,0,'cut'),                                        # INTO the rain cloud, OUT of the sad cloud
+ (16.45,(-1.5,5.8,.7),(.4,-4,4.2),18.5,6,'hit'),(17.2,(-.8,5.5,1.2),(.4,-3,3.6),18.5,-3),(17.62,(.2,5.9,6.3),(.3,2.0,.3),20,-5,'whip'),(18.05,(.4,5.3,6.2),(.3,1.8,.4),20,3),
+ (T[5],off(UT,up_,.28),At(tuple(UT)),24,0,'rush'),(T[5],off(CU,fy_,.30),At(tuple(CU)),24,0,'cut'),                                         # INTO the umbrella, OUT of the curtain
+ (19.12,(.5,16.4,4.3),(.1,-4,9.2),18,-4,'hit'),(20.12,(-1.2,13.4,3.6),(.1,-4,8.2),18,3),(20.48,(-3.0,3.3,1.25),(.3,-1.6,2.3),20,-9,'whip'),(21.35,(-2.3,3.5,1.35),(.2,-1.6,2.3),20,5),
+ (21.95,(1.0,13.6,3.2),(0,-8,6.6),18,5,'hit'),(23.45,(-.4,17.0,4.2),(0,-8,9.0),18,-3),(23.80,(-1.7,6.6,1.0),(.1,-8,5.4),18.5,-7,'whip'),(24.35,(-.9,6.9,1.3),(.1,-8,5.6),18.5,-3),
+ (24.92,(-1.4,6.6,2.3),(.2,-5,4.4),18.5,7,'whip'),(26.02,(1.4,6.2,2.5),(0,-5,4.4),18.5,-6),(26.32,(-3.0,3.4,1.6),(.3,-2,1.9),20,10,'whip'),(26.68,(-2.5,3.8,1.9),(.2,-2,2.0),20,4),(26.98,(.5,7.4,2.7),(0,-14,4.7),18.5,5,'whip'),(27.7,(-.4,7.6,2.7),(0,-14,4.7),18.5,-3),
+ (28.18,(-2.6,8.0,1.9),(.2,-5,4.4),18.5,8,'hit'),(28.45,(-2.3,8.2,1.9),(.2,-5,4.4),18.5,5),(28.86,(2.5,8.6,1.9),(-.1,-5,4.4),18.5,-8,'hit'),(28.98,(2.4,8.7,1.9),(-.1,-5,4.4),18.5,-7),(29.42,(-2.2,9.0,2.2),(.1,-5,4.4),18.5,7,'hit'),(29.7,(-2.0,9.2,2.2),(.1,-5,4.4),18.5,5),
+ (30.4,(1.9,9.8,1.5),(0,-5,4.6),18.5,-5,'hit'),(32.28,(-1.9,8.8,1.3),(-.1,-5,4.6),18.5,4),(33.2,(0,16.5,3.2),(0,-10,8.8),18,-3,'hit'),(34.6,(1.5,19,3.9),(0,-10,9.2),18,2)],
+ shakes=((3.58,.04),(5.5,.04),(21.5,.04),(28.14,.05),(28.81,.05),(29.35,.05),(30.26,.07)))
+PASS+=[(0,1.2),(7.6,9.2),(15.2,16.2),(18.0,19.0)]
+patch(SC,(1.7,.06,1.9),GL['gloomA'],T[4],T[4]+.05); patch(CU,(1.6,.06,1.8),GL['gred'],T[5],T[5]+.05); patch(UT,(.7,.7,.03),GL['gred'],T[5]-.05,T[5])
+gloom(GP,CD,14.55,T[4])
+for i,(a,b,c,s_) in enumerate(((-3.6,.3,.9,.30),(3.4,-.6,-.9,.32),(.4,1.2,2.6,.30),(-.6,-1.0,-2.8,.28),(4.8,.5,2.2,.26),(-4.6,.2,-2.0,.26),(0,2.5,0,.34))):   # round lumps so the rain cloud looks soft
+    for o in puffobj(WD[3],i,('sadcl','sadcd','nuffc')):
+        o.visible_shadow=False; o.scale=(s_,)*3; show(o,14.55,T[4]); q=GP+CD*(3.4+b)+V3((a,0,c))
+        for f in range(int(14.5*FPS),int(T[4]*FPS)+2): t=f/FPS; o.location=q+V3((26*(1-sm(t,14.55,15.3)),6*(1-sm(t,14.55,15.3)),0)); o.keyframe_insert('location',frame=f)
+for t0_,t1_,sz,dz in ((7.68,8.12,.30,.9),(7.80,8.12,.16,-.3)):                                                     # something looks out of the black hollow
+    o=cubes([((sg*sz*1.3,0,0),(sz,.05,sz)) for sg in (-1,1)],plainmat('holeeye','#ffd84a',5,fog=False),None,'holeeye'); o.location=HO+V3((.25 if dz>0 else -.6,.06,dz-.2)); o.visible_shadow=False; show(o,t0_,t1_)
+    for t,q in ((t0_,.02),(t0_+.10,1),(t0_+.22,1),(t0_+.26,.05),(t0_+.32,1)): o.scale=(1,1,q); o.keyframe_insert('scale',frame=t*FPS)
+# 6. WORDS (after the camera: view() puts each word where the camera looks)
+NV,DW='navy_wool','dark_wool'
+def W(text,sung,out,t,u,v,d,vs,ent='pop',front='gd:gold',back=NV,tilt=0,**k): p,r_=view(t,u,v,d,tilt); return word(text,sung,out,vs,p,r_,ent,front=front,back=back,em=k.pop('em',.62),wob=k.pop('wob',.12),**k)
+def L_(ws,out,t,u,v,d,vs,**k): p,r_=view(t,u,v,d); return line(ws,out,vs,p,r_,ent=k.pop('ent','pop'),front=k.pop('front','gd:gold'),back=k.pop('back',NV),em=.62,wob=k.pop('wob',.12),**k)
+FL=(-90,0,180)
+word('RARARA',1.40,3.27,.165,(PX,5.3,.16),FL,'pop',front='gd:gold',back=DW,em=.62,wob=0); word('HAMA',2.38,3.27,.165,(PX,6.7,.16),FL,'pop',front='gd:fire',back=DW,em=.62,wob=0)
+line([('PAB',2.54),('BA',2.74),('MA',3.04)],3.27,.125,(PX,8.05,.16),FL,ent='pop',front='gd:gold',back=DW,em=.62,wob=0)
+B0_=[W('MALAT',3.50,4.56,4.2,0,.70,26,.74,front='gd:fire',back=DW),W('SAHABA',4.20,4.60,4.5,0,.48,26,.62,front='gd:gold',back=DW)]
+W('LANALA',4.98,5.80,5.65,0,.40,12.5,.29,front='gd:mint',back=NV)
+B1=[W('LASAMA',6.22,7.62,7.0,0,.62,7.6,.165,front='gd:mint'),*L_([('LANAT',6.63),('TAT',7.36)],7.62,7.0,0,.40,7.6,.125,front='gd:rose')]
+W('DAPABAL',8.22,9.42,9.0,0,.62,11,.215,front='gd:violet'); W('BAHADANAL',9.80,10.50,10.2,0,.62,11,.175,front='gd:ice',gap=.035)
+L_([('TA',10.70),('PAH',11.12),('SAY',11.35)],12.2,11.7,0,.60,10.5,.165,front='gd:gold'); L_([('HADAY',11.77),('BA',12.24)],12.45,11.9,0,-.58,10.5,.195,front='gd:rose')
+W('LABAMA',12.72,15.3,13.6,0,.76,24,.62,front='gd:gold'); W('PAMA',13.88,15.3,14.3,0,.555,24,.62,front='gd:rose'); L_([('LANAT',14.31),('TAT',15.0)],15.4,14.8,0,-.62,17,.32,front='gd:ice')
+W('TARAPAB',15.83,17.3,16.7,0,.66,9.5,.20,front='gd:ice',exit='fall'); word('PABAYA',17.50,18.35,.155,(PX+.3,YB+3.1,.16),FL,'pop',front='gd:ice',back=NV,em=.62,wob=0)
+B6=[word('KANANA',18.49,19.98,.42,(PX,YB-3.2,9.7),(0,0,180),'pop',front='gd:gold',back=NV,em=.62,wob=.15),*line([('DASAH',19.58),('SAY',19.93)],20.10,.33,(PX,YB-3.2,6.3),(0,0,180),ent='pop',front='gd:mint',back=NV,em=.62,wob=.15)]
+B2=W('SATAHA',20.47,21.05,20.95,0,.60,6.2,.135,front='gd:rose')
+word('PAKAKA',21.49,23.42,.46,(PX,YB-3.4,10.4),(0,0,180),'pop',front=['gd:ruby','gd:fire','gd:gold','gd:mint','gd:ice','gd:violet'],back=NV,em=.62,wob=.25)
+line([('LANAT',21.97),('TAT',22.95)],23.9,.165,(PX,YB+5.95,-.75),(0,0,180),ent='pop',front='gd:gold',back=NV,em=.62,wob=.1)
+B3=[W('HANSE-',24.57,25.92,25.5,0,.70,13,.29,front='gd:rose'),W('SAKABAYA',25.40,25.92,25.7,0,.47,13,.225,front='gd:gold',gap=.035)]
+B4=L_([('HADA',26.17),('TA',26.40)],26.66,26.5,0,.62,6.5,.12,front='gd:ice',gap=5) if False else L_([('HADA',26.17),('TA',26.40)],26.66,26.5,0,.62,6.5,.12,front='gd:ice')
+GU=word('TADABALATA',26.80,27.42,.43,(PX-.2,YE-21.2,12.8),(0,0,180),'pop',front=['gd:rose','gd:gold','gd:mint','gd:ice','gd:violet','gd:rose','gd:gold','gd:mint','gd:ice','gd:violet'],back=NV,em=.62,wob=.8)
+for k,(tx,t_,fr) in enumerate((('HANA',28.12,'gd:fire'),('LANAT',28.79,'gd:mint'),('YAKAH',29.33,'gd:gold'),('BAMAY',30.22,'gd:rose'))):
+    y,z=ISL[k+1]; q_=word(tx,t_,99,.25,(PX,y+1.0,z+5.2),(0,0,180),'pop',front=fr,back=NV,em=.62,wob=.1); p1,r1=view(33.9,0,(.80,.645,.49,.335)[k],42); a=32.30+.16*k; p0=q_.e.location.copy()      # at the end the four words fly up over the moon
+    for f in range(int(a*FPS)-1,int(a*FPS)+32):
+        u=min(1,max(0,(f/FPS-a)/.85)); v=1-(1-u)**3; q_.e.location=p0.lerp(V3(p1),v)+V3((0,0,9*4*v*(1-v)*.5)); q_.e.rotation_euler=[rad(lerp(0,r1[0],v)),rad(lerp(0,r1[1],v)),rad(lerp(180,r1[2]%360,v))]; q_.e.scale=(lerp(1,.80/.25,v),)*3; [q_.e.keyframe_insert(p,frame=f) for p in('location','rotation_euler','scale')]
+for ws,t in ((B1,T[2]),(B0_,5.03),(B6,20.50),([B2],21.46),(B3,26.16),(B4,27.05),([GU],28.02)):                                                                  # never seen again after this
+    for w_ in ws:
+        for _,obs in w_.L:
+            for o in obs: o.hide_render=o.hide_viewport=True; o.keyframe_insert('hide_render',frame=t*FPS); o.keyframe_insert('hide_viewport',frame=t*FPS)
+# 7. SMALL THINGS
+rain(WD[4],(98,99),800,13,(GX-1.6,GX+1.9,-1.4,1.7),YB)
+joy(21.49,YB); burst(3.55,(PX,Yd-12,14),['#ffb02c','#ff7a2c','#ffe08a'],60,7,.3,2,1.1,1.6,5); burst(5.5,(PX,YB+1,3.0),['#8ae06a','#c8f08a','#ff9ac0'],50,3,.12,1.6,1.2,.6,4)
+for (y,z),(a,b,_,_z),c in zip(ISL[1:],LEAP,(['#fcd498','#ee8a4a'],['#9ae860','#ff9ac0'],['#ffe08a','#ffb03a'],['#ffb0d8','#ffe08a','#b8e8ff'])): burst(b,(PX,y,z+.2),c,46,3.6,.14,3.0,1.2,.5,int(b*10))
+burst(32.36,(PX-6,ISL[4][0]-6,ISL[4][1]+9),['#ff5a8a','#ffd23c','#4ac0f4'],70,8,.3,2.5,1.8,1.2,8); burst(32.5,(PX+6,ISL[4][0]-6,ISL[4][1]+11),['#8ae06a','#b070f0','#ffd23c'],70,8,.3,2.5,1.8,1.2,9)
+swaying(); check_words(); finish_film()

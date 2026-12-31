@@ -1,0 +1,22 @@
+# TEST SCENE for: big characters, a small story, new letter styles, one natural light. Not a finished film
+# (The song's words are not included: capital words like LANAB are filler of the same length, so sizes and times stay true.)
+for q_ in ('stage','worlds','fly','worlds8','worlds9','fx','worlds10','worlds11','worlds12','worlds13'): exec(open(q_+'.py').read())
+start(180,.7,0,[0],[(0,0),(99,0)],styles=[('cut','cut')]); WD[0].tin=-6
+w=WD[0]; Y0=int(cy(0)); rr=random.Random(4)
+hf=lambda x,y:0 if y>Y0-16 else int(max(0,min(7,(Y0-16-y)*.10+3*nz(x,y,.05,2))))
+ground(w,-46,48,Y0-70,Y0+14,hf,'grass_top',deco=lambda x,y,h:None if abs(x-.5)<3 and y>Y0-4 else ('tall_grass' if rr.random()<.34 else 'sunflower' if rr.random()<.10 and y<Y0-6 else None))
+tree(w.W,-9,Y0-13,0,'oak',6,rr); tree(w.W,13,Y0-24,1,'oak',7,rr)
+NC=Y0; emit(w,near=near)
+clouds(w,30,9,'#ffd8b8',.35,0,Y0-60)
+halo(w,[((PX+3.2,Y0-60,9.5),26)],'#ffb45a',1.5,1.8,.04); sun=cubes([((0,0,0),(9,.4,9))],glowmat('tsun','#fff0c0'),w,'sun'); sun.location=(PX+3.2,Y0-62,9.5); sun.visible_shadow=False
+sky([('#ffb070','#6a5cae','#ffd8a0',3.4,(.12,-.9,.42),.0030,110,'#ffe8d4','#8a78a8','#ffc070',260)])
+cast(['sea'])
+BO=[(0,(-.62,0)),(99,(-.62,0))]; GO=[(0,(.62,0)),(99,(.62,0))]; BY=[(0,128),(99,128)]; GY=[(0,226),(99,226)]
+act_offer('boy','R',.5,3.6); handheld('boy','R',flowerS(),.028,.3,99)
+act_look('girl',.4,1.9,-14,10); act_walkoff('girl',2.3,4.6,2.3,-1.2,99,deg=-118); act_sad('boy',3.7,99)
+animate(gown=())
+fly([(-.4,(.5,1.9,1.62),(.1,-1,1.62),19,-4),(1.2,(.2,2.3,1.6),(0,-1,1.75),19,-2,'glide'),(3.0,(-.2,3.1,1.5),(.1,-1,1.9),19,2,'glide'),(6,(-.8,6.6,1.7),(.2,-6,3.0),18.5,3,'glide')])
+word('dil',.6,5.8,.42,*view(1.4,0,.42,17)[:2],ent='pop',front='gd:ruby',back='dark_wool',em=.5,wob=.05,style='italic')
+word('BALAPAMA',2.0,5.8,.26,*view(3.2,.1,.62,17)[:2],ent='pop',front='white',back='navy_wool',em=.35,wob=.05,style='serif')
+word('PANA',4.0,5.8,.14,(PX+.1,Y0+1.7,.10),(-90,0,180),ent='pop',front='white',back='dark_wool',em=.3,wob=0,style='heavy',depth=1)
+swaying(); check_words(); finish_film()

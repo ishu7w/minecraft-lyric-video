@@ -1,0 +1,133 @@
+# SONG FILE: American Wedding. All times are seconds in the video (song time minus 71.93)
+# (The song's words are not included: capital words like LANAB are filler of the same length, so sizes and times stay true.)
+for q_ in ('stage','worlds','fly','worlds8','worlds9','fx','worlds10','worlds11','worlds12','worlds13','worlds14','worlds15','worlds16','worlds17','worlds18','worlds19','acts'): exec(open(q_+'.py').read())
+# 1. LENGTH, BEAT, CHANGES
+F_=lambda t:round(t*30)/30
+CH=[0]+[F_(t) for t in (3.2667,6.3,9.7333,12.9667)]
+start(487,.8115,0,CH,[(0,0),(99,0)],styles=[('cut','cut'),('grow','grow'),('cut','cut'),('cut','cut')]); T1,T2,T3,T4=T[1:5]; e_=1e-3; X1,X3,X4=[q-.5/FPS for q in(T1,T3,T4)]                                 # things that end on a hard change end half a picture earlier
+for i in range(5): RW(i,T[i],T[i+1],'grow' if i==2 else 'cut','grow' if i==1 else 'cut')
+WD[0].tin=0; print('INFO_mark0',round(time.time()-t00,1))
+# 2. SETS
+def S_(n,fn):
+    a=time.time(); r=fn(); print('SET',n,round(time.time()-a,1)); return r
+S_('drivein',lambda:drivein(WD[0])); S_('lake',lambda:dreamlake(WD[1])); S_('ball',lambda:ballroom(WD[2])); S_('street',lambda:boulevard(WD[3])); S_('court',lambda:courthouse(WD[4]))
+LAST,FIRST=HERE+'/last.exr',HERE+'/first.exr'; picplane('picA',LAST,0,1.6); picplane('picB',FIRST,1.6+1/FPS,X1)      # the film on the screen: first the end of our film, later the next scene
+print('INFO_mark1',round(time.time()-t00,1))
+# 3. SKY
+olda=set(bpy.data.actions)
+sky([('#ff7a5c','#2a1c70','#ffb070',1.3,(.25,.55,.5),.0020,110,'#ffd8c8','#6a589c','#ff8ab0',240),('#b45ad0','#141050','#c8c8ff',1.1,(.3,.6,.6),.0020,120,'#ffe6f4','#6466c0','#ff9ad8',240),
+ ('#7a5a48','#241a30','#ffe0b0',.7,(.2,.6,.8),.0012,110,'#ffe8d0','#8a7060','#ffc070',220),('#7a3a9a','#0e0c34','#b0b8ff',.6,(.3,.6,.7),.0022,110,'#ffe4d4','#4a4080','#ff70c0',240),('#ffb488','#a070c4','#ffd298',3.3,(.62,.55,.42),.0016,105,'#fff0e0','#8a86c8','#ffc870',260)])
+def hold_cuts(acts,cuts):
+    """the half pictures just before a hard change keep the old sky and light (no mixed picture)"""
+    fr_={round(c*FPS)-1 for c in cuts}; n=0
+    for a in acts:
+        for l in a.layers:
+            for s_ in l.strips:
+                for cb in s_.channelbags:
+                    for fc in cb.fcurves:
+                        for k in fc.keyframe_points:
+                            if round(k.co[0]) in fr_: k.interpolation='CONSTANT'; n+=1
+    print('HOLD',n)
+hold_cuts([a for a in bpy.data.actions if a not in olda],[T1,T3,T4])
+# 4. PEOPLE
+for n,b,g in (('s0','palm','glowd'),('s1','palm','glowd'),('s2','tux','redgown'),('s3','tux','redgown'),('s4','tux','bride')): OUTFITS['boy'][n],OUTFITS['girl'][n]=OUTFITS['boy'][b],OUTFITS['girl'][g]
+cast(['s0','s1','s2','s3','s4'])
+AWAY=lambda:((PX,46,-40),180); STAND=.52
+def spin(t): return 180*sm(t,3.75,4.35)+360*sm(t,6.0,7.0)+720*sm(t,8.02,9.95) if t>=T1-e_ else 0
+def place(who,t):
+    b=who=='boy'
+    if t<T1-e_: return ((PX,-.86,.86+.006*sin(t*2)),0) if b else AWAY()
+    if t<T3-e_:
+        if b: return AWAY()
+        return (PX,.0,.03*abs(sin(t*7.7))*(sm(t,6.0,6.2)*(1-sm(t,6.9,7.0))+sm(t,8.1,8.3))),spin(t)
+    if t<T4-e_: return ((PX+.03*sin(t*2.1),-.02,STAND),180+5*sin(t*1.7)) if b else AWAY()
+    q=.43-.12*sm(t,15.05,15.45); return ((PX-q,0,0),90+30*(1-sm(t,14.9,15.3))+8) if b else ((PX+q,0,0),-90-30*(1-sm(t,14.9,15.3))-8)
+def WIND(t): return .5 if t<T1-e_ else .7 if t<T2 else 1.0 if t<T3-e_ else .9 if t<T4-e_ else .7
+NOBLINK=lambda who,t:False
+ov('boy',-1,T1-.02,.02,lambda t:{'legL':(-80,-3,0),'kneL':(6,0,0),'legR':(-116,4,0),'kneR':(64+5*sin(t*3.9),0,0),'hipz':-.58,'body':(-36,0,0),'head':(16+2*sin(t*1.9),0,5*sin(t*1.5)),'armL':(-168,24,0),'elbL':(-112,0,30),'armR':(-168,-24,0),'elbR':(-112,0,-30)})
+ov('boy',2.0,2.9,.25,lambda t:dict(armR=(-92+6*sin(t*4),-10,0),elbR=(-14,0,0),head=(20,0,-4)))                                                                      # reaches for the picture
+# lake: she turns, smiles, reaches out to him (the lens)
+ov('girl',T1,4.5,.05,lambda t:dict(armL=(-20-10*sin(t*2),26,0),elbL=(-14,0,0),armR=(-20+10*sin(t*2),-26,0),elbR=(-14,0,0),head=(-8*(1-sm(t,4.1,4.4)),0,18*sm(t,3.6,3.9)*(1-sm(t,4.1,4.5)))))
+ov('girl',4.6,5.95,.3,lambda t:dict(armR=(-78+4*sin(t*2.6),-2,0),elbR=(-24,0,0),armL=(-62,-12,0),elbL=(-112,0,18),head=(3+2*sin(t*2),6*sin(t*1.7),4*sin(t*2.1)),body=(3,0,2*sin(t*1.8))))
+tw=lambda t:dict(armL=(-168+6*sin(t*9),-6,0),elbL=(-26,0,14),armR=(-50,-44,0),elbR=(-24,0,0),head=(-8,4*sin(t*4),0),body=(-3,3*sin(t*5),0))
+ov('girl',6.02,6.95,.15,tw)
+ov('girl',7.0,8.0,.2,lambda t:dict(armL=(-30,34,0),elbL=(-34,0,-10),armR=(-30,-34,0),elbR=(-34,0,10),body=(4+9*sm(t,7.35,7.6)*(1-sm(t,7.7,7.95)),0,3*sin(t*2)),head=(2+8*sm(t,7.35,7.6)*(1-sm(t,7.7,7.95)),5*sin(t*2.2),4*sin(t*2.6))))      # holds the skirt, a small bow
+ov('girl',8.05,T3-.02,.18,tw)
+# limousine
+ov('boy',T3,11.05,.02,lambda t:dict(armR=(-34,-6,0),elbR=(-64,0,8),armL=(-20-128*sm(t,10.2,10.5),14,0),elbL=(-22,0,14*sin(t*11)*sm(t,10.3,10.5)),head=(-2,3*sin(t*2),5*sin(t*2.2)),body=(0,0,4*sin(t*2)),hipz=0,legL=(0,0,0),legR=(0,0,0),kneL=(0,0,0),kneR=(0,0,0)))
+ov('boy',11.05,12.05,.15,lambda t:dict(armR=(-34,-6,0),elbR=(-64,0,8),armL=(-52,-20,0),elbL=(-122+4*sin(t*14),0,26),head=(-5,5*sm(t,11.4,11.7),-6*sm(t,11.4,11.7)),body=(-3,0,0)))        # straightens the bow tie
+ov('boy',12.1,T4-.02,.18,lambda t:dict(armR=(-34,-6,0),elbR=(-64,0,8),armL=(-72,-8,0),elbL=(-26,0,0),head=(5,0,4),body=(4,0,0)))
+# wedding: hands together, foreheads together, a kiss
+ki=lambda t:sm(t,15.1,15.45)
+ov('boy',T4,99,.02,lambda t:dict(armL=(-60,-10,0),elbL=(-34,0,10),armR=(-60,10,0),elbR=(-34,0,-10),head=(7+2*sin(t*2)*(1-ki(t)),-9*ki(t),0),body=(3+9*ki(t),0,0),legL=(0,0,0),legR=(0,0,0)))
+ov('girl',T4,99,.02,lambda t:dict(armL=(-62,-10,0),elbL=(-34,0,10),armR=(-62,10,0),elbR=(-34,0,-10),head=(-6+2*sin(t*2+1)*(1-ki(t))-2*ki(t),9*ki(t),0),body=(2+9*ki(t),0,0)))
+animate(gown=[(T1,99)]); sparkle(girl,[(-1,99)]); print('INFO_mark3',round(time.time()-t00,1))
+# 5. MOVING THINGS
+GN=noshadow(solo(gownS(),.04,(-.02,-.02,0),.10,'gown',T2-.05,X3)); GE=empty('gown'); kid(GN,GE)
+def gownp(t): p,y=place('girl',t); u=sm(t,8.05,8.6); k=max(.02,back((t-T2-.02)/.55)); return ((p[0],p[1],.02+p[2]),(2.5*sin(t*6)*u,2.5*cos(t*6)*u,y),(k*(1+.12*u),k*(1+.12*u),(.3+.7*k)*(1-.10*u)))
+anim(GE,gownp,T2-.05,T3,True,True)
+burst(T2+.12,(PX,0,.7),['#ff3a58','#ffd24a','#ff9ac8'],150,2.6,.05,.8,.75,1.2,61); burst(8.29,(PX,0,.5),['#ff3a58','#ffd24a','#fff0c0'],170,4.4,.08,1.0,1.3,1.2,62)
+for k,(cl,ph) in enumerate((('#ffd86a',0),('#ff6a8a',pi))):                                                                                                                         # ribbons of light round the dress
+    n=110; o=cubes([((( .75+.35*i/n)*cos(i/n*tau*1.6+ph),(.75+.35*i/n)*sin(i/n*tau*1.6+ph),.15+1.9*i/n),(.035*(1-.6*i/n),)*3) for i in range(n)],plainmat('swirl'+cl,cl,4.0,fog=False),None,'swirl'); o.visible_shadow=False; show(o,T2+.05,X3); o.rotation_mode='XYZ'
+    for f in range(int(T2*FPS),int(T3*FPS)+1,1): t=f/FPS; o.location=(PX,0,0); o.rotation_euler=(0,0,-t*7.5); q=max(.01,sm(t,T2+.05,T2+.5)*(1-sm(t,7.0,7.2))+sm(t,8.1,8.4)); o.scale=(q,q,q); [o.keyframe_insert(p,frame=f) for p in('rotation_euler','scale','location')]
+BQ=handpos(boy,'R',[11*FPS])[11*FPS]+V3((-.02,.10,-.02)); print('DASAK',[round(q,2) for q in BQ]); BO=noshadow(solo(bouquetS(),.0150,(-.008,-.008,0),.03,'bouq',T3,X4)); BE=empty('bouq'); kid(BO,BE); BE.location=BQ; BE.rotation_euler=(rad(-14),0,rad(180)); RO=BQ+V3((0,.19,.30)); halo(WD[3],[(tuple(RO),1.0)],'#ff6a80',.10,1.7,.1)
+HL=handpos(boy,'L',[12.6*FPS])[12.6*FPS]; print('NASAT',[round(q,2) for q in HL]); BX=HL+V3((0,.06,.05)); RB=noshadow(solo(ringboxS(),.0135,(-.007,-.007,0),.10,'rbox',12.12,X4)); BXE=empty('rbox'); kid(RB,BXE)
+anim(BXE,lambda t:(tuple(BX),(0,0,180),back((t-12.12)/.3)),12.12,T4,True,True); DI=BX+V3((0,0,.0135*9.6)); D1=diamond(.0062); DE=empty('dia1'); kid(D1,DE)
+for o in D1: show(o,12.28,X4)
+anim(DE,lambda t:(tuple(DI),(0,40*sin(t*2.2),0),back((t-12.28)/.25)*(1+.18*sin(t*14))),12.28,T4,True,True); burst(12.30,tuple(DI),['#ffffff','#bfe8ff','#ffe8a0'],60,.30,.007,.1,.6,2.2,63); halo(WD[3],[(tuple(DI),.55)],'#d8f0ff',.9,1.7,.2,t0=12.28,near_=.12)
+RG=handpos(girl,'L',[T4*FPS])[T4*FPS].lerp(handpos(boy,'R',[T4*FPS])[T4*FPS],.5)+V3((0,.10,.06)); print('DALA',[round(q,2) for q in RG]); D2=diamond(.0062,'dib'); DF=empty('dia2'); kid(D2,DF)
+for o in D2: show(o,T4,99)
+anim(DF,lambda t:(tuple(RG),(0,40*sin(t*2.2),0),(1-.45*sm(t,13.3,13.8))*(1+.18*sin(t*14))),T4,DUR,True,True); halo(WD[4],[(tuple(RG),.55)],'#fff0d0',.9,1.7,.2,near_=.12)
+burst(14.76,(PX,-1.5,3.4),['#ffffff','#ffd24a','#ff8aa8','#e8283c'],190,6.0,.12,1.0,1.7,1.0,64); burst(15.42,(PX,0,1.7),['#ff5a8c','#ffffff','#ffd24a'],90,2.6,.06,.4,1.1,1.4,65)
+for i,(t_,x,z,c) in enumerate(((14.6,-10,17,('#ffd24a','#fff4c0')),(14.98,9,19,('#ff6a9a','#ffd0e0')),(15.4,-4,22,('#7ad0ff','#ffffff')),(15.75,12,15,('#ffd24a','#ff8a5a')))): burst(t_,(PX+x,-34,z),list(c),110,9,.34,2.2,1.3,3.2,70+i)
+for k in range(9):                                                                                                                                                                   # white doves
+    pb=paperbird(.26+.05*(k%3),'#ffffff',1.0,'#dfe6f4'); show(pb,T4,99); flypath(pb,lambda t,k=k:V3((PX+(2.8+.5*k)*cos(t*1.0+k*.9),-3.0+(1.6+.3*k)*sin(t*1.0+k*.9),3.4+.7*k+.5*sin(t*1.7+k)+max(0,t-14.7)*1.1)),T4,DUR)
+HB=heartcells()
+for i in range(7):                                                                                                                                                                   # hearts rise from the car
+    e=empty('dh'); kid(noshadow(solo(HB,.034+.012*(i%3),None,.9,'dheart',1.9,X1)),e); anim(e,lambda t,i=i:((PX+(i-3)*.42+.12*sin(t*3+i),-.4+.25*(i%3),1.5+((t-1.9)*1.25+i*.33)%2.6),(0,16*sin(t*4+i),25*sin(t*2+i)),min(1,max(0,t-1.9-.05*i)*5)*(1-sm(((t-1.9)*1.25+i*.33)%2.6,2.1,2.6))),1.9,T1,True,True)
+print('INFO_mark4',round(time.time()-t00,1))
+# 6. CAMERA
+fr_=V3((0,1,0)); SS=off(SC,fr_,SH/2*18.5/18); SL=At(tuple(SC)); dt=V3((0,.10,1)).normalized(); GR=V3((PX+.46,.10,.45))
+fly([(-.4,off(SC,fr_,3.5),SL,18.5,0),(0,SS,SL,18.5,0),(.40,(.25,5.7,2.3),(0,-9,3.9),18.5,3,'hit'),(1.14,(-.2,5.0,2.2),(0,-9,3.9),18.5,-1,'glide'),
+ (1.42,(.10,-.70,4.7),(0,-1.0,0),18.5,-7,'whip'),(1.84,(-.05,-.78,4.0),(0,-1.0,0),18.5,5,'glide'),(2.12,(.42,-2.75,1.55),(0,2,1.85),18.5,-5,'whip'),(2.72,(-.25,-2.5,1.6),(0,2,1.9),18.5,3,'glide'),(2.98,(-1.3,-4.8,3.0),(-.2,-15,5.2),18.5,9,'whip'),
+ (T1,SS,SL,18.5,0,'rush'),(T1,(0,8.6,1.7),(0,-15,7.5),18.5,0,'cut'),                                                                              # INTO the film on the screen
+ (3.74,(.55,5.4,1.25),(0,-15,6.0),18.5,5,'hit'),(4.42,(-.30,4.5,1.2),(0,-15,6.0),18.5,-2,'glide'),(4.72,(.28,1.48,1.50),(0,-1,1.62),18.5,-6,'whip'),(5.88,(-.14,1.20,1.50),(0,-1,1.64),18.5,2,'glide'),
+ (6.14,(-1.9,3.9,.85),(0,-6,2.8),18.5,8,'whip'),(6.86,(-.6,5.0,.95),(0,-6,3.0),18.5,-2,'glide'),(7.12,(.42,1.95,1.42),(0,-1,1.62),18.5,-5,'whip'),(7.86,(-.2,1.7,1.45),(0,-1,1.62),18.5,2,'glide'),
+ (8.24,(.7,7.2,2.9),(0,-7,2.7),18.5,6,'whip'),(8.90,(-.6,6.4,2.4),(0,-7,2.7),18.5,-2,'glide'),(9.18,(0,.50,7.2),(0,.02,0),36,40,'whip'),(9.50,(0,.44,6.0),(0,.02,0),36,-25,'glide'),
+ (T3,off(GR,dt,.30),At(tuple(GR)),22,-40,'rush'),(T3,off(RO,fr_,.075),At(tuple(RO)),24,0,'cut'),                                                    # INTO the red gown, OUT of a red rose
+ (9.98,(.30,2.35,2.45),(0,-1,2.15),18.5,-5,'hit'),(10.14,(.2,2.25,2.42),(0,-1,2.15),18.5,-3,'glide'),(10.42,(1.55,3.5,1.75),(.05,-2,2.95),18.5,7,'whip'),(10.98,(1.0,3.3,1.85),(.0,-2,2.95),18.5,1,'glide'),
+ (11.34,(.30,1.75,2.15),(0,-1,2.25),18.5,-5,'whip'),(12.10,(-.22,1.50,2.12),(0,-1,2.25),18.5,3,'glide'),(12.40,At(tuple(DI+V3((-.10,.80,.16)))),At(tuple(DI)),18.5,-7,'whip'),(12.68,At(tuple(DI+V3((.03,.60,.08)))),At(tuple(DI)),18.5,3,'glide'),
+ (T4,off(DI,fr_,.10),At(tuple(DI)),24,0,'rush'),(T4,off(RG,fr_,.10),At(tuple(RG)),24,0,'cut'),                                                      # INTO the diamond, OUT of the ring on her hand
+ (13.24,(.18,1.95,1.38),(0,-1,1.55),18.5,-4,'hit'),(13.84,(-.22,1.70,1.38),(0,-1,1.56),18.5,3,'glide'),(14.12,(-2.5,5.3,-.35),(.1,-6,3.9),18.5,7,'whip'),(14.56,(-1.6,5.7,-.25),(0,-6,3.9),18.5,0,'glide'),
+ (14.84,(.1,4.7,.75),(0,-6,4.3),18.5,-3,'whip'),(DUR,(0,6.6,1.0),(0,-6,4.6),18.5,0,'glide')],
+ shakes=((.42,.03),(1.45,.03),(4.05,.04),(T2+.1,.06),(8.29,.08),(10.0,.03),(11.37,.06),(13.24,.03),(14.78,.08)))
+PASS+=[(-1,36)]
+veil(T3,'#d81c34',.8,.05,.07); veil(T4,'#fff0c8',7.0,.055,.085)
+calm_rim(); print('INFO_mark5',round(time.time()-t00,1))
+# 7. WORDS. fr_ = share of the picture's width that the word fills
+wid=lambda t,st='heavy':wwidth(t,st)
+def vs_(text,t,d,fr_): return fr_*2*d*18/campose(t)[2]*ASP/wid(text)
+def WS_(text,a,b,g_,t,u,v,d,fr_,**k): st=dict(style='heavy',em=1.05,gap=.025); st.update(k); return gone([W(text,a,b,t,u,v,d,vs_(text,t,d,fr_),**st)],g_)
+IC,RS,GD,RB_=dict(front='gd:ice',back=NV),dict(front='gd:rose',back='burgst'),dict(front='gd:gold',back='mahog'),dict(front='gd:ruby',back=NV)
+WS_('MARATAMAH',.40,1.18,1.24,.8,0,.64,7,.90,**IC,ent='drop')
+WS_('BA HAM',1.32,1.84,1.90,1.65,-.10,.62,3.0,.58,**GD)
+WS_('PANASAT',1.97,2.92,3.02,2.5,0,.64,3.6,.84,**RS)
+WS_('MARATAMAH',3.88,4.50,4.58,4.2,0,.66,6,.90,**IC,ent='drop')
+WS_('BA',4.68,4.94,4.98,4.85,0,.66,2.0,.30,**IC)
+WS_('BAR',5.03,5.44,5.50,5.3,0,.66,1.8,.56,**RB_)
+WS_('BAR',5.56,5.96,6.04,5.8,0,.66,1.8,.44,front='gd:violet',back=NV)
+WS_('SA',6.46,6.88,6.96,6.75,0,.66,5,.32,**RB_)
+WS_('BARATA',7.05,7.40,7.45,7.3,0,.68,2.2,.66,**RB_)
+WS_('NANAS',7.51,7.80,7.86,7.7,0,.68,2.2,.68,**RB_)
+WS_('IN A',7.90,8.18,8.24,8.15,0,.60,6,.40,**IC)
+WS_('TATAHASA',8.30,99,9.10,8.7,0,.60,8,.90,**RB_,ent='drop')
+WS_("PA",9.92,10.18,10.24,10.08,0,.66,2.4,.36,**RS)
+WS_('SALAPAM',10.30,10.98,11.04,10.8,0,.70,7,.80,**GD)
+WS_('DARA',10.52,10.98,11.04,10.8,0,.46,7,.50,**GD)
+WS_('IN A',11.12,11.28,11.32,11.3,0,.66,2.2,.36,**IC)
+WS_('NAY',11.37,12.16,12.24,11.8,0,.66,2.0,.60,**RS,ent='drop')
+WS_('KAKANAR',13.02,13.82,13.90,13.6,0,.66,2.2,.78,**RB_)
+WS_('PANALAB',14.00,14.60,14.66,14.4,0,.70,6,.84,**RB_)
+WS_('IN A',14.32,14.60,14.66,14.4,0,.46,6,.36,**IC)
+WS_('TAYAKAMAYA',14.76,99,99,15.2,0,.64,8,.90,**RB_,ent='rise')
+print('INFO_mark6',round(time.time()-t00,1)); swaying(); check_words(); finish_film()

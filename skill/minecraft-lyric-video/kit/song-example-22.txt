@@ -1,0 +1,263 @@
+# SONG FILE: Perfume, 49.08-68.55 s of the song. 19.47 s, 12 worlds. Out of a perfume bottle, into a perfume bottle, so it loops. The words are the given lines (lyrics.txt)
+# (The song's words are not included: capital words like LANAB are filler of the same length, so sizes and times stay true.)
+for q_ in ('stage','worlds','fly','worlds8','worlds9','fx','worlds10','worlds11','worlds12','worlds13','worlds14','worlds15','worlds16','worlds17','worlds18','worlds19','worlds20','worlds21','worlds22','worlds23','worlds24','worlds25','worlds26','acts'):
+    exec(open(q_+'.py').read())
+# 1. LENGTH, BEAT, CHANGES
+F_=lambda t:round(t*30)/30
+CH=[0]+[F_(t) for t in (1.8333,3.3667,5.0,6.6333,8.10,9.6333,11.60,12.90,14.0667,14.8667,15.6333)]; T1,T2,T3,T4,T5,T6,T7,T8,T9,T10,T11=CH[1:]; e_=1e-3; HF=.5/FPS
+TW=F_(3.10); CV=24.0; CY0=44.0                                       # the class walls begin to fall; speed and start of the cart
+def cyf(t): return CY0-CV*(t-T7) if T7<=t<T8 else 0.0
+ZB=lambda t:0.0
+cy=cyf; C=lambda t:V3((PX,cyf(t),0))
+LW.update(drop=.03,swirl=.02,rise=.03); STYLES['drop']=((0,0,16),.50); STYLES['swirl']=((0,0,7),.55); STYLES['rise']=((0,0,-10),.46)
+start(584,.3896,.28,CH,[(0,0),(99,0)],styles=[('cut','cut'),('drop','cut'),('drop','rise'),('cut','cut'),('rise','cut'),('cut','cut'),('cut','cut'),('cut','cut'),('swirl','grow'),('flip','flip'),('cut','cut')])
+cy=cyf; C=lambda t:V3((PX,cyf(t),0)); ZBs=ZB
+WD[2]=World('w2',TW-.0667,T3,C(T2),C(T3),6,'cut','drop')
+exec(open('worlds27.py').read()); exec(open('worlds28.py').read()); exec(open('worlds29.py').read()); exec(open('worlds30.py').read()); eng.BUSHY=True
+for i_,q_ in((2,.35),(3,.35),(4,.30),(8,.20),(9,.35),(10,.35)): WD[i_].q=q_
+# 2. SETS
+def S_(n,fn):
+    a=time.time(); r=fn(); print('SET',n,round(time.time()-a,1)); return r
+ONLY=os.environ.get('ONLY'); GO=lambda i:ONLY is None or str(i) in ONLY.split(',')
+ARY=(CY0-6.4,CY0-12.8,CY0+16)
+S_('garden',lambda:pgarden(WD[0],T1-HF)); EBW=S_('class',lambda:pclass(WD[1],TW,F_(3.55))); S_('market',lambda:pmarket(WD[2])); S_('ice',lambda:picelake(WD[3],None)); S_('room',lambda:proom(WD[4])); S_('sky',lambda:psky(WD[5],T5,T6-HF)); S_('geode',lambda:pgeode(WD[6],T6,T7)); S_('mesa',lambda:pmesa(WD[7],0,96,ARY)); S_('deep',lambda:pdeep(WD[8])); S_('snow',lambda:psnow(WD[9])); S_('jungle',lambda:pjungle(WD[10])); S_('palace',lambda:ppalace(WD[11])); print('INFO_mark1',round(time.time()-t00,1))
+puffs(WD[0],[(-30,80,24,1.4,1,.5),(28,86,30,1.6,2,.4),(-8,100,44,1.8,3,.4),(44,74,17,1.2,4,.4)]); puffs(WD[7],[(-34,150,40,1.6,1,.5),(40,150,46,1.7,3,.4)],('nuffa','nuffb','nuffc'))
+IH=[((PX-1.75,2.3,0),1.05,20),((PX+1.9,1.5,0),.95,-24),((PX+3.1,4.2,0),1.2,-10),((PX-3.4,4.6,0),1.3,14)]
+for i_,(p_,s_i,rz_) in enumerate(IH): iceheart(p_,s_i,T3+.22+.05*i_,(6.20,6.28,6.24,6.32)[i_],i_,rz_)
+bulbname(WD[11],MARK,(PX+2.85,8.0,4.72),.115,'#ffd27a')
+# 3. SKY
+olda=set(bpy.data.actions); REFL=.45
+SKM=('#7a3a78','#160c38','#c8b0ff',1.0,(-.3,.5,.7),.0080,115,'#ffd8b0','#4a2c62','#ff9ac8',260); SKD=('#ff8ab8','#2a1c8c','#ffd0b0',3.2,(.55,-.42,.62),.0028,110,'#fff0ec','#6a50b8','#ffd890',340); SKN=('#8fb0ea','#2a4a9c','#ffe6c8',2.6,(-.4,.3,.6),.0060,95,'#fff0e0','#6a80b8','#ffd8a0',240); SKJ=('#8ed8a0','#2a8aa8','#fff0b0',5.0,(.40,-.35,.80),.0050,90,'#fff4d8','#3f7050','#f0ffb0',260)
+sky([('#ffb4a0','#3f86ea','#ffcf96',5.4,(-.55,-.10,.60),.0030,85,'#ffeee8','#a884b0','#ffc8a0',260),('#e8b070','#5a4030','#ffe0b0',1.2,(-.8,-.1,.5),.0050,130,'#fff0dc','#a88464','#ffd8a0',230),SKM,
+ ('#4a8ad8','#0a1440','#d0e4ff',1.9,(.45,-.50,.74),.0070,110,'#eef4ff','#3a5aa0','#8affd8',320),('#22306a','#0a1030','#a8c0ff',1.5,(-.35,-.15,.9),.0040,95,'#ffe8dc','#3c4888','#ffa8d0',160),
+ SKD,('#6a2ab0','#1c0c50','#f0d8ff',.8,(.2,.2,1),.0060,85,'#fff0ff','#43287c','#ff9ae0',300),
+ ('#ff8a48','#7a3a8c','#ffb060',4.4,(.06,.93,.22),.0052,130,'#ffe8d0','#a86a68','#ffc070',380),('#063038','#020a10','#70f0f0',.7,(-.3,.4,.8),.0120,110,'#ffe4dc','#164a52','#40f0e8',360),SKN,SKJ,
+ ('#4a3a8c','#0c0c30','#c8c8ff',1.3,(-.50,-.40,.76),.0058,115,'#fff0dc','#40408a','#ffc890',240)],
+ moods=[(TW-.0667,SKM,.22),(T5-.30,SKD,.30),(T9-.17,SKN,.17),(T10-.24,SKJ,.24)])
+def hold_cuts(acts,cuts):
+    """the half pictures just before a hard change keep the old state (no mixed picture)"""
+    fr_={round(c*FPS)-1 for c in cuts}; n=0
+    for a in acts:
+        for l in a.layers:
+            for s_ in l.strips:
+                for cb in s_.channelbags:
+                    for fc in cb.fcurves:
+                        for k in fc.keyframe_points:
+                            if round(k.co[0]) in fr_: k.interpolation='CONSTANT'; n+=1
+    print('HOLD',n)
+HC_=[T1,T4,T6,T7,T8,T11]; hold_cuts([a for a in bpy.data.actions if a not in olda],HC_+[T2,T5])
+# 4. PEOPLE
+oldp=set(bpy.data.actions); boy,girl=Person('boy'),Person('girl'); EB,EG=empty('eb'),empty('eg'); boy.root.parent=EB; girl.root.parent=EG
+for n_,a,b in(('pgar',-9,T1),('pcls',T1,TW),('pmkt',TW,T3),('pice',T3,T5),('psky',T5,T6),('pgeo',T6,T7),('pmes',T7,T8),('pdrk',T8,T9),('psno',T9,T10),('pjun',T10,T11),('ppal',T11,999)): boy.dress(n_,a,b,True,True)
+for n_,a,b in(('pgar',-9,T1),('pbed',T1,T11),('ppal',T11,999)): girl.dress(n_,a,b,True,True)
+AWAY=(60,-60,-40); BH_=.56; BU=.42; BB=lambda t:.05*sin(t*2.6)*sm(t,T5,T5+.4)+(BU*sm(t,T5,T5+.5) if t<T6 else 0)      # how high the flying bed is
+yw=lambda t:.10-2.45*(t-T9)
+def place(who,t):
+    b=who=='boy'; sg=-1 if b else 1
+    if t<T1-e_: k=sm(t,.55,1.15); return (PX+sg*lerp(1.05,.50 if b else .56,k),.30,0),(26 if b else -46)
+    if t<TW-e_: return ((PX-.92,1.65,0) if b else AWAY),(lerp(26,8,sm(t,2.55,2.85)))
+    if t<T3-e_: return ((PX+lerp(-.92,0,sm(t,TW,TW+.40)),lerp(1.65,2.3,sm(t,TW,3.40))-lerp(0,2.0,min(1,max(0,(t-3.40)/1.62))),0) if b else AWAY),0
+    if t<T4-e_: return ((PX,.30-.12*sm(t,T3,T3+.3),0) if b else AWAY),lerp(0,-10,sm(t,5.2,5.6))+22*sm(t,5.7,6.2)
+    if t<T5-e_: return AWAY if b else (PX,.86,0),0
+    if t<T6-e_:
+        if b: d=max(0,1-(t-T5)/.36); return (PX+.44,.36,BH_+BB(t)+3.6*d*d),-4
+        return (PX-.42*sm(t,T5,T5+.3),lerp(.86,1.30,sm(t,T5,T5+.3)),0),0
+    if t<T7-e_: u=max(0,t-11.18); return ((PX+.75*sm(t,11.15,11.4),.05+17*u*u,0) if b else AWAY),(-8+16*sm(t,10.2,10.9))*(1-sm(t,11.1,11.22))+180*sm(t,11.12,11.28)
+    if t<T8-e_: return ((PX,cyf(t)+.05,.36) if b else AWAY),4*sin(t*5)
+    if t<T9-e_: return ((PX,.10,0) if b else AWAY),-4
+    if t<T11-e_: return ((PX,yw(t),0) if b else AWAY),0
+    if b:
+        u=min(1,max(0,(t-T11)/1.16)); v=1-(1-u)**1.8; return (lerp(PX-4.0,PX-.44,v)+.05*sm(t,17.5,17.9),lerp(-1.5,.02,v),0),lerp(72,48,sm(t,16.5,16.9))+6*sm(t,17.5,17.9)
+    return (PX+.33,.06,0),lerp(18,-26,sm(t,16.35,16.75))+12*sm(t,17.55,17.95)
+WIND=lambda t:.30 if t<T1 else .12 if t<T3 else .8 if t<T4 else .05 if t<T5 else 1.7 if t<T6 else .2 if t<T7 else 2.2 if t<T8 else .35 if t<T9 else .7 if t<T11 else .30
+NOBLINK=lambda who,t:(who=='girl' and T4<=t<T5) or t<.3
+bump=lambda t,c,w=.20:max(0,1-abs(t-c)/w)**.6 if abs(t-c)<w else 0
+FOLD=dict(armL=(-40,-20,0),elbL=(-84,0,40),armR=(-44,20,0),elbR=(-80,0,-40))
+SHRUG=lambda k:dict(armL=(-16*k,30*k,0),elbL=(-78*k-6,0,-34*k),armR=(-16*k,-30*k,0),elbR=(-78*k-6,0,34*k))
+mixp=lambda a,b,u:{q:tuple(lerp(x,y,u) for x,y in zip(a.get(q,(0,0,0)),b.get(q,(0,0,0)))) for q in set(a)|set(b)}
+def P0b(t): k=sm(t,.5,.9); q=sm(t,1.42,1.62); return dict(mixp(dict(armL=(-6,6,0),armR=(-6,-6,0),elbL=(-14,0,0),elbR=(-14,0,0)),FOLD,k),body=(-3-7*q,0,4*q),head=(-6*k-6*q,0,-34*sm(t,.75,1.05)+46*q),legL=(-6,3,0),legR=(8,-3,0),kneR=(6,0,0))
+def P0g(t): k=sm(t,.70,1.10); j=bump(t,1.36,.12); return dict(armL=(lerp(-20,-92,k)+8*j,lerp(10,-14,k),0),elbL=(lerp(-30,-10,k)-14*j,0,0),armR=(-30*k,-14,0),elbR=(-70*k-8,0,-22),body=(5*k,0,0),head=(-4,0,-6+3*sin(t*3)),legL=(-10*k,3,0),legR=(14*k,-3,0),kneR=(22*k,0,0))
+ov('boy',-1,T1-.003,.12,P0b); ov('girl',-1,T1-.003,.12,P0g)
+def P1b(t):                                                       # points at the board, then: not my subject
+    k=sm(t,2.62,2.88); po=dict(armL=(-4,10,0),elbL=(-18,0,0),armR=(26,-112+5*sin(t*7),0),elbR=(-8,0,0)); return dict(mixp(po,SHRUG(1),k),body=(0,-3*(1-k),0),head=(-8+4*k,8*k,30*(1-k)*sm(t,1.9,2.1)+16*sin((t-2.95)*13)*sm(t,2.95,3.05)*(1-sm(t,3.3,3.45))),legL=(-3,4,0),legR=(3,-4,0))
+ov('boy',T1-.002,3.30,.001,P1b)
+HF5=((3.66,'L'),(4.05,'R'),(4.44,'L'),(4.82,'R'))
+def P2b(t):                                                       # high fives left and right
+    p=walkp(t,22,1.28); 
+    for c_,sd in HF5:
+        k=bump(t,c_,.26); g=1 if sd=='L' else -1; a,b=p['arm'+sd],p['elb'+sd]; p['arm'+sd]=(lerp(a[0],-70,k),lerp(a[1],62*g,k),0); p['elb'+sd]=(lerp(b[0],-46,k),0,0); p['head']=tuple(x+y for x,y in zip(p.get('head',(0,0,0)),(-3*k,0,-30*g*k))); p['body']=(3,0,-12*g*k)
+    return p
+ov('boy',3.30,T3-.05,.14,P2b)
+def P3b(t): h=sm(t,5.45,5.85); return dict(armL=(-52*h,-16*h+5,0),elbL=(-96*h-8,0,34*h),armR=(-52*h,16*h-5,0),elbR=(-96*h-8,0,-34*h),body=(4*h,0,0),head=(-10*(1-h)+15*sm(t,6.0,6.3),0,24*sin((t-5.0)*4)*(1-h)+13*sin((t-6.2)*15)*sm(t,6.18,6.26)),legL=(-2,3,0),legR=(2,-3,0))
+ov('boy',T3-.05,T4-.003,.16,P3b)
+GSL=dict(armL=(-24,8,0),elbL=(-74,0,46),armR=(6,-24,0),elbR=(-14,0,0),head=(0,0,14),legL=(0,4,0),legR=(0,-4,0),hipz=0)
+ov('girl',T4-.002,T5+.05,.001,lambda t:dict(GSL,head=(2*sin(t*1.4),0,14-26*sm(t,7.15,7.7)),body=(1.4*sin(t*2.4),0,0)))
+def P5g(t): k=sm(t,T5,T5+.3); u=sm(t,9.06,9.24); return dict(armL=(lerp(-24,-150*u-20*(1-u),k),lerp(8,26,k),0),elbL=(lerp(-74,-14,k),0,46*(1-k)),armR=(lerp(6,-150*u-20*(1-u),k),lerp(-24,-26,k),0),elbR=(-14,0,0),body=(-6*k,0,0),head=(-16*k,0,22*k),legL=(-86*k,7,0),legR=(-86*k,-7,0),kneL=(8*k,0,0),kneR=(14*k,0,0))
+ov('girl',T5+.05,T6-.003,.001,P5g)
+def P5b(t):
+    l=math.exp(-7*max(0,t-T5-.36))*(t>T5+.34); a=1-sm(t,T5+.2,T5+.36); u=sm(t,9.04,9.20); hip=dict(armL=(14,34,0),elbL=(-40,0,72),armR=(14,-34,0),elbR=(-40,0,-72)); up=dict(armL=(-40,118,0),elbL=(-10,0,0),armR=(-40,-118,0),elbR=(-10,0,0)); p=mixp(hip,up,max(u,a)); return dict(p,body=(14*l-6*u,0,0),head=(-10-10*u+16*l,0,10*(1-u)),legL=(-30*a-26*l-4,9,0),kneL=(50*a+50*l+2,0,0),legR=(-10*a-26*l+4,-9,0),kneR=(40*a+50*l+2,0,0),hipz=-.18*l)
+ov('boy',T5-.002,T6-.003,.001,P5b)
+def P6b(t):
+    r_=sm(t,11.10,11.22)
+    if r_>0: q=run(t,3.0,50); st=dict(legL=(-86,8,0),legR=(-86,-8,0),kneL=(84,0,0),kneR=(84,0,0)); m=mixp(st,{k:v for k,v in q.items() if k!='hipz'},r_); return dict(m,hipz=lerp(-.20,q['hipz'],r_))
+    w=bump(t,10.87,.24); w2=bump(t,10.40,.20); return dict(armR=(-58,14,0),elbR=(-112,0,-26),armL=(lerp(-26,-96,w)-60*w2*(1-w),lerp(6,58,w)+34*w2*(1-w),0),elbL=(lerp(-60,-10,max(w,w2)),0,20*(1-max(w,w2))),body=(9-7*w,0,-6*w),head=(6-20*max(w,w2)-8*sm(t,10.9,11.05),0,-8-26*w-14*w2+40*sm(t,10.96,11.06)),legL=(-86,8,0),legR=(-86,-8,0),kneL=(84-20*sin(t*4),0,0),kneR=(84+14*sin(t*4),0,0),hipz=-.20)
+ov('boy',T6-.002,T7-.003,.001,P6b)
+ov('boy',T7-.002,T8-.003,.001,lambda t:dict(armL=(-18+6*sin(t*9),92+7*sin(t*7),0),elbL=(-8,0,0),armR=(-18-6*sin(t*8),-92-7*sin(t*7+1),0),elbR=(-8,0,0),body=(-5+3*sin(t*11),5*sin(t*4.4),0),head=(-14,4*sin(t*4),6*sin(t*3)),legL=(-10,7,0),legR=(8,-7,0),kneL=(16,0,0),kneR=(8,0,0),hipz=-.04+.02*sin(t*20)))
+def P8b(t): u=sm(t,T8+.02,13.17); g=bump(t,13.60,.22); q=.02*sin(t*46)*u; return dict(armL=(-168,14,0),elbL=(lerp(-60,-8,u)-22*g,0,0),armR=(-168,-14,0),elbR=(lerp(-60,-8,u)-22*g,0,0),body=(lerp(14,-2,u)+4*g+40*q,0,0),head=(lerp(8,-12,u),0,0),legL=(lerp(-66,-12,u)-16*g,10,0),kneL=(lerp(96,14,u)+30*g,0,0),legR=(lerp(-30,6,u)-14*g,-10,0),kneR=(lerp(84,12,u)+30*g,0,0),hipz=lerp(-.36,-.02,u)-.07*g)
+ov('boy',T8-.002,T9-.02,.001,P8b)
+def P9b(t): p=walkp(t,30,1.45); p['armR']=(-14,-126,0); p['elbR']=(-14,0,0); p['armL']=(p['armL'][0]*1.2,8,0); p['body']=(5,-5,2*sin(t*8)); p['head']=(-5,-7,-6+7*sin(t*4)); return p
+ov('boy',T9-.02,T11-.003,.14,P9b)
+def P11b(t):
+    r_=1-sm(t,16.42,16.78); q=run(t,2.7,38); l=sm(t,17.45,17.9); o_=sm(t,16.75,17.15); st=dict(armL=(-46*o_,-4,0),elbL=(-58*o_-10,0,16*o_),armR=(-30*o_,-6+8*l,0),elbR=(-50*o_-10,0,-10),legL=(-6,3,0),legR=(8,-3,0),kneL=(4,0,0),kneR=(8,0,0),body=(2+9*l,0,0),head=(2+4*l,-7*l,-8+4*l+1.6*sin(t*1.7))); m=mixp(st,{k:v for k,v in q.items() if k!='hipz'},r_); return dict(m,hipz=q['hipz']*r_)
+ov('boy',T11-.002,DUR+1,.001,P11b)
+def P11g(t): l=sm(t,17.6,18.0); s_=sm(t,18.5,18.8); return dict(armL=(-40,6,0),elbL=(-70,0,20),armR=(-40,-6,0),elbR=(-70,0,-20),body=(2,0,0),head=(-2+7*l,4*l,(-16*sm(t,16.4,16.7))*(1-l)+8*l+2*sin(t*1.4)),legL=(-2,2,0),legR=(3,-2,0))
+ov('girl',T11-.002,DUR+1,.001,P11g)
+animate()
+AG=lambda t:(-90*(1-sm(t,T5,T5+.30)) if T4-e_<=t<T6-e_ else 0); HG=lambda t:(lerp(.80,.92,sm(t,T5,T5+.30))+BB(t) if T4-e_<=t<T6-e_ else .95)
+pitch(EG,lambda t:place('girl',t)[0],AG,HG,T4-.2,T6+.2)
+for o in girl.lids:                                               # asleep: lids shut
+    for f in range(round(T4*FPS),round(T5*FPS)+1): o.scale[2]=1; o.keyframe_insert('scale',index=2,frame=f)
+sparkle(girl,[(-1,T1-HF),(T5+.2,T6-HF),(T11,DUR+1)])
+hold_cuts([a for a in bpy.data.actions if a not in oldp],HC_)
+# the people of the bazaar
+def five(sd,c_,x,y,yw_):
+    def fn(t): k=bump(t,c_,.26); w=.5*sm(t,c_-.75,c_-.3); u=max(k,w); s_='R' if sd=='L' else 'L'; g=1 if s_=='L' else -1; return {'pos':(PX+x+(-1 if sd=='L' else 1)*1.7*(1-sm(t,TW-.05,TW+.24)),y,.0),'yaw':yw_,'arm'+s_:(-70*u-6,40*g*u,0),'elb'+s_:(-60*u+30*k-8,0,0),'body':(0,0,6*sin(t*3+x)),'head':(-2,0,8*sin(t*2+y)),'legL':(-4,3,0),'legR':(5,-3,0),'hipz':.03*abs(sin(t*6+x))}
+    return fn
+yb_=lambda c_:place('boy',c_)[0][1]
+for (c_,sd),o_ in zip(HF5,('p1','p2','p3','p4')): x_=-1.02 if sd=='L' else 1.02; Extra('npc',o_,TW-.0667+HF,T3,five(sd,c_,x_,yb_(c_)-.05,58 if sd=='L' else -58),step=1); burst(c_,(PX+x_*.56,yb_(c_)-.10,1.52),['#ffe27a','#ffffff','#ff8ad0'],46,.7,.022,.4,.45,3.2,600+int(c_*10)); burst(T3+.03,(PX+x_,yb_(c_),1.0),['#ffffff','#dcecff'],90,1.2,.05,.8,.7,.8,620+int(c_*10))
+# her friends
+def friend(x,y,a,b,ph,kind):
+    def fn(t):
+        k=sm(t,16.2+ph*.1,16.5+ph*.1); g=.5+.5*sin(t*9+ph*2); p={'pos':(PX+x,y,.02*abs(sin(t*7+ph))),'yaw':lerp(a,b,k),'body':(3+3*g*k,0,3*sin(t*2+ph)),'head':(4*g,5*sin(t*2+ph),10*sin(t*1.7+ph)),'legL':(-3,2,0),'legR':(3,-2,0)}
+        if kind==0: p.update(armR=(-62,12,0),elbR=(-108,0,-24),armL=(-20,6,0),elbL=(-40,0,20))
+        elif kind==1: p.update(armL=(-58,-14,0),elbL=(-104,0,28),armR=(-58,14,0),elbR=(-104,0,-28))
+        else: p.update(armL=(-60-10*g,20,0),elbL=(-30,0,0),armR=(-14,-8,0),elbR=(-50,0,-30))
+        return p
+    return fn
+for i_,(x,y,a,b,kd) in enumerate(((-1.42,1.15,60,30,0),(1.42,.72,-70,-34,1),(-.42,1.95,20,2,1),(1.05,2.05,-30,-16,2))): Extra('girl','pfr%d'%(i_+1),T11,DUR+1,friend(x,y,a,b,i_,kd),step=2)
+print('INFO_mark3',round(time.time()-t00,1))
+# 5. MOVING THINGS
+oldm=set(bpy.data.actions); FR=lambda a,b:range(int(a*FPS)-1,int(b*FPS)+2); clamp=lambda x:min(1,max(0,x))
+def inhand(P,sd,s_,t0,t1,nm,loc=(0,-.10,-.33),rx=90): e=empty(nm); e.parent=P.J['elb'+sd]; e.location=loc; e.rotation_euler=(rad(rx),0,0); return pbottle(e,s_,t0,t1,1.5,nm)
+inhand(girl,'L',.15,-1,T1-HF,'pbA'); pE=empty('pbB'); pbottle(pE,.21,T11,DUR+1,1.5,'pbB'); GB=lambda t:V3(place('girl',t)[0])+V3((-.05,-.44,1.02+.008*sin(t*2)))
+anim(pE,lambda t:(tuple(GB(t)),(0,0,-4+3*sin(t*1.3))),T11,DUR+1,True); movehalo(WD[11],lambda t:GB(t)+V3((0,.05,.10)),.85,'#ff62ae',.42,T11,DUR-.3)
+nb_=empty('pbC'); nb_.location=(PX+1.45,1.86,.525); pbottle(nb_,.24,T4,T5+.1,1.6,'pbC'); movehalo(WD[4],lambda t:(PX+1.45,1.80,.66),1.0,'#ff62ae',.5,T4,T5)
+SPR=(PX-.02,.02,1.52)                                              # the spray
+for t_,n_,R_s in((1.34,150,1.1),(1.42,220,1.9),(1.52,260,2.6)): burst(t_,SPR,['#ff9acb','#ffd6ea','#ffffff','#ff6ab0'],n_,R_s,.030,-.25,.95,1.5,640+int(t_*100))
+scent(lambda u:V3((PX-.05,0,1.5)).lerp(V3((PX-.5,.3,1.5)),sm(u,0,.25))+V3((.62*sin(u*13)*sm(u,.12,.4),-.62*cos(u*13)*sm(u,.12,.4)-.1,.75*sin(u*4.2)*sm(u,.2,1)-.2*u)),1.34,1.80,WD[0],.018,.4,.45,.9)
+scent(lambda u:(PX+3.0-4.6*u+.3*sin(u*9),-2.6+4.6*u,1.0+1.5*sin(u*3.0)+.2*sin(u*11)),1.95,2.75,WD[1],.022,.5,.5,1.0)
+scent(lambda u:(PX+3.2*cos(u*7.5),6.5-7.6*u,2.7+.9*sin(u*9)),3.55,4.75,WD[2],.026,.55,.5,1.2)
+scent(lambda u:(PX+(3.6-2.5*u)*cos(u*8.5+.6),.4+(3.4-2.4*u)*sin(u*8.5+.6),.30+1.9*u*u),5.12,6.30,WD[3],.022,.6,.55,.7)
+scent(lambda u:(PX+1.45-1.3*sm(u,0,.35)+.55*cos(u*15)*sm(u,.2,.6),1.8-.9*sm(u,0,.4)+.55*sin(u*15)*sm(u,.2,.6),.95+1.9*u),6.95,7.95,WD[4],.022,.6,.55,1.1)
+scent(lambda u:(PX+(2.4-.6*u)*cos(u*10+2),.9+(2.6-.8*u)*sin(u*10+2),.6+2.4*u),8.15,9.35,WD[5],.028,.6,.5,1.3)
+scent(lambda u:(PX+(2.8-1.5*u)*cos(u*12),(2.8-1.5*u)*sin(u*12),6.0-4.6*u),9.72,10.75,WD[6],.024,.55,.55,1.2)
+scent(lambda u:(PX+1.5*cos(u*11),CY0+3-CV*(.05+u*1.0)+.4,1.7+.9*sin(u*11)),11.66,12.64,WD[7],.026,.22,.5,1.2)
+scent(lambda u:(PX+(1.7-.2*u)*cos(u*13+1),.05+(1.5-.2*u)*sin(u*13+1),.3+3.9*u),12.95,13.95,WD[8],.026,.5,.55,1.2)
+scent(lambda u:(PX+1.05*cos(u*15),yw(lerp(14.15,15.62,u))+.75*sin(u*15),1.2+.7*sin(u*8)),14.15,15.58,WD[10],.024,.45,.45,1.0)
+scent(lambda u:V3((PX+.28,-.3,1.3)).lerp(V3((PX-.4,-.1,1.5)),sm(u,.0,.3))+V3((.95*sin(u*12)*sm(u,.1,.5),.80*cos(u*12)*sm(u,.1,.5)+.2,1.0*u-.25)),16.62,17.7,WD[11],.016,.6,.32,.8)
+# the bed that leaves the room
+bd=bed30(T4,T6-HF); anim(bd,lambda t:((PX,0,BB(t)),(1.2*sin(t*1.7)*sm(t,T5,T5+.5)-5*sm(t,T5,T5+.4),1.8*sin(t*1.3)*sm(t,T5,T5+.5),180)),T4,T6,True)
+Q_={}; q6=('qlA','qlB','qlC','qlD','qlE','qlF'); put3(Q_,-9,8,-12,8,0,0,'qlA'); [Q_.__setitem__((x,y,0),q6[((x+9)//3*2+(y+12)//3*3+((x+9)//3)*((y+12)//3))%6]) for x in range(-9,9) for y in range(-12,9)]; [put3(Q_,x,x,-12,8,-3,-1,q6[(y_//3)%6]) for x in(-9,8) for y_ in(0,)]; put3(Q_,-9,8,-12,-12,-3,-1,'qlC')
+bl=empty('blk'); kid(solo(Q_,.07,(0,0,0),.06,'blk',T4,T6-HF),bl); anim(bl,lambda t:((PX,.50-.12*sm(t,T5,T5+.3),1.02+.012*sin(t*2.4)*(1-sm(t,T5,T5+.2))+BB(t)-.17*sm(t,T5,T5+.3)),(0,0,0),(1,1-.45*sm(t,T5,T5+.3),1-.7*sm(t,T5,T5+.3))),T4,T6,True,True)
+scarf(lambda t,q:V3((PX+.48+.16*sin(q*5-t*9)*q,.52+1.35*q,BH_+BB(t)+1.36+.10*q+.22*q*sin(q*6-t*8))),T5+.34,T6-HF,18,.13,.03); burst(T5+.36,(PX+.44,.30,BH_+.95),['#ffe08a','#ff8ad0','#ffffff'],150,1.8,.035,.4,.7,2.6,661)
+q_m=(PX+3,75,20); skysquare(WD[5],23,'#ffd9a8',1.05,lambda t:(q_m[0],q_m[1],q_m[2]-64*(1-sm(t,T5-.12,T5+.42))),T5+.02,T6-HF,'#f0a890','moon5'); halo(WD[5],[((q_m[0],q_m[1]-2,q_m[2]),92)],'#ff9ac8',.22,1.7,.02,T5+.15)
+# thoughts in bubbles: he waves them away, the one with her in it stays
+TB=[((PX-1.35,-.25,1.75),.34,10.87),((PX+.95,-.55,1.05),.26,10.91),((PX-.95,.5,2.65),.42,10.98),((PX+.2,.9,3.25),.34,11.04),((PX-2.1,.9,2.2),.38,10.95)]
+for i_,(p_,R_b,tp) in enumerate(TB): bub30(p_,R_b,.10,T6+.35+.10*i_,tp,i_); burst(tp,(p_[0],p_[1],p_[2]+.1),['#c8e8ff','#ffb4e6','#ffffff'],70,.9,.030,.3,.5,2.4,670+i_)
+hb_=empty('thb'); HB=lambda t:(PX+1.22+.05*sin(t*1.6),.15,2.35+.07*sin(t*2.1)); HBk=lambda t:back((t-10.0)/.5)*(1+.16*bump(t,11.0,.14))
+bub30(HB,.74,0,10.02,T7,1); movehalo(WD[6],lambda t:HB(t),2.6,'#ff70c0',.45,10.05,T7-HF); Extra('girl','pgar',10.02,T7,lambda t:{'pos':(0,0,0),'yaw':-14+10*sin(t*2),'armL':(-150-14*sin(t*9),14,0),'elbL':(-20,0,0),'armR':(-20,-10,0),'elbR':(-50,0,-20),'body':(0,0,4*sin(t*3)),'head':(-2,6*sin(t*3),0)},hb_); anim(hb_,lambda t:((HB(t)[0],HB(t)[1],HB(t)[2]-.52),(0,0,0),.58*HBk(t)),10.0,T7,False,True)
+# cart, sun
+ct=empty('cart'); kid(solo(mcart(),.115,(0,0,0),.10,'cart',T7,T8-HF),ct); anim(ct,lambda t:((PX,cyf(min(t,T8-HF*1.01)),.24+.012*sin(t*37)),(1.2*sin(t*17),1.5*sin(t*13),0)),T7,T8,True)
+def sparks(t0,t1,P,n=110,c='#ffc050',seed=1):                      # sparks from the wheels
+    rr=random.Random(seed); it=[]
+    for i in range(n): a=t0+(t1-t0)*i/n; burst(a,P(a),[c,'#fff0b0'],7,.7,.020,2.2,.35,4.0,700+i) if i%5==0 else None
+sparks(T7+.03,T8-.2,lambda t:(PX+(.48 if int(t*50)%2 else -.48),cyf(t)+.6,.16))
+SUNP=(PX+1.0,170,82); skysquare(WD[7],34,'#ff2a10',1.15,lambda t:(SUNP[0],SUNP[1]+(cyf(t)-CY0),SUNP[2]),T7+HF,T8-HF,0,'sun7'); hs=halo(WD[7],[((0,0,0),190)],'#ff9a50',.50,1.6,.02); show(hs,T7,T8-HF)
+for f in FR(T7,T8): hs.location=(SUNP[0],SUNP[1]-2+(cyf(min(max(f/FPS,T7),T8-e_))-CY0),SUNP[2]); hs.keyframe_insert('location',frame=f)
+# the heart he carries
+HS=.185; he=empty('heart30'); hobs=noshadow(solo(heartS(6,('hrt','hrt')),HS,(-HS/2,-HS/2,0),.42,'heart30',T8,T11-HF)); kid(hobs,he)
+def HRT(t):
+    k=sm(t,T9-.10,T9+.20); u=sm(t,T8+.02,13.17); b=(beat(t)%1.0); pu=1+.055*math.exp(-b*6); y=place('boy',min(max(t,T8),T11-e_))[0][1]
+    a=V3((PX,.02,lerp(2.66,3.18,u)-.10*bump(t,13.60,.22))); c_=V3((PX+.60,y+.12,2.20+.03*abs(sin(t*1.45*tau)))); p=a.lerp(c_,k); return p,lerp(1.0,.50,k)*pu,k
+anim(he,lambda t:(tuple(HRT(t)[0]),(0,lerp(0,12,HRT(t)[2]),lerp(4*sin(t*2),-10,HRT(t)[2])),HRT(t)[1]),T8,T11,True,True)
+movehalo(WD[8],lambda t:HRT(t)[0]+V3((0,.5,.1)),6.0,'#ff3a5a',.50,T8,T9+.1); movehalo(WD[10],lambda t:HRT(t)[0]+V3((0,.35,.1)),2.6,'#ff4a68',.40,T9+.1,T11-HF); burst(T9,(PX,.0,2.6),['#ff4a68','#ffd0d8','#ffffff'],240,3.2,.05,.3,.8,2.4,690); burst(13.58,(PX,.0,3.1),['#ff4a68','#ff9aa8','#ffe0a0'],170,2.6,.045,.2,.7,2.8,691)
+lh=lamp(WD[8],(PX,-.9,3.0),'#ff5a6a',0,.8); lh.data.specular_factor=0; lh.data.animation_data_clear(); [(setattr(lh.data,'energy',v),lh.data.keyframe_insert('energy',frame=t*FPS)) for t,v in((0,0),(T8-.02,0),(T8,130),(T9,130),(T9+.2,0))]
+hold_(boy,'L',roseS(),.016,T11,DUR+1,90)
+comet(WD[11],'#ff8ac4',150,1.15,2.3,2.2,(PX,.15,.05),17.0,DUR+1,.40,.040,7,.8,.30)
+hold_cuts([a for a in bpy.data.actions if a not in oldm],HC_); print('INFO_mark4',round(time.time()-t00,1))
+# 6. CAMERA (looks to +y; right in the picture = +x)
+A_=lambda p:At(tuple(p)); W3=lambda x,y,z:At((PX+x,y,z)); FB=BY-.24*BS
+PASS=[(0,.45),(T1-.12,T1+.12),(TW-.05,T2+.5),(T3-.1,T3+.6),(T4-.18,T4+.3),(T5-.05,T5+.5),(T6-.2,T6+.2),(11.2,T7+.2),(T8-.3,T8+.4),(T9-.05,T10+.9),(T11-.3,T11+.35),(19.0,99)]
+KEYS=[(-.4,W3(0,FB-.16,2.2),W3(0,FB+1,2.2),18.5,0,0),(0,W3(0,FB-.16,2.2),W3(0,FB+1,2.2),18.5,0,'line'),(.05,W3(0,FB-.26,2.2),W3(0,FB+1,2.2),18.5,0,'line'),(.66,W3(.25,-3.75,1.15),W3(.05,4,3.35),18.5,-5,'hit'),(1.10,W3(.12,-3.35,1.12),W3(0,4,3.25),18.5,-1,'glide'),(1.50,W3(-.02,-3.0,1.25),W3(0,4,3.0),18.5,2,'glide'),(T1,W3(0,-1.9,1.50),W3(0,3,1.9),18.5,0,'rush'),
+ (T1,W3(.10,-3.9,1.55),W3(.10,3,2.35),18.5,0,'cut'),(T1+.05,W3(.10,-3.85,1.55),W3(.10,3,2.35),18.5,0,'line'),(2.35,W3(.22,-2.2,1.50),W3(.02,4,2.62),18.5,-2,'glide'),(3.02,W3(.0,-1.45,1.55),W3(0,4,2.78),18.5,1,'glide'),(3.62,W3(-.20,-2.75,1.75),W3(0,3,2.45),18.5,2,'glide'),
+ (4.40,W3(.45,-3.55,2.35),W3(0,2,2.15),18.5,-3,'glide'),(4.95,W3(.10,-3.75,2.10),W3(0,2,2.05),18.5,0,'glide'),(5.40,W3(-1.30,-3.25,.62),W3(-.05,1,1.85),18.5,6,'hit'),(5.85,W3(-.35,-3.35,.40),W3(0,1,1.95),18.5,1,'glide'),(6.26,W3(.75,-3.0,.48),W3(0,1,1.90),18.5,-4,'glide'),(6.46,W3(.60,-2.3,2.7),W3(.25,-.9,.2),18.5,-10,'whip'),(T4,W3(.30,-1.25,.16),W3(.30,-1.20,-1),18.5,-14,'rush'),
+ (T4,W3(0,-.75,13.6),W3(0,-.70,0),18.5,14,'cut'),(T4+.05,W3(0,-.75,12.6),W3(0,-.70,0),18.5,13,'line'),(7.12,W3(.10,-3.1,5.9),W3(0,-.25,.3),18.5,-3,'hit'),(7.52,W3(-.10,-3.5,4.7),W3(0,.10,.7),18.5,1,'glide'),(T5-.02,W3(-.25,-3.9,2.6),W3(0,.6,1.35),18.5,3,'glide'),
+ (8.50,W3(-1.05,-2.60,1.75),W3(.05,1,2.95),18.5,-7,'hit'),(8.98,W3(-.40,-2.70,1.50),W3(0,1,2.95),18.5,-2,'glide'),(9.20,W3(.45,-3.45,1.20),W3(0,1,2.68),18.5,5,'hit'),(9.42,W3(.30,-3.30,1.35),W3(0,1,2.62),18.5,-3,'glide'),(T6,W3(.0,-4.5,-3.2),W3(0,-3.2,-9),18.5,16,'rush'),
+ (T6,W3(0,-.65,8.4),W3(0,-.60,0),18.5,-40,'cut'),(T6+.05,W3(0,-.65,8.0),W3(0,-.60,0),18.5,-36,'line'),(10.10,W3(.05,-1.55,5.6),W3(0,-.65,0),18.5,-6,'glide'),(10.42,W3(1.15,-2.75,1.35),W3(.15,0,1.75),18.5,8,'hit'),(10.80,W3(.35,-2.95,1.15),W3(.12,0,1.85),18.5,2,'glide'),(11.12,W3(-.25,-2.85,1.25),W3(.10,0,1.90),18.5,-3,'glide'),(11.36,W3(-.55,-.1,1.5),W3(0,6,2.5),18.5,-9,'whip'),(T7,W3(0,6.5,2.3),W3(0,12,2.6),18.5,0,'rush'),
+ (T7,(.0,-1.3,1.45),(0,6,2.4),18.5,0,'cut'),(T7+.05,(.12,-1.6,1.35),(0,6,2.5),18.5,0,'line'),(11.84,(.85,-2.75,.85),(-.02,3,2.35),18.5,-8,'hit'),(12.14,(.10,-3.05,.90),(0,3,2.32),18.5,2,'glide'),(12.44,(-.62,-2.95,1.0),(0,4,2.62),18.5,6,'glide'),(12.68,(-.30,-2.9,1.5),(.2,8,4.3),20,2,'glide'),(T8,(.0,-2.4,2.9),A_((SUNP[0],SUNP[1]-CV*(T8-T7),SUNP[2])),150,0,'rush'),
+ (T8,W3(0,-.75,2.72),W3(0,1,2.72),18.5,0,'cut'),(T8+.05,W3(0,-1.0,2.74),W3(0,1,2.74),18.5,0,'line'),(13.17,W3(.95,-3.7,.42),W3(0,1,2.75),18.5,8,'hit'),(13.55,W3(.10,-3.75,.40),W3(0,1,2.70),18.5,1,'glide'),(13.95,W3(-.45,-3.7,.75),W3(0,1,2.55),18.5,-3,'glide'),
+ (14.40,W3(-.75,-4.0,.85),W3(.05,2,2.45),18.5,-6,'hit'),(14.82,W3(.10,-4.75,.95),W3(.05,1,2.35),18.5,-1,'glide'),(15.08,W3(.85,-5.35,.55),W3(.05,0,2.25),18.5,7,'hit'),(15.40,W3(.20,-6.2,.85),W3(.05,-1,2.05),18.5,2,'glide'),(T11,W3(-2.3,-6.6,1.35),W3(-.4,-1,1.7),18.5,-7,'whip'),
+ (T11,W3(-3.0,-4.6,1.35),W3(-1.1,0,1.7),18.5,-7,'cut'),(T11+.04,W3(-2.8,-4.55,1.35),W3(-1.0,0,1.72),18.5,-7,'line'),(16.02,W3(-.35,-4.65,2.25),W3(.10,2,2.95),18.5,4,'hit'),(16.46,W3(.60,-4.35,2.0),W3(.05,1.5,2.75),18.5,0,'glide'),(16.78,W3(.42,-1.95,1.40),W3(-.02,.15,1.70),18.5,-5,'hit'),(17.40,W3(.22,-1.78,1.46),W3(-.03,.15,1.72),18.5,-2,'glide'),(18.30,W3(.02,-1.60,1.50),W3(-.03,.15,1.74),18.5,0,'glide'),(18.98,W3(-.05,-1.50,1.52),W3(-.02,.15,1.74),18.5,1,'glide')]
+GE=GB(DUR)+V3((0,-.24*.21,.42*.21)); KEYS+=[(19.20,W3(.10,-1.35,1.40),A_(GE+V3((0,.2,.2))),18.5,2,'glide'),(DUR-.034,tuple_:=At(tuple(GE+V3((0,-.010,0)))),A_(GE+V3((0,1,0))),18.5,0,'rush'),(DUR+.4,At(tuple(GE+V3((0,-.008,0)))),A_(GE+V3((0,1,0))),18.5,0,'line')]
+fly(KEYS,shakes=((.66,.012),(5.40,.012),(7.12,.020),(8.50,.03),(9.20,.03),(10.42,.015),(11.82,.03),(12.18,.02),(13.17,.035),(13.58,.035),(14.40,.02),(15.08,.02),(16.02,.012),(16.78,.012)))
+veil(T1,'#ff8ec6',1.25,.13,.16); veil(T4,'#7ec4ff',1.25,.05,.09); veil(T9,'#ff4a60',.9,.06,.17,.30); veil(T7,'#ff8428',1.0,.12,.10); veil(T8,'#ff6a58',.9,.035,.05)
+cover(T6,('#ffffff','#fff0f8','#e8e0ff'),.18,90,'#ffb8dc',.085,1.0,1.35,2.8,None,.16,5)
+PIL={}; [PIL.__setitem__((x,y,z),('jlog' if (x+y)%3 else 'nightcarv') if z%6 else 'gilt') for x in range(-5,5) for y in range(-5,5) for z in range(-24,24) if x in(-5,4) or y in(-5,4)]; sweep(T11,PIL,.085,.17,.16,1.0,1)
+calm_rim(); print('INFO_mark5',round(time.time()-t00,1))
+# 7. WORDS. fr_ = share of the picture's width that the word fills
+wid=lambda t,st='heavy':wwidth(t,st)
+QK=lambda text,b,g_:(dict(exit='quick'),g_-.21-.012*len(text)) if b==99 else ({},b)   # out=99: the word is gone exactly at g_, in a quick shrink
+def FX(text,a,b,g_,vs,loc,rot,**k): x_,b=QK(text,b,g_); st=dict(style='heavy',em=.9,gap=.025,**x_); st.update(k); w_=word(text,a,b,vs,loc,rot,**st); gone([w_],g_); return w_
+def LINE(ws,b,g_,t,u,v,d,fr_,sp=3.4,on=None,**k):
+    """words of one line next to each other, same block size, with a real gap"""
+    n=[wid(w_) for w_,_ in ws]; T_=sum(n)+sp*(len(ws)-1); x=0; st=dict(style='heavy',em=1.05,gap=.025); st.update(k); r=[]
+    for (w_,a),q in zip(ws,n): x_,b_=QK(w_,b,g_); z_=W(w_,a,b_,t,u+2*fr_*((x+q/2)/T_-.5),v,d,fr_*2*d*18/campose(t)[2]*ASP/T_,**st,**x_); (stick(z_,on,t) if on else None); gone([z_],g_); r.append(z_); x+=q+sp
+    return r
+def hung(ws,t0,t1,top,c='#c8a060',em=.35,th=.010):
+    """thin cords from a word up to what it hangs on"""
+    it=[]
+    for w_ in ws:
+        M=TR(*w_.loc)@w_.rot.to_4x4(); X=[l[0] for l in w_.L]
+        for x in(min(X),max(X)): p=M@V3((x,.02,0)); it.append(((p.x,p.y,(p.z+top)/2),(th,th,abs(top-p.z))))
+    o=cubes(it,plainmat('cord'+c,c,em),None,'cord'); o.visible_shadow=False; show(o,t0,t1); return o
+def ROW(ws,g_,W_m,loc,sp=3.4,b=99,rot=(0,0,0),**k):
+    """words of one line that stand (or lie) in the world, W_m metres wide"""
+    n=[wid(w_) for w_,_ in ws]; vs=W_m/(sum(n)+sp*(len(ws)-1)); loc=(loc[0],loc[1],vs*3.5+.03) if loc[2] is None else loc; x=-(sum(n)+sp*(len(ws)-1))/2; r=[]
+    for (w_,a),q in zip(ws,n): r.append(FX(w_,a,b,g_,vs,(loc[0]+(x+q/2)*vs,loc[1],loc[2]),rot,**k)); x+=q+sp
+    return r
+LY=[l.upper().replace(',','').split() for l in open('lyrics.txt')]; Z=lambda l,*it:tuple((LY[l][i],t) for i,t in it)      # Z(line,(word number,second),...)
+GD,WH,PK=dict(front='gd:gold',back='mahog'),dict(front='white',back='navy_wool'),dict(front='gd:rose',back='white')
+# 1 garden
+r_=LINE(Z(0,(0,.22)),99,T1-HF,1.45,0,.75,6.6,.56,ent='pop',front='white',back='sblm',em=1.25); hung(r_,.3,T1-HF,14,'#ffd0e4',.4,.014)
+ROW(Z(0,(1,.76)),T1-HF,4.7,(PX,FB-.13,3.75),ent='pop',front='white',back='gd_ruby2',em=1.5)
+LINE(Z(0,(2,1.12),(3,1.30)),99,T1-HF,1.55,0,-.62,2.5,.80,ent='rise',front='gd:gold',back='mahog',em=1.15)
+# 2 class: chalk on the board
+CK=dict(front='white',back='chkb',em=1.25); G2=F_(3.60); q_=ROW(Z(0,(4,1.90)),G2,1.7,(PX-1.75,RYB-.60,4.55),ent='pop',**CK)+ROW(Z(0,(5,2.26)),F_(3.16),4.5,(PX+.05,RYB-.62,3.38),ent='pop',front='gd:gold',back='chkb',em=1.35)+ROW(Z(0,(6,2.72),(7,2.90)),G2,2.5,(PX+1.3,RYB-.60,2.42),ent='pop',**CK)
+q_+=ROW(Z(0,(8,3.05)),G2,4.0,(PX+.05,RYB-.95,3.42),ent='drop',rot=(0,-5,0),front='gd:ruby',back='white',em=1.0); [stick(z_,EBW,TW-.05) for z_ in q_]
+# 3 bazaar: neon
+G3=F_(5.16); r_=LINE(Z(1,(0,3.40),(1,4.12)),99,G3,4.70,0,.72,4.4,.70,ent='pop',front='neoY',back='nbrk',em=1.9)+LINE(Z(1,(2,4.35),(3,4.60),(4,4.85)),99,G3,4.70,0,.49,4.2,.86,ent='pop',front='neoP',back='nbrk',em=2.0); hung(r_,3.42,T3+.1,12,'#6a5a78',.15,.012)
+# 4 ice
+r_=LINE(Z(1,(5,5.02)),99,T4-HF,5.85,0,.74,5.0,.66,ent='drop',front='gd:ice',back='bice',em=1.35)+LINE(Z(1,(6,5.38),(7,5.66)),99,T4-HF,5.85,0,.50,4.9,.76,ent='drop',front='white',back='bice',em=1.35); hung(r_,5.3,6.45,12,'#c8e6ff',.5,.012)
+ROW(Z(1,(8,5.92),(9,6.20)),T4-HF,2.0,(PX+.12,-.85,None),ent='pop',front='gd:ruby',back='white',em=1.4)
+# 5 room
+ROW(Z(2,(0,6.72),(1,7.00)),7.74,5.0,(PX,-2.05,.05),ent='pop',rot=(-90,0,0),front='white',back='nightcarv',em=1.5)
+LINE(Z(2,(2,7.52),(3,7.80)),99,8.34,7.92,0,.62,4.6,.80,ent='rise',front='gd:rose',back='white',em=1.35)
+# 6 dream sky
+LINE(Z(2,(4,8.20)),99,T6-.10,9.25,0,.82,10,.38,ent='pop',front='white',back='elyG',em=1.2); LINE(Z(2,(5,8.50)),99,T6-.10,9.25,0,.59,10,.80,ent='pop',gap=.10,front='puffa',back='elyV',em=1.0); LINE(Z(2,(6,9.14)),99,T6-.08,9.32,0,.265,7.4,.86,ent='pop',front='gd:gold',back='elyV',em=1.6)
+# 7 geode
+ROW(Z(3,(0,9.70)),10.38,3.9,(PX,-2.05,.05),ent='pop',rot=(-90,0,0),front='white',back='elyV',em=1.6)
+LINE(Z(3,(1,10.46)),99,11.26,10.95,0,.83,4.4,.38,ent='drop',front='white',back='elyV',em=1.3); LINE(Z(3,(2,10.78)),99,11.28,10.95,0,.57,4.2,.86,ent='pop',front='cryb',back='elyV',em=1.5)
+ROW(Z(3,(3,11.30)),T7-HF,4.6,(PX,7.6,3.9),ent='pop',front='white',back='elyV',em=1.7)
+# 8 badlands: words on the rock arches, the last one on the sun
+CB=empty('cban'); anim(CB,lambda t:((PX,cyf(min(t,T8-HF*1.01)),.24),(1.2*sin(t*17),1.5*sin(t*13),0)),T7,T8,True); PO=ns(cubes([((sg*1.62,.62,1.62),(.07,.07,3.0)) for sg in(-1,1)]+[((0,.62,3.12),(3.36,.07,.07)),((0,.62,.10),(3.3,.10,.10))],plainmat('banp','#ffc24a',.5),None,'banp')); kid([PO],CB); show(PO,T7,T8-HF)
+bn_=ROW(Z(3,(4,11.60),(5,11.90),(6,12.10)),T8-HF,3.05,(PX,cyf(T7)+.60,2.98),sp=4.6,ent='pop',front='white',back='mahog',em=1.5); [stick(z_,CB,T7+e_) for z_ in bn_]
+SE=empty('sunE'); anim(SE,lambda t:((PX,cyf(min(t,T8-HF*1.01)),0),(0,0,0)),T7,T8); nh_=LINE(Z(3,(7,12.44)),99,T8-HF,12.50,.02,.47,34,.30,ent='pop',front='inkb',back='gilt',em=.05); [stick(z_,SE,12.50) for z_ in nh_]
+# 9 deep dark
+LINE(Z(4,(0,12.88)),99,T9+.02,13.55,-.02,.74,11.4,.70,ent='pop',front='gd:ice',back='dsbr',em=1.7); ROW(Z(4,(1,13.58)),T9+.12,1.85,(PX-.14,-1.25,None),ent='pop',front='gd:ruby',back='white',em=1.6)
+# 10, 11 on the road
+r_=LINE(Z(4,(2,14.20),(3,14.40)),99,15.17,14.62,.06,.84,4.3,.56,ent='pop',front='white',back='waln',em=1.2)+LINE(Z(4,(4,14.64)),99,15.19,14.72,.06,.60,4.3,.66,ent='pop',front='gd:gold',back='mahog',em=1.4); hung(r_,14.2,15.1,5.0,'#8a6440',.2,.014)
+r_=LINE(Z(4,(5,15.17)),99,T11-HF,15.36,0,.70,6.4,.84,ent='drop',front='gd:gold',back='jlog',em=1.4); hung(r_,15.2,T11-HF,5.2,'#5c9e34',.2,.016)
+# 12 palace
+r_=LINE(Z(5,(0,15.88)),99,16.70,16.10,0,.54,3.75,.82,ent='pop',front='gd:gold',back='curt',em=1.35); hung(r_,15.9,16.6,9,'#ffc84a',.5,.014)
+r_=LINE(Z(5,(1,16.90),(2,17.12),(3,17.46)),99,18.34,17.75,0,.79,3.0,.86,ent='pop',front='white',back='curt',em=1.25); LINE(Z(5,(4,17.70),(5,17.87)),99,18.34,17.95,0,.58,2.9,.72,ent='pop',front='gd:rose',back='white',em=1.3); LINE(Z(5,(6,18.37)),50,DUR+1,18.75,0,.70,2.9,.92,ent='pop',front='gd:gold',back='curt',em=1.55)
+print('INFO_mark7',round(time.time()-t00,1)); swaying(); check_words(); finish_film()

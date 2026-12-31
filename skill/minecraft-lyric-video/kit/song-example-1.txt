@@ -1,0 +1,72 @@
+# SONG FILE: Pyar Ki Si. The only file that changes from song to song. Copy it, then change the numbers.
+# (The song's words are not included: capital words like LANAB are filler of the same length, so sizes and times stay true.)
+# All times are seconds in the video (not in the full song). Print them with part.py
+exec(open('stage.py').read()); exec(open('worlds.py').read())
+# 1. LENGTH, BEAT, CHANGES: frames at 30 fps, one beat, first bar, when each world starts (on a drum hit), walking speed
+start(942,.4616,1.85,[0,3.24,6.0,10.15,15.7,21.7,25.86],[(0,1.3),(3.8,1.3),(4.35,0),(5.7,0),(6.2,1.3),(10.0,1.25),(10.7,0),(15.45,0),(16.1,2.7),(18.7,2.7),(19.6,0),(40,0)])
+# 2. WORLDS: y = where the couple is at that moment, so every world is built around them
+y2,y3,y5,y6=cy(7.2),cy(11),cy(22),cy(26); yS=cy(20)-26
+village(WD[0]); lake_bridge(WD[1],cy(5)); market(WD[2],y2); shop_sign(WD[2],MARK,1.15,cy(9.4)+3.9,2.7)
+mirror_lake(WD[3],y3); snow_village(WD[4],cy(17.4),yS); palace(WD[5],y5); sunset_hill(WD[6],y6)
+# 3. SKY AND LIGHT for each world: horizon, top, sun colour, strength, where the sun is, haze, soft light, its colour
+sky([('#ffd3a0','#4f90e4','#ffdca4',4.6,(.75,.55,.5),.0085,26,'#ffe6cc'),('#3a4a94','#0a1038','#c4d4ff',2.6,(.8,-.35,.6),.0060,62,'#ffe2c4'),('#3c2f6e','#0c0f34','#b4c0ff',1.0,(.3,-.7,.8),.009,100,'#ffd8b0'),('#ffbfae','#4f86dc','#ffd8b0',4.4,(-.75,-.5,.42),.0050,18,'#fff0e4'),('#ffd9c4','#4c7cd4','#ffdcae',4.3,(-.7,.5,.42),.0070,22,'#fff2e4'),('#4a3a80','#0c1032','#d4d4ff',1.3,(.35,.6,.8),.005,95,'#ffe4c4'),('#ffb070','#5a5ac0','#ffbe80',4.2,(-.55,-.35,.42),.0048,74,'#ffe0c8')])
+# 4. CAMERA, one take: (time, place from the couple, point it looks at, lens). Use a different move in every world
+camera([(-.4,(1.1,5.4,.28),(0,-1,1.5),24),(0,(1.0,5.3,.34),(0,-1.2,1.6),24),(1.4,(.3,5.0,1.0),(0,-2,2.2),25),(2.8,(.45,5.0,1.35),(-.0,-1.8,2.2),26),(4.0,(4.6,3.0,1.5),(-.6,-.2,2.2),27),(4.9,(5.6,.5,1.35),(-1.2,0,2.5),29),(5.8,(5.0,-.1,1.4),(-1.0,-.15,2.3),32),(6.3,(4.1,-2.3,1.6),(-.2,.75,1.95),30),(6.95,(1.4,-4.6,1.8),(0,3.4,2.35),26),(8.1,(.1,-4.8,1.75),(.15,5,2.7),25),(9.6,(-.7,-5.3,2.5),(.1,5,2.4),25),(11.0,(-.2,-6.9,4.6),(0,5,.55),26),(13.2,(.35,-6.6,4.3),(0,5,.4),26),(14.9,(-.6,-6.4,3.4),(.1,4.4,.8),26),(16.3,(-5.1,-.7,1.0),(1,.3,2.1),25),(18.0,(-4.9,.7,.8),(1,.3,2.1),25),(19.1,(-2.3,5.0,.7),(0,-1.5,2.3),25),(20.4,(.4,5.6,.85),(0,-2,2.7),26),(21.8,(.9,5.3,2.2),(0,-1,1.5),26),(23.4,(.5,6.2,4.6),(0,.3,.75),26),(24.9,(-.6,6.0,4.0),(0,.3,.85),26),(26.0,(-1.8,4.5,1.6),(0,-1,1.8),26),(27.3,(-.7,6.0,1.45),(0,-4,3.4),26),(29.2,(.4,8.6,2.8),(0,-6,5.4),26),(31.5,(.9,12.2,4.6),(0,-8,7.6),26),(32.2,(1.0,13.2,5.1),(0,-8,8.1),26)])
+# 5. CLOTHES per world, then where each one stands (x, y from the middle) and faces (180 = +y, 360 = -y)
+cast(['casual','casual','kurta','summer','classic','fancy','sherwani'])
+BO=[(0,(-.5,0)),(3.3,(-.5,0)),(4.35,(0,.6)),(6.0,(0,.6)),(6.9,(-.62,1.0)),(9.4,(-.62,1.0)),(10.7,(-.78,.1)),(15.4,(-.78,.1)),(16.4,(.1,-1.25)),(18.5,(.1,-1.0)),(19.6,(-.62,0)),(50,(-.62,0))]
+GO=[(0,(.5,0)),(3.3,(.5,0)),(4.35,(0,-.6)),(6.0,(0,-.6)),(6.9,(.6,-.35)),(9.4,(.6,-.35)),(10.7,(.78,.1)),(15.4,(.78,.1)),(16.4,(.2,1.35)),(18.5,(.2,1.2)),(19.6,(.62,0)),(50,(.62,0))]
+BY=[(0,180),(3.4,180),(4.3,360),(15.45,360),(16.0,540),(19.6,540),(20.2,490),(21.6,450)]; GY=[(0,180),(9.9,180),(10.7,360),(15.45,360),(16.0,540),(16.9,540),(17.5,722),(18.3,900),(19.6,900),(20.2,950),(21.6,990)]
+DANCE=(21.7,25.9,23.85,24.9)
+# 6. ACTING
+ov('boy',-9,3.7,.4,hold('L')); ov('girl',-9,3.7,.4,hold('R'))
+ov('girl',.4,3.3,.5,lambda t:dict(head=(-4,0,-26))); ov('boy',1.2,3.0,.5,lambda t:dict(head=(0,0,26)))
+ov('girl',1.9,3.0,.35,lambda t:dict(armL=(-150,8,0),elbL=(-20+14*sin(t*13),0,12*sin(t*13))))
+# eyes meet: both hands together, slow lean
+for w_,s_ in (('boy',1),('girl',1)): ov(w_,4.3,6.1,.45,lambda t:dict(armL=(-52,-6,0),armR=(-52,6,0),elbL=(-22,0,0),elbR=(-22,0,0),body=(7,0,0),head=(-5,0,5*sin(t*1.6))))
+# signs in the market: wave, point, heart hands, beckon
+ov('boy',6.7,7.7,.25,lambda t:dict(armR=(-160,-10,0),elbR=(-22,0,26*sin(t*12)),head=(0,0,8)))
+ov('boy',7.6,8.5,.22,lambda t:dict(armL=(-86,-4,0),elbL=(-5,0,0),armR=(20,-12,0),elbR=(-70,0,0),head=(4,0,-6)))
+ov('boy',8.4,9.6,.25,lambda t:dict(armL=(-120,30,0),armR=(-120,-30,0),elbL=(-78,0,-34),elbR=(-78,0,34),head=(-6,0,9*sin(t*3.4))))
+ov('girl',7.5,8.6,.25,lambda t:dict(armR=(-155,-8,0),elbR=(-25,0,24*sin(t*12)),head=(-4,0,14))); ov('girl',8.6,9.8,.25,lambda t:dict(head=(12*sin(t*9),0,16),armL=(-30,10,0),elbL=(-95,0,0)))
+# the same dance, like a mirror
+act_groove(10.8,15.6)
+ov('girl',16.9,17.8,.18,lambda t:dict(armR=(lerp(60,-100,sm(t,17.35,17.6)) if t>17.2 else -165,-8,0),elbR=(-60 if t<17.45 else -5,0,0),body=(lerp(-10,16,sm(t,17.35,17.6)),0,0)))
+ov('boy',17.95,18.6,.10,lambda t:dict(body=(-22,0,0),head=(-24,0,0),armL=(-60,40,0),armR=(-60,-40,0)))
+ov('boy',18.8,19.5,.15,lambda t:dict(armR=(-160 if t<19.05 else -55,-8,0),elbR=(-50 if t<19.05 else -5,0,0),body=(-8 if t<19.05 else 14,0,0)))
+ov('girl',19.4,20.0,.10,lambda t:dict(body=(-14,0,0),head=(-14,0,0),armL=(-80,30,0),armR=(-80,-30,0),elbL=(-60,0,0),elbR=(-60,0,0)))
+ov('girl',20.1,21.7,.25,lambda t:dict(armL=(-70,12,0),armR=(-70,-12,0),elbL=(-100,0,20),elbR=(-100,0,-20),hipz=.05*abs(sin(beat(t)*pi)),head=(-10,0,12*sin(t*5)),body=(-6,0,0)))
+ov('boy',20.1,21.7,.25,lambda t:dict(armL=(-40+20*sin(t*9),18,0),armR=(-140,-14,0),elbR=(-70,0,20*sin(t*11)),body=(6,0,0),head=(4,0,-10)))
+# ballroom
+ov('boy',21.7,25.9,.4,lambda t:dict(armL=(-78,26,0),elbL=(-14,0,0),armR=(lerp(-52,-168,sm(t,23.7,24.0)*(1-sm(t,24.8,25.2))),4,0),elbR=(-30,0,0),body=(3,2.5*sin(beat(t)*pi/2),0),head=(-3,0,0)))
+ov('girl',21.7,25.9,.4,lambda t:dict(armR=(-78,-26,0),elbR=(-14,0,0),armL=(lerp(-60,-168,sm(t,23.7,24.0)*(1-sm(t,24.8,25.2))),-4,0),elbL=(-34,0,0),body=(2,-2.5*sin(beat(t)*pi/2),0),head=(-9,0,0)))
+# ending
+ov('boy',26.0,40,.4,hold('L')); ov('girl',26.0,40,.4,hold('R')); ov('boy',27.4,28.9,.4,lambda t:dict(head=(-2,0,30),body=(0,-3,0))); ov('girl',27.0,28.9,.4,lambda t:dict(head=(-6,0,-30),body=(0,3,0)))
+ov('boy',28.95,40,.25,lambda t:dict(armR=(-165,-14,0),elbR=(-14,0,14*sin(t*9)),hipz=.075*abs(sin(beat(t)*pi/2))*(1-sm(t,30.4,31)))); ov('girl',28.95,40,.25,lambda t:dict(armL=(-165,14,0),elbL=(-14,0,-14*sin(t*9)),hipz=.075*abs(sin(beat(t)*pi/2))*(1-sm(t,30.4,31))))
+animate(gown=[(T[2],T[3]),(T[5],99)],backwards=(4.4,9.9))
+crowd(2,[('a',-2.9,y2+6.5,60,0),('c',3.6,y2+12.5,-70,1),('b',-3.0,y2+14,20,2),('d',-2.6,y2+20,100,3),('a',3.0,y2+19,-40,4)])
+p1=V3(place('girl',17.55)[0])+V3((-.2,-.3,1.7)); p2=V3(place('boy',17.98)[0])+V3((0,.3,1.45)); ball(17.55,17.98,p1,p2,.25)
+p1=V3(place('boy',19.08)[0])+V3((-.1,.4,1.7)); p2=V3(place('girl',19.4)[0])+V3((0,-.25,1.4)); ball(19.08,19.4,p1,p2,.2)
+for k_ in range(3): burst(20.31+k_*.23,(C(20.3).x-.1+.2*k_,C(20.3).y,1.2+.2*k_),['#ffffff'],26,1.1,.10,.6,.7,.4,60+k_)
+# 7. WORDS: text, sung at, leaves at, block size, place, turn, how it arrives
+word('PAB',.92,3.45,.20,(.5,-1.25,5.95),(0,0,180),'drop',front='yellow_wool',back='dark_wool',tops='gold',em=.35,wob=.15)
+word('SAMATA',1.78,3.5,.155,(.5,-1.25,4.18),(0,0,180),'drop',front='pink_wool',tops='white',back='dark_wool',em=.35,wob=.15)
+word('MADAPASA',4.42,6.35,.40,(-30,cy(5)-1.7,9.4),(0,0,90),'pop',front='starblock',back='navy_wool',em=1.2)
+word('SAHAMAD',7.2,10.2,.20,(.5,y2+10.5,6.1),(0,0,0),'hang',front=['lampbox','lampbox_pink'],back='dark_wool',em=1.0,sway=5)
+word('DANABA',10.95,15.75,.33,(.5,y3+10,1.26),(0,0,0),'rise',front='white',back='navy_wool',em=.45,wob=.0)
+word('NAPA',12.2,15.75,.118,(.5,y3-1.15,.10),(-90,0,0),'flip',front='pink_wool',back='dark_wool',em=.5,depth=1,wob=.12)
+word('TATAY',12.58,15.8,.118,(.5,y3-2.15,.10),(-90,0,0),'flip',front='pink_wool',back='dark_wool',em=.5,depth=1,wob=.12)
+word('SALAY',16.42,18.35,.27,(13.5,cy(17.3)+1.0,6.2),(0,0,-90),'rise',front='starblock',tops='packed_snow',back='navy_wool',em=.8,wob=.1)
+word('NATAY',19.6,21.4,.40,(-1.8,yS,14.3),(0,0,180),'drop',front='starblock',tops='packed_snow',back='navy_wool',em=.8,wob=.1)
+word('PADANAB',20.12,21.4,.45,(-1.8,yS+.5,10.3),(0,0,180),'rise',front='red_wool',tops='packed_snow',back='dark_wool',em=.5,wob=.1)
+word('PAB',21.95,24.2,.40,(.5,y5-9,5.3),(0,0,180),'drop',front='gold',back='dark_wool',em=.5,wob=.2)
+word('MAYABAR',23.8,25.45,.086,(.45,y5+2.25,.08),(-90,0,180),'flip',front='gold',back='dark_wool',em=.45,depth=1,wob=.05)
+word('TATA',27.12,99,1.6,(.5,y6-60,36.5),(0,0,180),'rise',front='cloudblock',back='purple_wool',em=.55,wob=.5)
+word('TATAY',27.36,99,1.6,(.5,y6-60,21.2),(0,0,180),'rise',front='cloudblock',back='purple_wool',em=.55,wob=.5)
+bounce(WW[-2][3],29.0); bounce(WW[-1][3],29.2); rope(WD[2],-4.3,5.3,y2+10.62,7.3)
+# 8. HEARTS AND FIREWORKS, then the checks
+for i in range(4): heart(4.75+i*.33,(.5,cy(5)+(-.35+.25*i),2.0+.1*(i%2)),.035,['#ff4a7a','#ff86a8'][i%2],1.5,90)
+for i in range(9): heart(27.6+i*.36,(.5+(-1.0+.25*i),y6-.3,1.9+.1*(i%3)),.045,['#ff3a6a','#ff86a8','#ffd0e0'][i%3],2.2)
+for i,(t,x,z,c) in enumerate(((27.69,-19,24,'#ffd84a'),(29.08,20,30,'#ff6a9a'),(29.3,-14,44,'#8ad8ff'),(30.0,15,46,'#ffe08a'),(30.47,-21,30,'#ff8ad0'))): burst(t,(x,y6-78,z),[c,'#ffffff'],170,17,1.1,5,1.5,3.2,i+20)
+for i,(t,x) in enumerate(((23.08,-4),(24.0,5))): burst(t,(x,y5-6,5.5),['#ffe08a','#ff9ab0'],70,3.6,.13,2.2,1.4,1.3,i+40)
+check_words(); finish_film()

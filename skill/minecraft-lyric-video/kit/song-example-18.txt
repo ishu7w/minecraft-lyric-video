@@ -1,0 +1,217 @@
+# SONG FILE: We Don't Talk Anymore (Charlie Puth ft. Selena Gomez), lines 22.3-41.8 s of the song. 19.5 s. The first picture (a photo on his phone) is the last picture of the film, so it loops
+# (The song's words are not included: capital words like LANAB are filler of the same length, so sizes and times stay true.)
+for q_ in ('stage','worlds','fly','worlds8','worlds9','fx','worlds10','worlds11','worlds12','worlds13','worlds14','worlds15','worlds16','worlds17','worlds18','worlds19','worlds20','worlds21','worlds22','worlds23','worlds24','worlds25','worlds26','acts'): exec(open(q_+'.py').read())
+from mathutils import Quaternion
+# 1. LENGTH, BEAT, CHANGES
+F_=lambda t:round(t*30)/30
+CH=[0]+[F_(t) for t in (4.7667,6.8667,10.1667,14.3667,16.4667)]; T1,T2,T3,T4,T5=CH[1:]; e_=1e-3; HF=.5/FPS
+start(585,.6,.57,CH,[(0,0),(99,0)],styles=[('cut','cut'),('cut','cut'),('cut','cut'),('swirl','swirl'),('cut','cut')])
+for i_,q_ in enumerate((.1,.1,.1,.11,.07,.1)): WD[i_].q=q_
+cy=lambda t:0.0
+ZB=lambda t:0.0
+C=lambda t:V3((PX,0,0))
+PIC=lambda n_:HERE+'/pic_'+n_+'.exr'
+# 2. SETS
+def S_(n,fn):
+    a=time.time(); r=fn(); print('SET',n,round(time.time()-a,1)); return r
+S_('flat',lambda:flat(WD[0])); S_('street',lambda:street(WD[1])); S_('pier',lambda:pierset(WD[2])); S_('clock',lambda:clockhall(WD[3],T4)); TRE,TRX=S_('station',lambda:station(WD[4],T4,T5)); S_('meadow',lambda:meadowset(WD[5])); print('INFO_mark1',round(time.time()-t00,1))
+# 3. SKY
+olda=set(bpy.data.actions)
+sky([('#2c2a5c','#0a0c28','#9ab0ff',.45,(.3,.5,.8),.0050,96,'#ffe8d0','#565c92','#ff9ad0',190),('#3c1c5c','#0c0a26','#b0a8ff',.40,(-.3,.4,.85),.0085,98,'#f6eaff','#504c86','#ff70c8',250),('#ffb478','#a068b4','#ffd0a0',2.7,(.50,.42,.66),.0030,94,'#fff0de','#a88494','#ffc078',260),
+ ('#22327a','#0a1034','#ffd8a0',.9,(.5,.4,.8),.0055,104,'#fff0dc','#606898','#ffc870',240),('#5a78c8','#141c50','#c8d8ff',1.0,(-.3,.5,.8),.0032,104,'#fff2e8','#7484b8','#b0ccff',240),('#ffdcb0','#86bff0','#ffe8c0',3.1,(.45,.45,.70),.0022,96,'#fff6ea','#b4ae9c','#ffe4a8',230)],
+ moods=[(11.66,('#a86a3c','#2a1a3c','#ffd090',1.5,(.6,.3,.7),.0055,106,'#fff0dc','#8c7468','#ffc060',260),.14),(12.56,('#a03c78','#24103c','#ffb0c8',1.2,(-.6,.3,.7),.0055,106,'#fff0ec','#84607e','#ff90b8',260),.14),(13.17,('#22327a','#0a1034','#c8d8ff',.9,(.2,.4,.9),.0055,104,'#fff0dc','#606898','#a8c0ff',250),.16)])
+def hold_cuts(acts,cuts):
+    """the half pictures just before a hard change keep the old sky and light (no mixed picture)"""
+    fr_={round(c*FPS)-1 for c in cuts}; n=0
+    for a in acts:
+        for l in a.layers:
+            for s_ in l.strips:
+                for cb in s_.channelbags:
+                    for fc in cb.fcurves:
+                        for k in fc.keyframe_points:
+                            if round(k.co[0]) in fr_: k.interpolation='CONSTANT'; n+=1
+    print('HOLD',n)
+hold_cuts([a for a in bpy.data.actions if a not in olda],[T1,T2,T3,T5])
+# 4. PEOPLE
+boy,girl=Person('boy'),Person('girl')
+HARD={T1,T2,T3,T5,-9,999}
+for P_,SG_,OF_ in((boy,[-9,T1,T2,T3,T4+.10,T5],('wflat','wrain','wpier','wclock','wsnow')),(girl,[T1,T2,T3],('wrain','wpier')),(girl,[T4+.02,T5,999],('wsnow','wbloom'))):
+    for i_,n_ in enumerate(OF_): P_.dress(n_,SG_[i_],SG_[i_+1],SG_[i_] in HARD or P_ is girl,SG_[i_+1] in HARD)
+bt=lambda t:sin((t-.57)/.6*pi)
+SEAT=.40
+# C: she lets go on "wasn't" and walks into the light
+GO=lambda t:sm(t,8.98,10.05); TURN=lambda t:sm(t,8.92,9.26)
+# F: she skips along the path to the new boy
+RUN=lambda t:sm(t,16.86,18.42)*.72+.28*min(1,max(0,(t-16.90)/1.40)); RY_=lambda t:lerp(-.15,YF+.02,RUN(t)); GX=lambda t:lerp(.10,.40,sm(t,17.5,18.4))+.18*sin((t-16.9)*3.4)*sm(t,17.0,17.3)*(1-sm(t,17.9,18.3))
+def place(who,t):
+    b=who=='boy'
+    if t<T1-e_: return ((PX,0,0),180) if b else ((PX,60,-60),180)
+    if t<T2-e_: return ((PX+2.62,-4.9,.02),180+20) if b else ((PX+.33,0,0),214)
+    if t<T3-e_:
+        if b: return ((PX-.40,0,0),139+18*sm(t,9.0,9.3))
+        return ((lerp(PX+.40,PX+.12,GO(t)),lerp(0,-4.2,GO(t)*GO(t)*.65+.35*GO(t)),0),lerp(221,362,TURN(t)))
+    if t<T5-e_:
+        if b: return ((PX+.46*sm(t,T4+.10,T4+.55),0,0),(180*sm(t,10.98,11.36) if t<T4 else 180+58*(sm(t,15.02,15.36)-sm(t,15.94,16.20))))
+        if t<T4+.02: return ((PX,60,-60),180)
+        return ((PX+TNX(t),TNY-.62,-.80),180-14)
+    if b: return ((PX,60,-60),180)
+    lk=1-sm(t,16.78,16.98); a=lerp(1,0,sm(t,18.24,18.52)); return ((PX+GX(t),RY_(t),0),lerp(222,360,1-lk) if t<17.6 else lerp(360,221,1-a))
+def burst2(t,loc,cols,n,R,size,grav,life,em,seed,end,rnd):
+    """a burst whose pieces have all shrunk away by `end` (for the last second of a loop)"""
+    r=random.Random(seed)
+    for c in cols:
+        it=[(tuple(V3((r.gauss(0,1),r.gauss(0,1),r.gauss(0,1))).normalized()*r.uniform(.55,1)),(size/R,)*3) for _ in range(n//len(cols))]; o=cubes(it,plainmat(f'b{c}{em}',c,em),None,'burst'); o.visible_shadow=False
+        for q in range(13): u=q/12; o.location=(loc[0],loc[1],loc[2]-grav*u*u); o.scale=(max(R*(1-(1-u)**3),.001),)*3; o.keyframe_insert('location',frame=(t+u*life)*FPS); o.keyframe_insert('scale',frame=(t+u*life)*FPS)
+        g=wavegroup(f'b2{t}{c}{seed}',-50,end-.50-rnd); m=o.modifiers.new('W','NODES'); m.node_group=g; a=o.data.attributes['d'].data; rr=[r.random()*rnd for _ in range(len(a)//8)]; a.foreach_set('value',[x for x in rr for _ in range(8)]); show(o,t,min(t+life,99))
+def WIND(t): return .2 if t<T1 else .7 if t<T2 else .8 if t<T3 else .3 if t<T4 else .7 if t<T5 else .8
+NOBLINK=lambda who,t:t<.6 or 8.6<t<9.5 or t>18.9
+# A. alone with the phone: looks at it, lifts his eyes to the words, down again
+ov('boy',-1,T1,.001,lambda t:dict(sitp(.28),armL=(-34,8,0),elbL=(-62,0,16),armR=(-38,-8,0),elbR=(-58,0,-16),body=(14-8*sm(t,.9,1.4)+5*sm(t,3.0,3.5)-14*sm(t,4.24,4.52)+1.2*sin(t*2.1),0,1.2*bt(t)),head=(30-34*sm(t,.95,1.35)+17*sm(t,3.2,3.7)+8*sm(t,4.24,4.52)+1.5*sin(t*1.7),3*sm(t,3.4,3.9),6*sin(t*1.1)-3)))
+# B. she looks up at the new one, he stands far off in the rain
+ov('boy',T1-.002,T2,.001,lambda t:dict(armL=(-4,5,0),armR=(-4,-5,0),elbL=(-10,0,0),elbR=(-10,0,0),head=(8+3*sin(t*2),0,0),body=(5,0,0)))
+ov('girl',T1-.002,T2,.001,lambda t:dict(armR=(-46,10,0),elbR=(-72,0,-10),armL=(-20-3*bt(t),-8,0),elbL=(-54,0,10),head=(-9+2*bt(t),4*bt(t),-10),body=(2,2.6*bt(t),0),hipz=-.012+.012*bt(t)))
+# C. hands, then empty hands
+HN=lambda t,b_:dict(armR=(-58+2*sin(t*1.8),-4 if b_ else 6,0),elbR=(-24,0,0),armL=(-58+2*sin(t*1.8+.5),-6 if b_ else 4,0),elbL=(-24,0,0),body=(2,1.6*bt(t),0))
+ov('boy',T2-.002,T3,.001,lambda t:dict(HN(t,1),armR=(lerp(-58,-10,sm(t,9.3,9.9)),-4,0),armL=(lerp(-58,-78,sm(t,8.95,9.2)),-6,0),elbL=(-24+16*sm(t,8.95,9.2),0,0),elbR=(-24,0,0),head=(6+1.2*sin(t*1.7)-4*sm(t,8.9,9.1)+16*sm(t,9.35,9.7),0,4+10*sm(t,9.0,9.3)),body=(2+5*sm(t,9.0,9.3),1.6*bt(t),0)))
+def cg(t):
+    k=sm(t,8.90,9.04); w=walkp(t-8.96,24*sm(t,9.05,9.25),1.05); a=HN(t,0); return dict(w,**{q:tuple(lerp(u_,v_,k) for u_,v_ in zip(a[q],w[q])) for q in('armL','armR','elbL','elbR')},head=(5+1.3*sin(t*1.5)+6*sm(t,8.5,8.85)*(1-k),0,-6*(1-k)),body=(3,1.6*bt(t)*(1-k)+2*k*sin(t*6),0))
+ov('girl',T2-.002,T3,.001,cg)
+# D. chin in his hand while the days race by
+ov('boy',T3-.002,T4+.10,.001,lambda t:dict(sitp(.30),armR=(-58,26,0),elbR=(-118,0,-10),armL=(-36,10,0),elbL=(-50,0,26),body=(21+1.2*sin(t*1.9)-5*sm(t,13.2,13.6),0,2),head=(-6+6*sm(t,12.4,12.9)-9*sm(t,13.25,13.6)+1.4*sin(t*1.5),-7+2*sin(t*1.3),4+9*sin((t-10.2)*1.35))))
+# E. cannot move while the train goes by
+ov('boy',T4+.12,T5,.20,lambda t:dict(armL=(-6-26*sm(t,15.5,15.9),7,0),elbL=(-16,0,0),armR=(-6,-7,0),elbR=(-14,0,0),head=(-2+8*sm(t,14.6,14.8)*(1-sm(t,15.0,15.3))+1.5*sin(t*1.8),0,lerp(0,-34,sm(t,15.05,15.4))+44*sm(t,15.95,16.25)),body=(3+4*sm(t,16.0,16.3),1.2*sin(t*1.5),lerp(0,-8,sm(t,15.05,15.4))+14*sm(t,15.95,16.25))))
+ov('girl',T4+.02,T5,.001,lambda t:dict(armL=(-20,6,0),elbL=(-74,0,16),armR=(-20,-6,0),elbR=(-74,0,-16),head=(2+1.5*sin(t*2),0,-16+10*sin(t*1.6)),body=(0,1.5*bt(t),0),legL=(-84,-4,0),legR=(-84,4,0),kneL=(78,0,0),kneR=(78,0,0)))
+# F. light steps to him
+def fg(t):
+    k=sm(t,16.84,17.0)*(1-sm(t,18.22,18.42)); q=run(t,2.35,42); h=sm(t,18.34,18.62); st=dict(armR=(-26-8*bt(t),-16,0),elbR=(-24,0,0),armL=(-120+14*sin(t*9),26,0) if t<16.82 else (-16,16,0),elbL=(-34,0,0),legL=(0,0,0),legR=(0,0,0),kneL=(4,0,0),kneR=(4,0,0),head=(-3,4,-8),body=(0,2,0),hipz=0.0); H_=dict(HN(t,0),legL=(0,0,0),legR=(0,0,0),kneL=(4,0,0),kneR=(4+34*h,0,0),head=(-6+1.2*sin(t*1.6),-5*h,-6),hipz=0.0)
+    r_={}
+    for n_ in('armL','armR','elbL','elbR','legL','legR','kneL','kneR','head','body'):
+        a=q.get(n_,(0,0,0)); 
+        if n_=='armL': a=(a[0]*.7-24,30,0)
+        if n_=='armR': a=(a[0]*.7-24,-30,0)
+        if n_=='body': a=(9,4*sin(t*2.35*tau),0)
+        b=st[n_] if t<17.5 else H_[n_]; r_[n_]=tuple(lerp(u_,v_,k) for u_,v_ in zip(b,a))
+    r_['hipz']=.075*abs(sin(t*2.35*tau))*k; return r_
+ov('girl',T5-.002,99,.001,fg)
+animate(); sparkle(girl,[(T1,T3-HF),(T4,99)])
+# the new one: under the umbrella, and by the blossom tree
+UMK=lambda t:sm(t,T2-.30,T2-.06)
+NEW=Extra('boy','wnewrain',T1+HF,T2-HF,lambda t:dict(pos=(PX-.36,0,0),yaw=146,armL=(-52-50*UMK(t),2,0),elbL=(-84+50*UMK(t),0,0),armR=(-8,-6,0),elbR=(-20,0,0),head=(7+2*bt(t),-4*bt(t),8),body=(2,2.2*bt(t),0),hipz=-.012-.012*bt(t)))
+def nb(t):
+    h=sm(t,18.34,18.62); w=1-sm(t,18.2,18.45); return dict(pos=(PX-.40,YF,0),yaw=lerp(174,139,sm(t,17.9,18.4)),armR=tuple(lerp(u_,v_,h) for u_,v_ in zip((-138+16*sin(t*8.5),18,0) if t<18.1 else (-60,6,0),(-58+2*sin(t*1.8),-4,0))),elbR=(-24,0,0),armL=tuple(lerp(u_,v_,h) for u_,v_ in zip((-10,8,0),(-58+2*sin(t*1.8+.5),-6,0))),elbL=(-24,0,0),head=(4+1.2*sin(t*1.7),3*h,6*h),body=(2,2*bt(t),0),hipz=.03*abs(bt(t))*w)
+Extra('boy','wnewsun',T5+HF,99,nb); print('INFO_mark3',round(time.time()-t00,1))
+# 5. MOVING THINGS
+FR=lambda a,b:range(int(a*FPS)-1,int(b*FPS)+2)
+XD,YD,ZD=V3((1,0,0)),V3((0,1,0)),V3((0,0,1))
+# A. the photo on his phone, its light on his face
+phonepic(tuple(PHL+PHN*.0003),PHM,PHH,PIC('plast'),-1,T1-HF,PIC('pstreet'),(3.98,4.06)); fl_=flashlamp(tuple(PHL+V3((0,-.10,.22))),'#ffc8d8',[(-.1,9),(3.98,9),(4.04,14),(T1,14)],.12)
+halo(WD[0],[(tuple(PHL+V3((0,0,.02))),.62)],'#ffc0e0',.10,1.6,.1,near_=1.2)
+# B. umbrella with a rim of light, fish of light, the wind takes the umbrella
+def umbS(R=11):
+    S={}
+    for a,b in cellround(R):
+        d=math.hypot(a,b); z=int(round(4.6*(1-(d/R)**2))); k=int((math.atan2(b,a)/tau*8)%8)%2; c='neoP' if d>R-.9 else 'vlvD' if k else 'ivory'; S[(a,b,z)]=c; S.setdefault((a,b,z-1),'neoP' if d>R-.9 else 'curt')
+    return S
+UMB=empty('umb'); kid(solo(umbS(),.082,(-.041,-.041,0),.12,'umb',T1+HF,T2-HF),UMB); o=cubes([((0,0,-.36),(.024,.024,1.10)),((0,.0,-.93),(.034,.034,.12))],metal('steel','#8aa0d0',.28,.08),None,'umst'); o.parent=UMB; show(o,T1+HF,T2-HF)
+HU=handpos(NEW.P,'L',FR(5.0,5.1)); hu_=list(HU.values())[0]; UM0=V3((hu_.x,hu_.y,2.00))
+def umf(t):
+    u=max(0,(t-(T2-.27))/.27); return (tuple(UM0+V3((.012*sin(t*3)-.55*u*u,.02*sin(t*2)+1.5*u*u,.02*bt(t)+.75*u))),(6*sin(t*2.2)+46*u,-9+3*sin(t*1.7)-70*u*u,20*sin(t)+150*u))
+anim(UMB,umf,T1,T2+.05,True)
+KP=lambda ph,R=1.42:lambda t:(PX+R*cos(3.1*(t-4.7)+ph),-.55+.85*sin(3.1*(t-4.7)+ph),.56+.20*sin(2.2*t+ph))
+koi(WD[1],KP(-.4),T1+HF,T2-HF,'#ff4ab0','#ffe06a',.30,2); koi(WD[1],KP(pi-.4),T1+HF,T2-HF,'#36e8ff','#8ad8ff',.30,3); koi(WD[1],lambda t:(PX-1.2+1.0*sin(t*1.0),-13+2.6*(t-4.7),3.4+.3*sin(t*1.5)),T1+HF,T2-HF,'#b070ff','#ff7ac0',1.0,4)
+# C. her last light
+burst(9.41,(PX+.1,-.9,1.5),['#ffd070','#ff9ab0','#ffffff'],80,1.5,.03,.4,1.0,2.0,921)
+trail([(PX+.42,-.2,1.0),(PX+.6,-1.2,1.5),(PX+.0,-2.4,1.3),(PX+.5,-3.8,2.2),(PX-.2,-7,3.4),(PX+.2,-14,6)],'#ffe0a0',9.0,9.9,.012,5,.5,(9.0,T3-HF)); trail([(PX+.2,-.2,.8),(PX-.1,-1.4,.9),(PX+.6,-2.6,1.9),(PX-.1,-4.4,1.9),(PX+.6,-8,4.2),(PX,-15,6.4)],'#ff9ab8',9.06,9.94,.010,4,.5,(9.0,T3-HF))
+BOSS=V3((PX,DY+.46,DZ)); cap_=cubes([((a*.11,0,b*.11),(.112,.05,.112)) for a,b in cellround(5.2)],glowmat('capD',SUNC,1.0),None,'cap'); cap_.visible_shadow=False; cap_.location=BOSS; show(cap_,T3+HF*.02,T4+.34); BOSS=BOSS+V3((0,.025,0))
+em_=[q for q in cap_.data.materials[0].node_tree.nodes if q.type=='EMISSION'][0]
+for t_,v_ in((T3-1,SUNK*1.2),(T3+.04,SUNK*1.2),(T3+.42,.62)): em_.inputs[1].default_value=v_; em_.inputs[1].keyframe_insert('default_value',frame=t_*FPS)
+for t_,v_ in((T3+.04,SUNC),(T3+.42,'#ffc050')): em_.inputs[0].default_value=(*lin(v_)[:3],1); em_.inputs[0].keyframe_insert('default_value',frame=t_*FPS)
+for t_,v_ in((T4+.02,1),(T4+.32,.01)): cap_.scale=(v_,)*3; cap_.keyframe_insert('scale',frame=t_*FPS)
+# D. rings of light on the big beats
+for i_,(t_,c_) in enumerate(((10.77,'#ffd070'),(11.66,'#ffb060'),(12.56,'#ff8ab8'),(13.17,'#8ab8ff'))):
+    vs,fs=[],[]; k_=64; vs=[(r_*cos(i/k_*tau),0,r_*sin(i/k_*tau)) for r_ in(1,.975) for i in range(k_)]; fs=[(i,(i+1)%k_,k_+(i+1)%k_,k_+i) for i in range(k_)]; o=rawmesh('ringL',vs,fs,plainmat('rl'+c_,c_,5,fog=False)); o.visible_shadow=False; o.location=(PX,DY+.75,DZ); show(o,t_,t_+.62); anim(o,lambda t,t_=t_:((PX,DY+.75+1.4*min(1,max(0,(t-t_)/.62)),DZ),(0,0,0),.8+6.6*(1-(1-min(1,max(0,(t-t_)/.62)))**2)),t_,t_+.62,True,True)
+burst(T4+.02,(PX,-.4,1.6),['#ffd86a','#ffffff','#8ac0ff'],160,3.2,.05,.2,.8,2.2,922)
+# E. steam when the train rushes in, a red scarf thread of light after it
+trail([(PX+9,TNY+.9,.55),(PX+5,TNY+1.0,.8),(PX+1,TNY+.95,.5),(PX-3,TNY+1.0,.9),(PX-8,TNY+.9,.6)][::-1],'#ffd890',14.42,14.86,.014,5,.35); trail([(PX-8,TNY+1.0,1.9),(PX-3,TNY+1.05,2.2),(PX+2,TNY+1.0,1.8),(PX+8,TNY+1.0,2.2)],'#ff7a8c',14.46,14.92,.012,4,.35)
+trail([(PX-6,TNY+1.0,1.0),(PX-2,TNY+1.05,.7),(PX+2,TNY+1.0,1.1),(PX+9,TNY+1.0,.8)],'#ffd890',15.98,16.34,.014,5,.3,(15.98,T5-HF)); trail([(PX-6,TNY+1.0,1.8),(PX-2,TNY+1.05,2.1),(PX+3,TNY+1.0,1.7),(PX+9,TNY+1.0,2.0)],'#8ac8ff',16.04,16.38,.012,5,.3,(15.98,T5-HF))
+# F. two ribbons of light that wind round her way
+for k_,(c_,ph) in enumerate((('#ff8ac0',0),('#ffd86a',pi))): trail([(PX+GX(16.8+i*.105)+.62*cos(i*1.05+ph),RY_(16.8+i*.105)+.35,.95+.55*sin(i*1.05+ph)) for i in range(17)],c_,16.80,18.42,.014,5,.40)
+burst2(18.41,(PX,YF,1.3),['#ff9ac8','#ffe08a','#ffffff'],170,2.6,.045,.25,1.1,1.6,923,19.43,.30); print('INFO_mark4',round(time.time()-t00,1))
+# 6. CAMERA
+A_=lambda p:At(tuple(p)); W3=lambda x,y,z:At((PX+x,y,z)); PD=PHH/2/.973*.985
+fly([(-.4,off(PHL,PHN,PD*.985),A_(PHL),18.5,0,0),(.0,off(PHL,PHN,PD*.990),A_(PHL),18.5,0,'line'),(.12,off(PHL,PHN,PD*1.0),A_(PHL),18.5,0,'line'),(.54,(.30,1.55,1.62),(.02,.62,.55),18.5,4,'hit'),(.86,(.62,2.95,1.70),(.02,-.25,1.84),18.5,-5,'glide'),(1.90,(.18,3.12,1.52),(-.02,-.3,1.90),18.5,-1,'glide'),(3.02,(-.42,2.95,1.42),(-.02,-.3,1.86),18.5,3,'glide'),(3.52,(-.36,1.92,1.42),(.0,-.1,1.42),18.5,-4,'glide'),(4.17,(-.06,1.84,1.50),(.01,-.08,1.44),18.5,2,'glide'),(4.44,(.03,1.66,1.60),(.02,.80,.55),18.5,5,'glide'),(T1-.030,off(PHL,PHN,PD*1.05),A_(PHL),18.5,0,'rush'),(T1,off(PHL,PHN,PD*.98),A_(PHL),18.5,0,'line'),
+ (T1,W3(.55,7.6,.62),W3(-.05,-1.0,1.90),18.5,-5,'cut'),(5.34,W3(.34,3.55,1.02),W3(-.06,-.6,1.86),18.5,3,'glide'),(6.42,W3(-.30,3.00,1.36),W3(-.06,-.4,1.86),18.5,-2,'glide'),(T2,W3(-.42,2.72,1.44),W3(-.05,-.2,1.72),18.5,-7,'glide'),
+ (T2,W3(.52,2.95,1.30),W3(0,-.6,1.92),18.5,5,'cut'),(7.60,W3(.16,2.45,1.42),W3(0,-.4,1.78),18.5,1,'glide'),(8.62,W3(-.20,1.92,1.48),W3(0,-.2,1.62),18.5,-2,'glide'),(9.05,W3(-.44,2.05,1.50),W3(.02,-.5,1.62),18.5,-4,'glide'),(9.72,W3(-.12,2.35,1.62),W3(.10,-2.6,1.90),18.5,1,'glide'),(9.90,W3(.55,.80,2.25),W3(.12,-12,3.4),18.5,3,'line'),(T3,W3(0,-101.5,14.9),A_(SUN),18.5,0,'rush'),
+ (T3,off(BOSS,YD,.28),A_(BOSS),18.5,0,'cut'),(T3+.06,off(BOSS,YD,.42),A_(BOSS),18.5,0,'line'),(10.62,W3(.75,1.0,3.85),W3(-.02,DY,4.10),18.5,-12,'hit'),(11.10,W3(.52,3.05,1.95),W3(0,-.8,2.02),18.5,4,'glide'),(11.62,W3(.30,2.10,1.46),W3(0,-.1,1.66),18.5,-2,'glide'),(13.10,W3(-.34,1.90,1.42),W3(0,0,1.64),18.5,2,'glide'),(14.00,W3(-.10,2.00,1.44),W3(0,0,1.67),18.5,-1,'glide'),(T4,W3(.20,2.25,1.46),W3(0,-.1,1.68),18.5,3,'glide'),
+ (14.86,W3(.50,3.05,1.42),W3(.05,-.7,1.98),18.5,-4,'glide'),(15.50,W3(.10,2.55,1.46),W3(-.08,-.8,1.92),18.5,1,'glide'),(16.02,W3(-.24,2.35,1.50),W3(-.06,-.6,1.80),18.5,4,'glide'),(T5,W3(-.10,2.10,1.50),W3(0,-.4,1.70),18.5,-4,'glide'),
+ (T5,W3(-.30,2.55,1.42),W3(.05,-.6,1.72),18.5,4,'cut'),(16.88,W3(-.12,2.30,1.52),W3(.08,-.9,1.72),18.5,-1,'glide'),(17.46,W3(-.95,-.95,1.95),W3(-.10,-5.0,1.62),18.5,6,'glide'),(18.02,W3(-.62,-4.75,1.80),W3(-.04,-9.0,1.75),18.5,3,'glide'),(18.50,W3(.10,-5.95,1.56),W3(.02,-9.6,1.86),18.5,-2,'glide'),(DUR,W3(.02,-6.02,1.46),W3(.02,-9.6,1.84),18.5,0,'glide'),(DUR+.4,W3(.02,-6.03,1.46),W3(.02,-9.6,1.84),18.5,0,'line')],
+ shakes=((.40,.02),(5.36,.02),(9.57,.02),(10.62,.03),(12.56,.02),(14.40,.04),(18.41,.02)))
+# umbrella and train carriage pass the lens
+def umwallS(R=27):
+    S={}
+    for a,c in cellround(R): d=math.hypot(a,c); k=int((math.atan2(c,a)/tau*8)%8)%2; y=int((d*d)/230); S[(a,y,c)]='neoP' if d>R-1.4 else 'walnd' if d<1.6 else 'vlvD' if k else 'ivory'; S[(a,y+1,c)]='curt'
+    return S
+sweep(T2,umwallS(),.046,.20,(.40,.30),.72,1,16)
+def trainwallS():
+    S={}
+    for a in range(-34,35):
+        for c in range(-26,27):
+            i=(a+34)%14; wi=i<10 and -5<=c<=12; fr=i in(0,9) or c in(-5,12); S[(a,0,c)]='gldP' if (wi and fr) or c in(-12,-11,18) else 'trnW' if wi else 'trnB' if c<-12 else 'ivory' if c>18 else 'trnA'
+            if wi and not fr and (c+5)%9==0: S[(a,0,c)]='gldP'
+            if (wi and fr) or c in(-12,-11,18): S[(a,-1,c)]='gldP'
+    return S
+sweep(T5,trainwallS(),.050,.17,(.32,.20),.80,-1,0); calm_rim(); print('INFO_mark5',round(time.time()-t00,1))
+# 7. WORDS. fr_ = share of the picture's width that the word fills
+wid=lambda t,st='heavy':wwidth(t,st)
+def vs_(text,t,d,fr_): return fr_*2*d*18/campose(t)[2]*ASP/wid(text)
+QK=lambda text,b,g_:(dict(exit='quick'),g_-.21-.012*len(text)) if b==99 else ({},b)   # out=99: the word is gone exactly at g_, in a quick shrink
+def WS_(text,a,b,g_,t,u,v,d,fr_,on=None,**k): x_,b=QK(text,b,g_); st=dict(style='heavy',em=1.05,gap=.025,**x_); st.update(k); w_=W(text,a,b,t,u,v,d,vs_(text,t,d,fr_),**st); (stick(w_,on,t) if on else None); gone([w_],g_); return w_
+def FX(text,a,b,g_,vs,loc,rot,**k): x_,b=QK(text,b,g_); st=dict(style='heavy',em=.9,gap=.025,**x_); st.update(k); w_=word(text,a,b,vs,loc,rot,**st); gone([w_],g_); return w_
+def LINE(ws,b,g_,t,u,v,d,fr_,sp=3.4,on=None,**k):
+    """words of one line next to each other, same block size, with a real gap"""
+    n=[wid(w_) for w_,_ in ws]; T_=sum(n)+sp*(len(ws)-1); x=0; st=dict(style='heavy',em=1.05,gap=.025); st.update(k); r=[]
+    for (w_,a),q in zip(ws,n): x_,b_=QK(w_,b,g_); z_=W(w_,a,b_,t,u+2*fr_*((x+q/2)/T_-.5),v,d,fr_*2*d*18/campose(t)[2]*ASP/T_,**st,**x_); (stick(z_,on,t) if on else None); gone([z_],g_); r.append(z_); x+=q+sp
+    return r
+def flick(w_,t,n=2,g_=.034):
+    """a light tube that jumps on: letters go off and on a few times"""
+    for i,(_,obs) in enumerate(w_.L):
+        for k in range(n):
+            a=t+.075+.085*k+.008*i
+            for o in obs:
+                for f,h in((a,True),(a+g_,False)): o.hide_render=o.hide_viewport=h; o.keyframe_insert('hide_render',frame=f*FPS); o.keyframe_insert('hide_viewport',frame=f*FPS)
+def hung(ws,w,t0,t1,top,c='#c8a060',em=.35,th=.010):
+    """thin cords from a word up to what it hangs on"""
+    it=[]
+    for w_ in ws:
+        M=TR(*w_.loc)@w_.rot.to_4x4(); X=[l[0] for l in w_.L]; h=w_.vs*14 if hasattr(w_,'vs') else .3
+        for x in(min(X),max(X)): p=M@V3((x,.02,0)); it.append(((p.x,p.y,(p.z+top)/2),(th,th,top-p.z)))
+    o=cubes(it,plainmat('cord'+c,c,em),None,'cord'); o.visible_shadow=False; show(o,t0,t1); return o
+NP,NC,NY=dict(front='neoP',back='navy_wool',em=1.0),dict(front='neoC',back='navy_wool',em=1.0),dict(front='neoY',back='mahog',em=1.0)
+IC,RS,GD,RB_,WH,FI=dict(front='gd:ice',back=NV),dict(front='gd:rose',back='burgst'),dict(front='gd:gold',back='mahog'),dict(front='gd:ruby',back=NV),dict(front='white',back=NV),dict(front='gd:fire',back=DW)
+G1=3.42
+a_=LINE((('I',.94),('LABA',1.48)),99,G1,2.6,0,.80,3.9,.52,ent='hang',**WH)+[WS_('PAPAH',1.86,99,G1,2.6,0,.585,3.9,.50,ent='hang',**WH)]; hung(a_,WD[0],.94,G1,6.4)
+LINE((('BAR',2.10),('DABAK',2.44)),99,G1,2.7,0,.375,3.9,.74,ent='pop',**IC); y_=LINE((('HAM',2.64),('KAS',2.90)),99,G1,2.9,0,.175,3.9,.55,ent='pop',**NP); [flick(q_,t_) for q_,t_ in zip(y_,(2.64,2.90))]
+a_=LINE((("TAKAN",3.10),('DAPA',3.31)),99,4.56,4.0,0,.76,2.35,.82,ent='drop',**GD)+[WS_('MAKAPAB',3.80,99,4.56,4.0,0,.51,2.35,.76,ent='drop',front='gd:gold',back='mahog',em=1.3)]
+LINE((("TAKAN",4.80),('DAPA',5.07)),99,T2-HF,6.2,0,.82,3.2,.80,ent='pop',**NC); b_=WS_('MAKAPAB',5.54,99,T2-HF,6.2,0,.60,3.2,.74,ent='pop',**NP); c_=WS_('PAP',6.05,99,T2-HF,6.4,0,.395,2.7,.28,ent='pop',**NY); flick(b_,5.54); flick(c_,6.05)
+a_=LINE((('I',6.94),('NASA',7.26)),99,8.50,8.1,0,.80,2.9,.48,ent='hang',**WH)+LINE((('I',7.50),('DAPAM',7.82),('LAPA',7.96)),99,8.50,8.1,0,.59,2.9,.80,ent='hang',**WH); hung(a_,WD[2],6.94,8.5,5.2); WS_('PAPAD',8.28,99,9.30,8.7,0,.385,2.2,.62,ent='drop',**IC)
+LINE((('HASA',8.52),("YAPAB",8.92)),99,9.88,9.2,0,.78,2.3,.86,ent='pop',front='white',back='burgst'); ME=WS_('LA',9.36,99,T3-.20,9.6,0,.37,2.4,.32,ent='drop',front='gd:gold',back=NV,em=1.3)
+print('INFO_mark6',round(time.time()-t00,1))
+CA=WS_("'CAUSE",10.54,99,11.99,11.6,0,.80,4.6,.56,ent='drop',**WH); LINE((('DABA',10.98),('NATAR',11.50)),99,11.99,11.5,0,.56,4.2,.84,ent='drop',**GD); hung([CA],WD[3],10.54,11.99,9.5)
+LINE((('SAT',12.03),('KAPA',12.26)),99,13.30,12.7,0,.845,2.6,.66,ent='pop',**IC); WS_('NATA',12.52,99,13.30,12.9,0,.615,2.6,.40,ent='pop',front='gd:gold',back='mahog',em=1.45)
+LINE((('I',12.64),('TAYAB',12.84)),99,14.33,13.4,0,.40,2.5,.46,ent='rise',**WH); WS_('DASARA',13.38,99,14.33,13.9,0,.215,2.4,.70,ent='rise',front='gd:violet',back=NV,em=1.4)
+b_=WS_('DAR',14.44,99,15.60,14.95,0,.755,3.85,.32,ent='hang',front='gd:fire',back=NV,em=1.3); a_=LINE((('I',14.55),("DASA",14.76)),99,15.60,15.0,0,.545,3.85,.62,ent='hang',**IC); hung([b_]+a_,WD[4],14.5,15.60,4.05)
+LINE((('LANA',15.19),('PA',15.86)),99,T5-HF,15.8,0,.355,2.9,.84,ent='pop',front='gd:gold',back='mahog',em=1.4)
+# words that birds carry in front of her while the camera follows
+def carried(ws,t0,t1,tm,lift=lambda t:0.0):
+    e=empty('bird'); rig(e,lambda t:(lambda q:TR(*q[0])@q[1].to_4x4()@TR(.02*sin(t*2.3),.022*sin(t*3.4)+lift(t),0)@RY(rad(5*sin((t-tm)*2.6)))@RZ(rad(1.6*sin(t*3.0))))(campose(min(DUR,max(T5,t)))),t0,t1)
+    for w_ in ws: stick(w_,e,tm)
+    B_I=mats([e],[tm*FPS])[tm*FPS][e].inverted(); M=[B_I@TR(*w_.loc)@w_.rot.to_4x4() for w_ in ws]; X=[(m@V3((l[0],0,0))) for m,w_ in zip(M,ws) for l in w_.L]; xa,xb,z_,y_=min(p.x for p in X),max(p.x for p in X),max(p.y for p in X),X[0].z
+    for x in(xa,xb):
+        o=paperbird(.17,'#ffffff',.9,'#ffc8dc'); o.parent=e; o.rotation_mode='XYZ'; o.location=(x,z_+.36,y_-.05); show(o,t0,t1); r_=cubes([((x,z_+.19,y_-.02),(.008,.34,.008))],plainmat('crd','#ffe0ec',.5),None,'crd'); r_.parent=e; r_.visible_shadow=False; show(r_,t0,t1)
+        for f in FR(t0,t1): t=f/FPS; o.rotation_euler=(rad(-90+8*sin(t*9)),rad(16*sin(t*11+x)),rad(6*sin(t*3))); o.keyframe_insert('rotation_euler',frame=f)
+w_=WS_('LABA',16.68,99,17.22,16.95,0,.80,2.6,.46,ent='pop',**RB_); carried([w_],16.66,17.22,16.95)
+a_=LINE((('HAM',16.98),('RAT',17.28)),99,18.04,17.55,0,.80,2.7,.74,ent='pop',**WH); carried(a_,16.96,18.04,17.55,lambda t:-.66*(1-sm(t,17.20,17.48)))
+a_=LINE((('BAR',17.52),('KAN',17.84)),99,18.42,18.0,0,.47,2.7,.72,ent='pop',**WH); carried(a_,17.50,18.42,18.0)
+SO=WS_('YA',18.08,99,19.26,18.6,0,.83,2.9,.24,ent='pop',front='gd:gold',back='navy_wool',em=1.35); EA=WS_('KAKASA',18.43,99,19.30,18.8,0,.55,2.9,.72,ent='pop',front='gd:gold',back='navy_wool',em=1.35)
+for k_,c_ in enumerate(('#ff9ac8','#ffffff','#ffd070')): burst2(19.03+.02*k_,tuple(EA.loc),[c_],110,1.3,.042,-.2,.60,.8,930+k_,19.455,.07)
+print('INFO_mark7',round(time.time()-t00,1)); swaying(); check_words(); finish_film()

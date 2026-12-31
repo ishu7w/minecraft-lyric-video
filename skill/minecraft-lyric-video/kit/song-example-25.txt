@@ -1,0 +1,308 @@
+# SONG FILE: For A Reason, 121.40-142.73 s of the song. 21.33 s = 8 bars, 12 worlds. Opens and closes on her laughing on the swing, so it loops on the beat. The words are the given lines (lyrics.txt)
+# (The song's words are not included: capital words like LANAB are filler of the same length, so sizes and times stay true.)
+for q_ in ('stage','worlds','fly','worlds8','worlds9','fx','worlds10','worlds11','worlds12','worlds13','worlds14','worlds15','worlds16','worlds17','worlds18','worlds19','worlds20','worlds21','worlds22','worlds23','worlds24','worlds25','worlds26','acts','helpers'):
+    exec(open(q_+'.py').read())
+# 1. LENGTH, BEAT, CHANGES
+F_=lambda t:round(t*30)/30
+CH=[0]+[F_(t) for t in (2.4333,3.80,4.9667,7.5667,8.90,10.5333,13.40,14.80,15.9667,18.5667,20.20,21.2333)]; T1,T2,T3,T4,T5,T6,T7,T8,T9,T10,T11,T12=CH[1:]; e_=1e-3; HF=.5/FPS
+# T1 through the pupil of the bead, T2 into the cloud, T3 frozen rain turns into mirrors, T4 out of the frame (one place: palace and museum), T5 the glass is the sun, T6 the wheel, T7 wave of snow, T8 snowball on the lens, T9 ring of colours = record, T10 a page turns, T11 the paper turns into night, T12 morning (= first picture)
+def cyf(t): return -5.45*sm(t,7.40,7.94) if t<T5-e_ else 0.0
+def ZBf(t):
+    if t<T1-e_ or t>=T3-e_: return 0.0
+    if t<T2-e_: return 1.7*sm(t,T1-.3,3.42)-(9.5*max(0,t-3.46)**1.8)
+    return .62*(1-sm(t,T2,4.22))
+ZB=ZBf; cy=cyf; C=lambda t:V3((PX,cyf(t),0))
+LW.update(drop=.02,swirl=.02,rise=.02,grow=.02); STYLES['drop']=((0,0,16),.40); STYLES['rise']=((0,0,-10),.40)
+start(640,.66667,.08,CH,[(0,0),(99,0)],styles=[('cut','cut'),('cut','cut'),('flip','flip'),('grow','grow'),('cut','cut'),('cut','cut'),('grow','grow'),('cut','cut'),('cut','cut'),('cut','cut'),('flip','flip'),('cut','cut')])
+cy=cyf; C=lambda t:V3((PX,cyf(t),0)); ZB=ZBf; MUS0=7.02
+WS=World('shm',T3,T5,V3((PX,0,0)),V3((PX,0,0)),33,'flip','cut'); WM=World('mus',MUS0,T5,V3((PX,-6,0)),V3((PX,-6,0)),34,'cut','cut')
+for q_ in ('worlds27','worlds28','worlds29','worlds30','worlds31','worlds32','worlds33'): exec(open(q_+'.py').read())
+eng.BUSHY=True
+for w_,q_ in((WD[2],.20),(WS,.22),(WD[6],.34),(WD[7],.34),(WD[10],.30),(WD[11],.30)): w_.q=q_
+# 2. SETS
+
+SWA=lambda t:-20*cos(tau*t/2.66667)                                   # the swing: one bar there and back, in front at 0 and at the end
+S_('swing',lambda:rswing(WD[0])); rbeads(WD[0],T1-HF); swing33(SWA,-1,T1-HF)
+S_('balloon',lambda:rballoon(WD[1])); S_('pond',lambda:rpond(WD[2])); S_('sheesh',lambda:rsheesh(WS)); S_('museum',lambda:rmuseum(WM)); S_('farm',lambda:rfarm(WD[5]))
+S_('terrace',lambda:rterrace(WD[6])); WDC=S_('decor',lambda:rdecor(WD[6],TBC,T7)); S_('snow',lambda:rsnow(WD[7]))
+HITS=((14.86,PX+3.2,5.92,3.7,1.35),(15.16,PX-3.0,5.92,4.6,1.7),(15.30,PX+1.2,5.92,5.6,1.5),(15.37,PX-.6,5.92,2.6,1.5),(15.44,PX+5.42,2.4,3.2,1.6),(15.24,PX-5.42,1.6,3.6,1.6))
+S_('holi',lambda:rholi(WD[8],HITS)); RECSP=lambda t:-(t-T9)*95; S_('neon',lambda:rneon(WD[9],RECSP)); S_('paper',lambda:rpaper(WD[10])); S_('night',lambda:rswing(WD[11],True)); swing33(SWA,T11,T12-HF); rbeads(WD[11],T12-HF,T11); S_('dawn',lambda:rswing(WD[12])); swing33(SWA,T12,99); rbeads(WD[12],99,T12); print('INFO_mark1',round(time.time()-t00,1))
+SUN5=V3((PX+52,190,82)); SUNR=24.0                                    # the sun over the farm, round like the glass
+sd_=disc33(SUNR,20,'#ffe39a',1.5,'sun33'); sd_.location=SUN5; sd_.rotation_euler=(pi/2,0,0); show(sd_,T5+.34,T6-HF); h_=halo(WD[5],[(tuple(SUN5+V3((0,-4,0))),190)],'#ffa040',.62,1.6,.02); rework(h_,T5,T6-HF)
+skysquare(WD[1],24,'#fff6d8',1.3,lambda t:(PX+34,190,56),T1,T2-HF,0,'sun1'); skysquare(WD[2],16,'#eef4ff',1.2,lambda t:(PX+34,180,70),T2,T3+.2,'#aebce8','moon2'); skysquare(WD[11],15,'#fff6e0',1.2,lambda t:(PX+25,180,55),T11+.1,T12-HF,'#d8cca8','moon11')
+# 3. SKY
+olda=set(bpy.data.actions); REFL=.45; SKB={2:.12,3:.30,7:.34,11:.30}
+SK0=('#b4e4ff','#35a0f0','#ffe8ac',4.5,(-.45,-.52,.62),.0042,95,'#fff3dc','#a89a72','#ffe28c',240); SK1=('#ffb0d2','#ff66a8','#fff0d6',4.0,(.35,-.50,.62),.0040,95,'#fff0ee','#c09ab0','#ffd8b8',230)
+SK2=('#2c4a86','#0a1430','#a8c2ff',.7,(.30,.45,.70),.0055,85,'#eaf0ff','#22345e','#ffc87a',270); SK3=('#4a2c3a','#1c1020','#ffe4cc',.30,(-.3,-.6,.6),.0020,100,'#fff0ec','#745262','#ffcf9a',250); SK4=('#28594a','#0e3228','#fff2d8',.25,(-.3,-.6,.6),.0022,100,'#fff6e8','#48705e','#ffe0a0',250)
+SK5=('#ffa23c','#a84ab4','#ffb060',3.4,(.26,.88,.37),.0052,110,'#ffeeda','#96687a','#ffb050',380); SK6=('#ffbe90','#8e84d6','#ffd8bc',1.7,(-.5,-.35,.50),.0046,100,'#fff0e2','#8a7268','#ffc8a0',230); SK6b=('#ff7a86','#2c1c66','#ffb48c',.7,(-.4,-.5,.55),.0040,115,'#ffeedc','#5a3a6a','#ffb04a',330)
+SK7=('#dcf0ff','#4a9aec','#fff8ec',4.3,(.45,-.42,.66),.0052,85,'#fbfdff','#8ea8cc','#ffffff',220); SK8=('#fff0d0','#3aa8f4','#fff4d8',4.3,(-.42,-.48,.68),.0040,85,'#fffaf4','#a8a0b0','#ffffff',210); SK9=('#5a1f8c','#0a0622','#c8a8ff',.30,(-.2,-.5,.7),.0040,105,'#f4eaff','#3a2470','#ff70d8',330)
+SK10=('#fff4e0','#96d6ff','#fffaf0',3.0,(-.40,-.45,.75),.0044,75,'#fffaf0','#b4a68c','#ffffff',150); SK11=('#2a3a80','#080c2e','#c2ceff',.8,(-.40,-.45,.72),.0036,105,'#fff0de','#2c3870','#ffbe60',320)
+sky([SK0,SK1,SK2,SK3,SK4,SK5,SK6,SK7,SK8,SK9,SK10,SK11,SK0],moods=[(TBC,SK6b,.16)])
+HC_=[T1,T2,T5,T6,T8,T9,T10,T12]; hold_cuts([a for a in bpy.data.actions if a not in olda],HC_)
+# 4. PEOPLE
+oldp=set(bpy.data.actions); boy,girl=Person('boy'),Person('girl')
+for b_,g_,a,b in (('rswg','rswg',-9,T1),('rbal','rbal',T1,T2),('rrai','rrai',T2,T3),('rshm','rshm',T3,T4),('rmus','rmus',T4,T5),('rfrm','rfrm',T5,T6),('rpln','rpln',T6,TBC),('rgrm','rbri',TBC,T7),('rsno','rsno',T7,T8),('rhol','rhol',T8,T9),('rneo','rneo',T9,T10),('rink','rink',T10,T11),('rswg','rswg',T11,999)): boy.dress(b_,a,b,True,True); girl.dress(g_,a,b,True,True)
+WIND=lambda t:1.0 if t<T1 else 1.8 if t<T2 else .5 if t<T3 else .15 if t<T5 else .7 if t<T6 else .25 if t<TBC else .8 if t<T7 else .8 if t<T8 else .7 if t<T10 else .4 if t<T11 else .9
+NOBLINK=lambda who,t:t<.55 or t>20.75 or 11.0<t<12.3 and who=='girl'
+SWS=.935; SWQ=lambda t:(lambda a:V3((PX,(SWL-SWS)*sin(a),SWZ-(SWL-SWS)*cos(a)-.95)))(rad(SWA(t)))
+ONSW=lambda t:t<T1-e_ or t>=T11-e_
+TRP=lambda t:V3((PX-.62,2.05+1.15*(1-sm(t,T5-.2,9.75)),0))            # where the tractor is
+SPG=lambda t:360*sm(t,12.52,13.22)                                    # her turn as a bride
+def place(who,t):
+    b=who=='boy'; sg=-1 if b else 1
+    if ONSW(t): return (((PX-1.32,-.30,0),42) if T11-e_<=t<T12-e_ else ((PX+.60,2.30,0),12)) if b else (tuple(SWQ(t)),0)
+    if t<T2-e_: z=ZB(t); k=sm(t,3.44,3.60); return (PX+sg*(.40+.10*k),.02,z+(.04*sin(t*5+sg))),-sg*(24-10*k)
+    if t<T3-e_: z=ZB(t); return ((PX-.40,.08,z),24+18*sm(t,4.45,4.75)) if b else ((PX+.44,.0,z),16-52*sm(t,4.50,4.80))
+    if t<7.38: k=sm(t,6.95,7.25); return ((PX-.46,.02,0),52-34*k-6*sm(t,5.0,5.4)) if b else ((PX+.42,.0,0),-52+34*k)
+    if t<T5-e_:
+        if b:
+            u=sm(t,7.38,7.90); v=min(1,max(0,(t-7.38)/.52)); return (lerp(PX-.46,PX,u),lerp(.02,-5.45,u),.5*u+2.6*v*(1-v)),18-18*u+16*sin((t-7.9)*2.2)*sm(t,7.95,8.2)
+        u=sm(t,7.50,8.00); v=min(1,max(0,(t-7.50)/.50)); k=sm(t,8.02,8.50); f=sm(t,8.34,8.50); return (lerp(PX+.42,PX+1.42,u)-.22*k-.25*f,lerp(0,-5.95,u)-.55*k-.35*f,2.0*v*(1-v)+.03*abs(sin(t*14))*sm(t,8.02,8.1)*(1-sm(t,8.45,8.5))),lerp(-18,-86,sm(t,7.7,8.0))-16*k+88*f
+    if t<T6-e_:
+        p=TRP(t)
+        if b: return (p.x-.04,p.y+.36,.91+.012*sin(t*60)),6*sin(t*2)
+        return (PX+.62,.32-.42*sm(t,9.4,9.9),0),-56+36*sm(t,9.95,10.25)
+    if t<T7-e_:
+        d=sm(t,TBC-.02,TBC+.35)
+        if b: return (PX-lerp(.50,.60,d),.02+.12*d,0),lerp(42,34,d)
+        return (PX+lerp(.48,.46,d),.02-.05*d,0),lerp(-38,-26,d)+SPG(t)
+    if t<T8-e_:
+        k=sm(t,T7,13.72); f=sm(t,14.42,14.58); j=.10*abs(sin((t-13.9)*9))*sm(t,13.8,13.9)*(1-sm(t,14.35,14.45))
+        if b: return (PX-lerp(.60,.92,k),lerp(.14,.55,k),j),lerp(34,46,k)-26*f
+        return (PX+lerp(.46,.52,k),-.03,0),lerp(-26,8,k)-10*f-10*bump(t,14.04,.10)
+    if t<T9-e_: j=.16*abs(sin((t-14.8)*pi/.3333))*(1-sm(t,15.6,15.8)); return (PX+sg*lerp(.62,.50,sm(t,15.4,15.8)),.02,j if b else j*.8),-sg*(26+10*sin(t*7))
+    if t<T10-e_: j=.07*abs(sin((t-.08)*pi/.6667))*sm(t,16.7,16.9); return (PX+sg*.50,.02,.03+j),-sg*(24+8*sin((t-.08)*pi/.6667))
+    return (PX+sg*.52,.04 if b else .0,0),(30 if b else -30+14*sin(t*3))
+# the swing: her legs go with it, he pushes her at the back
+def P0g(t):
+    a=SWA(t)/20; g=sin(tau*t/2.66667); return dict(sitp(.52),legL=(-84+6*a-10*g,-5,0),legR=(-84+6*a-10*g,5,0),kneL=(46+38*a+14*g if a>0 else 46+34*a,0,0),kneR=(40+36*a+14*g if a>0 else 40+30*a,0,0),armL=(-12,140,0),elbL=(-14,0,0),armR=(-12,-140,0),elbR=(-14,0,0),body=(-6-5*a,0,0),head=(-2-10*(1-min(1,max(0,(t-.1)/.5))) if t<2 else -4-2*0,4*sin(t*4.7),0))
+def P0b(t): p_=max(0,1-abs(((t-1.34)/2.66667+.5)%1-.5)*2.66667/.42); s_=sin(t*2); return dict(armL=(-46-44*p_,12,0),elbL=(-44+36*p_,0,0),armR=(-46-44*p_,-12,0),elbR=(-44+36*p_,0,0),body=(4+12*p_,0,2*s_),head=(-4,0,5*s_),legL=(-16*p_-2,4,0),kneL=(16*p_+3,0,0),legR=(14*p_+3,-4,0),kneR=(8,0,0))
+ov('girl',-1,T1-.003,.001,P0g); ov('boy',-1,T1-.003,.001,P0b)
+def P1(who):
+    b=who=='boy'; a=0 if b else 1.4
+    def fn(t):
+        f=sm(t,3.44,3.62); s_=sin(t*4.4+a); up_=dict(armR=(-10,-158,0),elbR=(-6,0,0),armL=(-14,42+8*s_,0),elbL=(-26,0,0)) if b else dict(armL=(-10,158,0),elbL=(-6,0,0),armR=(-14,-42-8*s_,0),elbR=(-26,0,0)); fl=dict(armL=(-16,122+14*sin(t*22),0),elbL=(-10,0,0),armR=(-16,-122-14*sin(t*22+1),0),elbR=(-10,0,0))
+        return dict(mixp(up_,fl,f),body=(-3,0,3*s_),head=(-14+22*f,0,(8 if b else -8)),legL=(-14+12*s_-30*f,7,0),legR=(8-12*s_-24*f,-7,0),kneL=(26+40*f,0,0),kneR=(18+44*f,0,0))
+    return fn
+ov('boy',T1-.002,T2-.003,.001,P1('boy')); ov('girl',T1-.002,T2-.003,.001,P1('girl'))
+def P2b(t): l=1-sm(t,T2+.1,4.2); s_=sin(t*2); u=sm(t,4.66,4.85); return dict(armR=(-128,-10,0),elbR=(-34,0,0),armL=(-8-30*u,10,0),elbL=(-20-20*u,0,0),body=(2,0,2*s_),head=(2-10*u,0,-6*u+3*s_),legL=(-20*l-3,4,0),legR=(16*l+4,-4,0),kneL=(34*l+2,0,0),kneR=(40*l+6,0,0))
+def P2g(t): l=1-sm(t,T2+.1,4.2); s_=sin(t*2.4); u=sm(t,4.62,4.82); return dict(mixp(dict(armR=(-74,-16+14*s_,0),elbR=(-16,0,0),armL=(-20,8,0),elbL=(-70,0,20),body=(12,0,4*s_),head=(14,0,-16*s_)),dict(armR=(-60,-30,0),elbR=(-20,0,0),armL=(-70,18,0),elbL=(-30,0,0),body=(0,0,0),head=(-16,0,4)),u),legL=(-18*l-3,4,0),legR=(16*l+4,-4,0),kneL=(34*l+2,0,0),kneR=(40*l+6,0,0))
+ov('boy',T2-.002,T3-.003,.001,P2b); ov('girl',T2-.002,T3-.003,.001,P2g)
+def P3b(t):
+    s_=sin(t*1.9); h=sm(t,5.78,5.96)*(1-sm(t,6.95,7.2)); j=HOP(t,7.38,7.90); st=sm(t,7.82,8.05); p=mixp(dict(armR=(-20,8,0),elbR=(-34,0,0),armL=(-10,10,0),elbL=(-20,0,0),head=(5,0,4+2*s_),body=(2,0,0)),dict(armR=(-52,14,0),elbR=(-40,0,0),armL=(-24,10,0),elbL=(-40,0,0),head=(9,0,5),body=(4,0,0)),h); p=mixp(p,dict(armL=(-16,96,0),elbL=(-14,0,0),armR=(-16,-96,0),elbR=(-14,0,0),head=(-4,0,0),body=(8,0,0)),j)
+    p=mixp(p,dict(armL=(-50,-10,0),elbL=(-86,0,52),armR=(-50,10,0),elbR=(-86,0,-52),head=(-8,0,10*sin(t*3.2)),body=(-4,0,3*s_)),st); q=dict(p,**STD); q['legL']=(-3-46*j,4,0); q['legR']=(4+30*j,-4,0); q['kneL']=(2+50*j,0,0); q['kneR']=(6+40*j,0,0); return q
+def P3g(t):
+    s_=sin(t*1.9+1); f_=sm(t,5.08,5.35)*(1-sm(t,5.66,5.84)); h=sm(t,5.70,5.88)*(1-sm(t,6.95,7.2)); j=HOP(t,7.50,8.0); w=sm(t,8.02,8.1)*(1-sm(t,8.30,8.38)); up_=sm(t,8.34,8.50); wk=walkp(t,20,2.6)
+    p=mixp(dict(armL=(-20,6,0),elbL=(-30,0,0),armR=(-20,-6,0),elbR=(-30,0,0),head=(-6,0,3*s_),body=(2,0,0)),dict(armL=(-70,8,0),elbL=(-14,0,0),armR=(-70,-8,0),elbR=(-14,0,0),head=(-8,0,0),body=(6,0,0)),f_); p=mixp(p,dict(armL=(-66,2,0),elbL=(-18,0,0),armR=(-28,-4,0),elbR=(-54,0,0),head=(-7+2*s_,0,4),body=(6,0,0)),h); p=mixp(p,dict(armL=(-20,92,0),elbL=(-10,0,0),armR=(-20,-92,0),elbR=(-10,0,0),head=(0,0,0),body=(6,0,0)),j)
+    p=mixp(p,dict(armR=(-86+8*sin(t*8),12,0),elbR=(-26,0,0),armL=(-22,20,0),elbL=(-60,0,0),head=(4,0,6*sin(t*6)),body=(10,0,0)),sm(t,7.92,8.06)); p=mixp(p,dict(armR=(-76,-26,0),elbR=(-14,0,0),armL=(-10,16,0),elbL=(-40,0,0),head=(0,0,0),body=(2,0,0)),up_); q=dict(p,**STD); q['legL']=(-3-46*j,4,0); q['legR']=(4+30*j,-4,0); q['kneL']=(2+50*j,0,0); q['kneR']=(6+40*j,0,0); return mixp(q,{k:v for k,v in wk.items() if k[:3] in('leg','kne')}|{k:v for k,v in q.items() if k[:3] not in('leg','kne')},w)
+ov('boy',T3-.002,T5-.003,.001,P3b); ov('girl',T3-.002,T5-.003,.001,P3g)
+def P5b(t): s_=sin(t*8); w=sm(t,9.85,10.0); return dict(sitp(.52),armL=(-58+6*s_,8,0),elbL=(-26,0,0),armR=(lerp(-58-6*s_,-20,w),lerp(-8,-128,w),0),elbR=(lerp(-26,-14+20*s_,w),0,0),body=(6,0,2*sin(t*3)),head=(-4,0,8*sin(t*2.2)+10*w))
+def P5g(t): s_=sin(t*3); f=sm(t,9.92,10.15); return dict(mixp(dict(armR=(-72+6*s_,14,0),elbR=(-24,0,0),armL=(-40,6,0),elbL=(-50,0,0),body=(12,0,4*s_),head=(2,0,16+6*s_)),dict(armR=(-54,-44,0),elbR=(-70,0,-20),armL=(-54,44,0),elbL=(-70,0,20),body=(-2,0,0),head=(-6,10,0)),f),**STD)
+ov('boy',T5-.002,T6-.003,.001,P5b); ov('girl',T5-.002,T6-.003,.001,P5g)
+def P6b(t): s_=sin(t*1.7); h=sm(t,10.9,11.35)*(1-sm(t,12.15,12.40)); d=sm(t,TBC-.02,TBC+.25); p=mixp(dict(armR=(-50,6,0),elbR=(-60,0,0),armL=(-14,8,0),elbL=(-30,0,0),body=(4,0,0),head=(6,0,3)),dict(armR=(-72,4+2*s_,0),elbR=(-12,0,0),armL=(-34,8,0),elbL=(-50,0,0),body=(6,0,0),head=(8+s_,0,6)),h); return dict(mixp(p,dict(armL=(-14,126+6*sin(t*9),0),elbL=(-20,0,0),armR=(-14,-116-6*sin(t*9),0),elbR=(-20,0,0),body=(-3,0,0),head=(-8,0,4)),d),**STD)
+def P6g(t): s_=sin(t*1.5+1); h=sm(t,11.0,11.5)*(1-sm(t,12.2,12.4)); d=sm(t,TBC,TBC+.25); return dict(mixp(dict(armL=(-16,6,0),elbL=(-48,0,30),armR=(-16,-6,0),elbR=(-48,0,-30),body=(2,0,0),head=(-3+9*h,3*h,2+s_)),dict(armL=(-22,86,0),elbL=(-20,0,0),armR=(-22,-86,0),elbR=(-20,0,0),body=(-2,0,0),head=(-8,0,0)),d),**STD)
+ov('boy',T6-.002,T7-.003,.001,P6b); ov('girl',T6-.002,T7-.003,.001,P6g)
+def P7b(t):
+    k=sm(t,T7,T7+.22); th1=lambda c:sm(t,c-.16,c-.05)*(1-sm(t,c,c+.10)); r_=max(th1(14.0),th1(14.30)); f=max(bump(t,14.04,.12),bump(t,14.34,.12)); p=dict(armR=(-20-120*r_-66*f,-10,0),elbR=(-30-40*r_+20*f,0,0),armL=(-30,40,0),elbL=(-20,0,0),body=(2-8*r_+16*f,0,0),head=(-6,0,4*sin(t*9)),legL=(-10*r_-14*f,5,0),kneL=(10,0,0),legR=(10,-5,0),kneR=(10,0,0)); q=dict(p,armL=(-26,118,0),armR=(-26,-118,0),elbL=(-60,0,0),elbR=(-60,0,0),body=(-8,0,0),head=(-4,0,0)); return mixp(P6b(T7),mixp(p,q,sm(t,14.46,14.60)),k)
+def P7g(t):
+    k=sm(t,T7,T7+.22); w=sm(t,14.38,14.50); f=sm(t,14.52,14.62); hit=max(bump(t,14.13,.10),bump(t,14.43,.08)); a=dict(armL=(-52,-8,0),elbL=(-84,0,54),armR=(-52,8,0),elbR=(-84,0,-54),body=(-3+8*hit,0,4*hit),head=(-6+14*hit,0,9)); b=dict(armR=(-168,-12,0),elbR=(-40,0,0),armL=(-40,20,0),elbL=(-20,0,0),body=(-10,0,0),head=(-4,0,0)); c=dict(armR=(-78,4,0),elbR=(-8,0,0),armL=(10,24,0),elbL=(-30,0,0),body=(16,0,0),head=(-4,0,0)); return mixp(P6g(T7),dict(mixp(mixp(a,b,w),c,f),**STD),k)
+ov('boy',T7-.002,T8-.003,.001,P7b); ov('girl',T7-.002,T8-.003,.001,P7g)
+def P8(who):
+    b=who=='boy'; a=0 if b else pi
+    def fn(t): s_=sin((t-14.8)*pi/.3333+a); u=sm(t,15.5,15.8); return dict(armL=(-20,132+24*s_,0),elbL=(-14,0,0),armR=(-20,-132+24*s_,0),elbR=(-14,0,0),body=(-4,0,7*s_),head=(-10-16*u,6*s_,0),legL=(-26*max(0,s_),7,0),kneL=(44*max(0,s_),0,0),legR=(-26*max(0,-s_),-7,0),kneR=(44*max(0,-s_),0,0))
+    return fn
+ov('boy',T8-.002,T9-.003,.001,P8('boy')); ov('girl',T8-.002,T9-.003,.001,P8('girl'))
+NBT=(16.67,17.14,17.45,17.79,18.20)                                   # the moments when a note block lands
+def P9b(t): s_=sin((t-.08)*pi/.6667); k=max(bump(t,q-.02,.14) for q in NBT); return mixp(P8('boy')(T9),dict(armR=(-28-14*k,-66-56*k,0),elbR=(-26,0,0),armL=(-28-14*k,66+56*k,0),elbL=(-26,0,0),body=(4-10*k,0,6*s_),head=(-4,0,8*s_),legL=(-14*max(0,s_),6,0),kneL=(26*max(0,s_)+4,0,0),legR=(-14*max(0,-s_),-6,0),kneR=(26*max(0,-s_)+4,0,0)),sm(t,16.4,16.7))
+def P9g(t): s_=sin((t-.08)*pi/.6667+.6); return mixp(P8('girl')(T9),dict(armL=(-24,96+22*s_,0),elbL=(-30,0,0),armR=(-24,-96+22*s_,0),elbR=(-30,0,0),body=(0,0,-7*s_),head=(-6,8*s_,0),legL=(-16*max(0,-s_),6,0),kneL=(28*max(0,-s_)+4,0,0),legR=(-16*max(0,s_),-6,0),kneR=(28*max(0,s_)+4,0,0)),sm(t,16.4,16.7))
+ov('boy',T9-.002,T10-.003,.001,P9b); ov('girl',T9-.002,T10-.003,.001,P9g)
+GTP=lambda t:dict(armR=(-34+16*sin(t*18.85),16,0),elbR=(-66,0,-28),armL=(-40,42,0),elbL=(-64,0,10),body=(2,0,2*sin(t*3)),head=(6,0,-8+4*sin(t*2.3)))
+def P10b(t): return dict(GTP(t),**STD)
+def P10g(t): s_=sin(t*2.6); r_=sm(t,19.36,19.6); return dict(mixp(dict(armR=(-46,-16,0),elbR=(-40,0,0),armL=(-20,8,0),elbL=(-60,0,24),body=(9,0,0),head=(20,0,-6+4*s_)),dict(armR=(-14,-126,0),elbR=(-12,0,0),armL=(-34,4,0),elbL=(-74,0,34),body=(-3,0,0),head=(-14,0,-8)),r_),**STD)
+ov('boy',T10-.002,T11-.003,.001,P10b); ov('girl',T10-.002,T11-.003,.001,P10g)
+def P11b(t): return mixp(dict(GTP(t),**STD),P0b(t-21.33333),1.0 if t>=T12-e_ else 0)
+ov('boy',T11-.002,DUR+1,.001,P11b); ov('girl',T11-.002,DUR+1,.001,lambda t:P0g(t-21.33333 if t>=T12-e_ else t))
+EG=empty('EG'); girl.root.parent=EG
+animate(); pitch(EG,lambda t:place('girl',t)[0],lambda t:SWA(t) if ONSW(t) else 0,lambda t:.95,-.5,DUR+.5); sparkle(girl,[(-1,DUR+1)])
+hold_cuts([a for a in bpy.data.actions if a not in oldp],HC_); print('INFO_mark3',round(time.time()-t00,1))
+# 5. MOVING THINGS
+oldm=set(bpy.data.actions); FRM=lambda a,b:[f/2 for f in range(int(a*60)-2,int(b*60)+3)]
+MOU=lambda t:SWQ(t)+V3((0,0,.95))+Matrix.Rotation(rad(SWA(t)),3,'X')@V3((0,-.30,.56))        # her mouth on the swing
+BEADW=V3((PX,0,0))+BEAD
+def LN(t):                                                            # the gold note of her laugh, in every world
+    if t<T1: k=sm(t,.12,.9); a=t*3.4; p=MOU(.12).lerp(V3((PX+.95*cos(a),-.3+.5*sin(a),3.0+.25*sin(t*4))),k); return p.lerp(BEADW+V3((0,-.5+1.5*sm(t,1.95,2.2),0)),sm(t,1.60,2.0))
+    if t<T2: w_=t-T1; return V3((PX+1.25*cos(w_*5+1),.1-.95*sin(w_*5+1),ZB(t)+2.0+.4*sin(w_*4)))
+    if t<T3: w_=t-T2; return V3((PX+1.05+.25*sin(w_*5),-.55+.2*cos(w_*4),1.95+.2*sin(w_*6)+ZB(t)))
+    if t<7.40: w_=t-T3; return V3((PX+1.35*cos(w_*2.6+.6),.15-1.1*sin(w_*2.6+.6),2.05+.25*sin(w_*3.4)))
+    if t<T5: u=sm(t,7.40,7.95); w_=t-7.4; return V3((PX+lerp(1.35*cos((7.4-T3)*2.6+.6),1.1*cos(w_*4),u),lerp(.1,-5.5,u)-.9*sin(w_*4)*u,2.3+.55*u+.2*sin(w_*5)))
+    if t<T6: w_=t-T5; return V3((PX+.35+.9*cos(w_*3.4),.3-.8*sin(w_*3.4),2.35+.3*sin(w_*4.4)))
+    if t<T7: w_=t-T6; q=sm(t,11.7,12.40); p=V3((PX+1.15*cos(w_*2.2+.4),.35+.45*sin(w_*2.2+.4),2.25+.15*sin(w_*3))); p=p.lerp(V3((PX+.22,-.52,1.02)),q); e=sm(t,TBC,TBC+.4); return p.lerp(V3((PX+1.5*cos((t-TBC)*5),1.2*sin((t-TBC)*5),2.5)),e)
+    if t<T8: w_=t-T7; return V3((PX+1.5*cos(w_*4.2),1.2*sin(w_*4.2),2.3+.3*sin(w_*5)))
+    if t<T9: w_=t-T8; return V3((PX+1.45*cos(w_*4.4+2.9),1.3*sin(w_*4.4+2.9),2.2-.6*sm(t,15.5,T9)))
+    if t<T10: w_=t-T9; return V3((PX+1.6*cos(w_*4.0+7.9),1.45*sin(w_*4.0+7.9),1.6+.9*sm(t,16.5,17.0)+.25*sin(w_*5)))
+    if t<T11: w_=t-T10; return V3((PX+1.4*cos(w_*3.6),.4+1.1*sin(w_*3.6),2.2+.3*sin(w_*5)))
+    if t<T12: u=sm(t,20.3,21.05); w_=t-T11; return V3((PX-1.5*cos(w_*4),-.3+.9*sin(w_*4),2.7+.3*sin(w_*5))).lerp(MOU(t)+V3((0,-.05,0)),u)
+    return MOU(t)
+NS_=.030
+for i_,(a,b) in enumerate(zip(CH,CH[1:])):
+    if i_<12: note33(LN,a if a else .10,b-HF,NS_,'waxglow',2.2,1,i_,(lambda t:max(.01,sm(t,.10,.35))) if i_==0 else (lambda t:max(.02,1-sm(t,20.85,21.08))) if i_==11 else None); movehalo(WD[i_] if i_ not in(3,4) else WS,LN,1.5,'#ffc850',(.5,.42,.62,.42,.40,.5,.5,.35,.30,.6,.25,.6)[i_],a if a else .15,min(b-HF,21.0))
+LL=nospec(lamp(WD[0],(0,0,0),'#ffc870',0,.3)); LL.data.animation_data_clear(); LL.animation_data_clear(); show(LL,-1,DUR+1)
+for f2 in range(-2,int(DUR*60)+4):
+    t=f2/60; LL.location=LN(t)+V3((0,-.35,0)); LL.keyframe_insert('location',frame=f2/2)
+    if f2%4==0: LL.data.energy=0 if t<.2 or t>20.95 else 14 if t<T2 else 40 if t<T3 else 24 if t<T5 else 12 if t<T6 else 24 if t<T7 else 8 if t<T9 else 30; LL.data.keyframe_insert('energy',frame=f2/2)
+RB=lambda f_,a,b,w_,th=.016,tail=.5,k=.42,hs=.8,c='#ffb43c':scent(f_,a,b,w_,th,tail,k,hs,36,c)
+def follow(a,b): return lambda u:LN(a+(b-a)*u)
+for a,b,w_,th in((.3,2.35,WD[0],.016),(T1+.05,3.7,WD[1],.018),(T2+.05,4.9,WD[2],.014),(T3+.05,7.3,WS,.014),(7.5,8.8,WM,.016),(T5+.1,10.4,WD[5],.016),(T6+.1,12.35,WD[6],.012),(TBC+.02,13.35,WD[6],.018),(T7+.02,14.7,WD[7],.016),(T9+.05,18.4,WD[9],.018),(T10+.1,20.1,WD[10],.014),(T11+.02,20.95,WD[11],.016)): RB(follow(a,b),a,b,w_,th)
+# 1: her laugh: more notes that fly out to the lens and up into the tree
+NC2=('waxglow','lampbox_pink','sunf')
+for i in range(10):
+    a0=.10+.085*i; a_=(i*2.4)%tau; d_=V3((1.5*cos(a_),-.6-.25*(i%3),.7+.9*abs(sin(a_)))); note33(lambda t,a0=a0,d_=d_,i=i:MOU(min(t,a0+.1))+d_*(1-(1-min(1,max(0,(t-a0)/1.5)))**2)+V3((.12*sin(t*5+i),0,.25*max(0,t-a0))),a0,min(T1-HF,a0+1.55),.021+.004*(i%3),NC2[i%3],1.7,i%2,i,lambda t,a0=a0:max(.01,min(1,(t-a0)/.18))*(1-sm(t,a0+1.15,a0+1.55)*.98))
+burst(.32,tuple(MOU(.3)),['#ffe27a','#ff9ac8','#ffffff'],70,1.7,.024,-.4,.9,2.2,3301)
+# 2: coming out of the bead, the balloons, popping
+PB=lambda t:V3((PX,.05,ZB(t)+2.34)); POP=lambda i:3.44+.019*((i*5)%14); bunch33(PB,T1,POP)
+umb33(lambda t:V3((PX,.02,ZB(t)+2.30+2.6*sm(t,T3,T3+.26))),T2,T3+.26,fold=T3)
+# 3: lantern in her hand, rain
+LT=inhand(girl,'R',T2,T3,88); glant(LT,.36,T2,T3-HF,5.0); HRg=handpos(girl,'R',FRM(T2,T3)); lnh=lambda t:V3(HRg.get(round(t*60)/2) or HRg[min(HRg,key=lambda q:abs(q-t*FPS))])+V3((0,-.05,-.20)); movehalo(WD[2],lnh,1.9,'#ffb040',.60,T2,T3-HF); LL2=nospec(lamp(WD[2],(0,0,0),'#ffb858',46,.3)); LL2.animation_data_clear(); show(LL2,T2,T3); [(setattr(LL2,'location',lnh(f/FPS)+V3((0,-.2,0))),LL2.keyframe_insert('location',frame=f)) for f in range(int(T2*FPS),int(T3*FPS)+1)]
+for i in range(3): stamp32(4.02+.30*i,PX+.44,0,'#8ab8ff',1.2,.7,.02)
+# 4: light from his heart
+HEA=(PX-.36,-.10,1.20); lightwave(WS,5.80,T5-HF,HEA); movehalo(WS,lambda t:(PX-.34,-.16,1.22),1.5,'#ffb0c8',.55,5.74,7.3,size=lambda t:sm(t,5.74,5.95)*(1-sm(t,7.1,7.3))*(1+.25*sin((t-5.8)*9.4))); burst(5.80,HEA,['#ffd0e0','#ffe0a0','#ffffff'],110,2.6,.022,-.1,.9,3.2,3341); stamp32(5.80,PX,0,'#ffb0d0',4.4,.75,.02,90,.06); burst(7.08,(PX,5.2,3.0),['#ffffff','#ffe6b0'],120,3,.035,.4,.9,2.8,3342)
+# 5: the glass, rings of light that look him over
+GH=loupe(7.62,8.50,72); GL0=tuple(mats([GH],[8.5*FPS])[8.5*FPS][GH].translation)
+sc_=ns(cubes([((.80*cos(i/64*tau),.80*sin(i/64*tau),0),(.05,.05,.03)) for i in range(64)],plainmat('scan33','#8affd0',5,fog=False),None,'scan')); show(sc_,7.96,8.72); anim(sc_,lambda t:((PX,-5.45,.55+1.0-1.0*cos((t-7.96)*8.3)),),7.96,8.72)
+burst(7.90,(PX,-5.45,.52),['#ffe08a','#ffffff'],90,1.9,.03,.4,.6,2.2,3351); stamp32(7.90,PX,-5.45,'#ffd86a',1.9,.45,.53)
+GLS=empty('gls'); R_g=ns(cubes([((q*cos(i/90*tau),q*sin(i/90*tau),0),(.075,.075,.07)) for i in range(90) for q in(1.0,1.07)],plainmat('gring','#ffc23c',.75,.3,False),None,'gls')); R_g.parent=GLS; GD_=disc33(1.0,34,'#ffe39a',1.5,'gdisc33'); GD_.parent=GLS; show(R_g,8.50,T5+.30); show(GD_,8.50,T5+.34)
+# 6: tractor, flowers instead of faults
+TR33=tractor33(TRP,T5,T6-HF); loupe(T5,9.98,72); bunch_=[]
+for i in range(16): a_=i*2.4; q=.05+.024*i; bunch_.append(((PX-.62+.62*sin(a_)*(.4+q),TRP(9.9).y-1.55+.30*cos(a_)*(.4+q)-.2,1.40+.012*i+.10*abs(sin(a_*2))),i))
+for k,c in enumerate(('#ff4a86','#ffffff','#ffd23a','#c06aff')):
+    it=[((p[0]+dx*.05,p[1],p[2]*.0+1.33+.05*(i%3)+dz*.05),(.05,)*3) for p,i in bunch_ if i%4==k for dx,dz in((0,0),(1,0),(-1,0),(0,1),(0,-1))]; o=ns(cubes(it,plainmat('tfl'+c,c,.5),None,'tfl')); show(o,9.62,T6-HF)
+burst(9.62,(PX-.1,TRP(9.7).y-1.6,1.45),['#ff4a86','#ffd23a','#ffffff','#7ae08a'],150,2.2,.045,1.4,.9,.9,3361); nospec(lamp(WD[5],(PX-.62,TRP(9.8).y-1.1,2.25),'#ffe2b8',34,.4)); smk_=[burst(T5+.06+.17*i,tuple(TRP(T5+.06+.17*i)+V3((-.04,-.5,2.05))),['#f0e6da','#cfc4ba'],26,.8,.07,-1.6,.8,.25,3362+i) for i in range(9)]
+for i in range(6): burst(T5+.05+.13*i,tuple(TRP(T5+.05+.13*i)+V3((-.8 if i%2 else .8,.7,.1))),['#e8b878','#c8925a'],40,1.3,.07,.4,.6,.25,3372+i)
+# the big wheel that rolls past the lens
+WHL=empty('whl33'); SW_={(a,b,x):v for (x,a,b),v in wheel33(1.5,1,.066).items()}; kid(noshadow(solo(SW_,.066,(-.033,-.033,-.033),.30,'whl33',T6-.21,T6+.21)),WHL)
+# 7: jewels, the big drum
+JW=empty('jwl'); o=ns(cubes([((0,0,0),(.07,.05,.07)),((0,0,-.08),(.045,.04,.09)),((0,0,.07),(.04,.04,.05))],plainmat('jwl','#ffe07a',3.2,fog=False),None,'jwl')); o.parent=JW; show(o,10.85,TBC); HB6=handpos(boy,'R',FRM(T6,TBC)); anim(JW,lambda t:(tuple(V3(HB6[min(HB6,key=lambda q:abs(q-t*FPS))])+V3((.02,-.05,.05))),(0,20*sin(t*6),40*t)),10.85,TBC,True); movehalo(WD[6],lambda t:tuple(JW_P(t)),.85,'#ffd86a',.6,10.85,TBC) if False else None
+for t_,c in((11.46,'#ffe08a'),(12.17,'#ffd0e0')): burst(t_,(PX+.24,-.26,1.24),[c,'#ffffff'],50,.7,.014,-.2,.8,3.4,int(t_*100))
+burst(TBC-.03,(PX+.05,-.05,1.0),['#ff3a7a','#ff8ab0','#ffd23a','#ffffff'],420,3.3,.075,1.6,1.1,1.1,3381); burst(TBC,(PX+.40,-.05,1.1),['#ffe28a','#ffffff'],240,2.0,.03,-.3,.8,3.4,3382); movehalo(WD[6],lambda t:(PX+.1,-.5,1.1),4.6,'#ffd070',.75,TBC-.05,TBC+.34,size=lambda t:max(.02,(t-TBC+.05)/.05 if t<TBC else 1-(t-TBC)/.34)); stamp32(TBC,PX,0,'#ffd24a',6.5,.6,.03,100,.07); stamp32(TBC+.08,PX,0,'#ff4a9a',5.6,.7,.03,100,.06)
+# 8: snow ring, snowballs
+stamp32(T7,PX,0,'#ffffff',9,.55,.05,110,.10); burst(T7,(PX,0,.2),['#ffffff','#d8ecff','#ffb0c8'],300,4.2,.07,.6,1.0,.9,3391)
+G7=V3((PX+.52,-.10,1.35)); ball(14.02,14.13,(PX-.62,.25,1.75),tuple(G7),.10); ball(14.32,14.43,(PX-.62,.25,1.75),tuple(G7+V3((-.1,0,-.35))),.08); SNB=empty('snb'); r3=random.Random(5); kid(noshadow(solo({(a,b,c):('snowr' if r3.random()<.75 else 'packed_snow') for a in range(-6,7) for b in range(-6,7) for c in range(-6,7) if 22<a*a+b*b+c*c<=40},.16,(-.08,)*3,.55,'snb',14.56,T8+.04)),SNB)
+# 9: clouds of colour on the drums
+for i,(t,x,y,z,R) in enumerate(HITS): burst(t,(x,y-.3 if y>5 else y,z),[HOLC[i%6],HOLC[(i+2)%6]],210,2.6,.10,.8,1.1,.55,3400+i)
+for i,(t_,x,y) in enumerate(((14.80,0,-.6),(14.84,-1.3,-.2),(14.86,1.3,-.2),(15.15,-1.9,1.2),(15.16,1.9,1.2),(15.36,-1.2,1.8),(15.38,1.3,1.8),(15.6,0,2.2))): burst(t_,(PX+x,y,1.0),[HOLC[i%6],HOLC[(i+1)%6],HOLC[(i+3)%6]],240,3.0,.085,-.15,1.0,.65,3410+i)
+RNG=ring33(1.35,2.75,lambda d,th:HOLC[int((d-1.35)/.24+((th*6+d*1.2)%1>.5))%6],.03,15.36,T9+.34,em=.75,grow_=.42,rot=lambda t:-900*max(0,t-15.45)**2)
+for f2 in range(int(T9*60)-1,int((T9+.34)*60)+2): u=sm(f2/60,T9,T9+.34); RNG.scale=(1+1.05*u,1+1.05*u,1-.9*u); RNG.location=(PX,0,-.02*u); RNG.keyframe_insert('scale',frame=f2/2); RNG.keyframe_insert('location',frame=f2/2)
+# 10: he builds the song from note blocks
+NBP=((-1.30,.55,'nblC'),(1.30,.55,'nblV'),(-.85,1.45,'nblP'),(.85,1.45,'nblk'),(0,1.85,'nblC'))
+for i,(t_,(x,y,b_)) in enumerate(zip(NBT,NBP)):
+    for lv,dt in((0,0),(1,.31)):
+        e=empty('nbl'); t2=t_+dt; b2=NBP[(i+lv*2)%5][2]; kid(solo({(0,0,0):b2},.52,(-.26,-.26,0),0,'nbl',t2-.16,T10-HF),e); anim(e,lambda t,x=x,y=y,t2=t2,lv=lv:((PX+x,y,.03+.52*lv+4.5*max(0,(t2-t)/.16)**1.5),(0,0,8*lv*(-1 if x<0 else 1)),((1.0+.22*bump(t,t2+.03,.10)),(1.0+.22*bump(t,t2+.03,.10)),(1.0-.26*bump(t,t2+.03,.10)))),t2-.16,T10-HF,True,True)
+        c=dict(nblC='#30d8ff',nblV='#b46aff',nblP='#ff5aa8',nblk='#ffc84a')[b2]; burst(t2,(PX+x,y,.1+.52*lv),[c,'#ffffff'],60,1.6,.03,.6,.5,3.0,3500+i*2+lv); stamp32(t2,PX+x,y,c,1.5,.5,.05)
+        for k in range(3): a0=t2+.02+.30*k; (note33(lambda t,x=x,y=y,a0=a0,lv=lv,k=k:V3((PX+x*(1+.25*(t-a0))+.16*sin(t*6+k),y,.62+.52*lv+1.9*(t-a0))),a0,min(T10-HF,a0+1.1),.024,('lampbox','lampbox_pink','waxglow')[(i+k)%3],1.9,(i+k)%2,k,lambda t,a0=a0:max(.02,min(1,(t-a0)/.12)*(1-sm(t,a0+.7,a0+1.1)))) if a0<T10-.1 else None)
+    for t_2,c in((17.14,'#ff4ad0'),(17.79,'#30d8ff')): stamp32(t_2,PX,0,c,5.4,.6,.05,110,.07) if i==0 else None
+# 11: guitar, the giant pen
+onbody(boy,guitar33(),.026,T10,T12-HF,(.05,-.27,.24),(-6,62,0))
+# 12: the strum, notes come home
+stamp32(T11,PX,0,'#ffc84a',8.5,.62,.05,120,.10); stamp32(T11+.07,PX,0,'#6a8aff',8,.66,.05,120,.08); burst(T11,(PX-.4,-.3,1.1),['#ffd86a','#ffffff','#8ab0ff'],160,2.4,.035,-.3,.8,3.0,3601)
+for i in range(16):
+    a_=i*2.399; p0=V3((PX+3.6*cos(a_),-1.2+1.6*sin(a_),2.6+1.4*sin(i*1.7))); a0=T11+.03*i; b0=20.86+.018*i; note33(lambda t,p0=p0,a0=a0,b0=b0,i=i:p0.lerp(MOU(t)+V3((.05*cos(i),-.06,.02)),sm(t,a0,b0)**1.4)+V3((.18*sin(t*6+i)*(1-sm(t,a0,b0)),0,.2*cos(t*5+i)*(1-sm(t,a0,b0)))),a0,b0,.022+.005*(i%3),NC2[i%3],2.0,i%2,i,lambda t,a0=a0,b0=b0:max(.02,min(1,(t-a0)/.12)*(1-sm(t,b0-.16,b0))))
+hold_cuts([a for a in bpy.data.actions if a not in oldm],HC_); print('INFO_mark4',round(time.time()-t00,1))
+# 6. CAMERA (looks to +y; right in the picture = +x)
+PASS=[(T1-.35,T1+.3),(7.0,8.0),(T5-.3,T5+.4),(21.0,99)]
+FC=(.03,-2.40,2.18); FL_=(0,-1.2,2.24)
+KEYS=[(-.4,W3(*FC),W3(*FL_),18.5,0,0),(0,W3(*FC),W3(*FL_),18.5,0,'line'),(.10,W3(.03,-2.45,2.17),W3(*FL_),18.5,0,'line'),
+ (.82,W3(-.45,-5.35,1.45),W3(.10,1.0,2.55),18.5,-4,'hit'),(1.55,W3(.20,-4.9,1.60),W3(.35,.8,2.65),18.5,2,'glide'),(1.98,W3(.62,-4.2,1.95),W3(.85,.7,2.75),18.5,3,'glide'),(T1-.02,W3(BEAD.x,.56,BEAD.z),W3(BEAD.x,3,BEAD.z),18.5,14,'rush'),(T1-HF,W3(BEAD.x,.59,BEAD.z),W3(BEAD.x,3,BEAD.z),18.5,15,'line'),
+ (T1,(0,-2.7,.50),(0,.3,1.85),18.5,15,'cut'),(T1+.03,(0,-2.75,.48),(0,.3,1.85),18.5,14,'line'),(2.86,(-.55,-4.9,.25),(0,1,2.35),18.5,-4,'hit'),(3.36,(.40,-4.3,.95),(0,1,2.05),18.5,2,'glide'),(3.56,(.25,-3.9,1.9),(0,.6,1.6),18.5,5,'glide'),(T2-HF,(0,-3.3,2.7),(0,0,1.2),18.5,10,'whip'),
+ (T2,(0,-3.3,2.7),(0,0,1.2),18.5,10,'cut'),(T2+.03,(0,-3.35,2.65),(0,0,1.2),18.5,9,'line'),(4.14,(.35,-4.6,.62),(.05,1.5,1.50),18.5,-3,'hit'),(4.60,(-.15,-4.0,.70),(0,1.2,1.42),18.5,1,'glide'),(4.68,(-.30,-3.95,.72),(0,1.2,1.42),18.5,1,'glide'),(T3+.04,(-2.35,-2.35,1.35),(0,.3,1.40),18.5,-9,'whip'),
+ (5.46,(1.15,-2.75,1.10),(0,.6,1.55),18.5,3,'whip'),(6.10,(.55,-2.45,1.22),(0,.6,1.52),18.5,1,'glide'),(6.56,(.10,-2.70,1.15),(0,1.0,1.75),18.5,-1,'glide'),(7.00,(-.10,-3.05,1.25),(0,1.5,1.95),18.5,0,'glide'),(7.12,W3(0,-3.45,1.40),W3(0,1.5,2.0),18.5,0,'line'),(T4,W3(0,-9.6,1.80),W3(0,-2,2.20),18.5,-2,'hit'),
+ (7.98,W3(-1.20,-9.1,1.05),W3(.40,-4.4,1.90),18.5,-5,'glide'),(8.40,W3(-.10,-8.75,1.15),W3(.58,-5.0,1.66),18.5,1,'glide'),(8.62,W3(.35,-8.6,1.35),W3(.66,-5.6,1.55),18.5,2,'glide'),(T5-HF,W3(.55,-8.5,1.45),W3(.70,-5.6,1.55),18.5,2,'line'),
+ (T5,W3(.40,-6.4,1.6),At(tuple(SUN5)),18.5,2,'cut'),(T5+.10,W3(.42,-6.3,1.5),At(tuple(SUN5+V3((-3,0,-4)))),18.5,2,'line'),(9.30,W3(.55,-3.75,.46),W3(-.05,1.5,2.05),18.5,-5,'hit'),(9.80,W3(.20,-3.35,1.05),W3(-.08,1.5,1.85),18.5,1,'glide'),(10.28,W3(-.15,-3.05,1.25),W3(-.05,1.5,1.75),18.5,2,'glide'),(T6-HF,W3(-.40,-3.0,1.25),W3(.0,1.5,1.7),18.5,-3,'glide'),
+ (T6,(-.22,-2.55,1.32),(0,.5,1.55),18.5,-3,'cut'),(T6+.05,(-.22,-2.55,1.32),(0,.5,1.55),18.5,-3,'line'),(11.10,(-.10,-2.28,1.34),(0,.5,1.55),18.5,-1,'glide'),(12.30,(.10,-1.98,1.38),(.02,.4,1.56),18.5,1,'glide'),(TBC-.03,(.10,-1.96,1.38),(.02,.4,1.56),18.5,1,'line'),(12.94,(-.45,-5.9,1.30),(0,1.5,2.75),18.5,-4,'hit'),(T7,(.45,-5.2,1.15),(0,1.5,2.35),18.5,3,'glide'),
+ (13.78,(-1.95,-3.6,.62),(.05,1,1.60),18.5,-9,'whip'),(14.28,(-.45,-3.75,.72),(.0,1,1.62),18.5,-2,'glide'),(14.56,(.30,-3.6,1.0),(.02,1,1.60),18.5,2,'glide'),(T8-HF,(.38,-3.5,1.12),(.05,1,1.58),18.5,2,'line'),
+ (T8,(.0,-3.5,1.15),(0,1,1.60),18.5,2,'cut'),(T8+.04,(0,-3.55,1.15),(0,1,1.62),18.5,2,'line'),(15.18,(-.25,-5.1,1.0),(0,3,2.85),18.5,-4,'hit'),(15.46,(.1,-4.6,1.6),(0,2.4,2.3),18.5,2,'glide'),(T9-HF,(0,-.52,6.6),(0,-.09,0),18.5,-10,'whip'),
+ (T9,(0,-.52,6.6),(0,-.09,0),18.5,-10,'cut'),(T9+.04,(0,-.52,6.65),(0,-.09,0),18.5,-9,'line'),(16.46,(0,-.52,7.5),(0,-.08,0),18.5,4,'glide'),(16.92,(-1.15,-4.9,.70),(0,1.6,1.95),18.5,-6,'whip'),(17.50,(1.05,-4.8,.85),(0,1.8,2.15),18.5,2,'glide'),(17.98,(.10,-6.3,1.05),(0,3,3.25),18.5,-3,'hit'),(18.36,(-.35,-5.3,1.25),(0,2.4,2.8),18.5,1,'glide'),(T10-HF,(-.40,-4.9,1.35),(0,2,2.5),18.5,2,'line'),
+ (T10,(.15,-3.2,4.3),(0,.35,.35),18.5,-3,'cut'),(T10+.05,(.15,-3.22,4.28),(0,.35,.35),18.5,-3,'line'),(19.14,(-.20,-3.5,3.6),(0,.45,.55),18.5,2,'glide'),(19.50,(-.65,-4.7,.80),(0,1.6,2.05),18.5,-4,'hit'),(20.00,(.40,-4.3,.95),(0,1.6,1.95),18.5,1,'glide'),(T11,(.42,-4.4,1.05),(0,1.5,2.05),18.5,1,'line'),
+ (20.58,W3(-.45,-5.0,1.45),W3(-.10,1,2.55),18.5,-4,'hit'),(21.10,W3(-.10,-4.35,1.75),W3(-.05,.2,2.40),18.5,0,'glide'),(DUR-.03,W3(.03,-2.44,2.17),W3(*FL_),18.5,0,'whip'),(DUR,W3(*FC),W3(*FL_),18.5,0,'line'),(DUR+.4,W3(*FC),W3(*FL_),18.5,0,'line')]
+fly(KEYS,shakes=((T1+.02,.03),(3.46,.02),(T2+.05,.03),(4.68,.012),(5.82,.012),(7.92,.02),(9.30,.012),(T6+.02,.04),(TBC,.05),(T7+.02,.02),(14.13,.012),(T8,.05),(15.16,.03),(15.37,.03),(17.14,.02),(17.79,.035),(18.20,.015),(T10+.02,.02),(T11,.03)))
+rain33(WD[2],4.66,T3,T3+.34)
+_b=set(bpy.data.actions)
+pageturn(T10)
+lensring(T1,('#ffffff','#1f4fd0','#0c2a80'),.42,.24,3.0)
+lensob(WHL,lambda t:(lambda s_:((-2.9*s_,-.05,.95),-math.degrees(-2.9*s_/1.5)*1.0,.95))((t-T6)/.21),T6-.21,T6+.21)
+P_s=lambda t:(PX+.62,-.62,1.55)                                       # her throwing hand
+def snb(t): u=min(1,max(0,(t-14.58)/(T8-.02-14.58))); a=scr(P_s(t),t); d_=lerp(a[2],.95,u**.7); k=1-u; return ((a[0]*d_*k,a[1]*d_*k+.35*d_*u*(1-u),d_),420*u,lerp(.085,1.15,u**2.4))
+lensob(SNB,snb,14.56,T8+.04)
+RG=lambda t:lerp(.13,1.24,min(1,max(0,(t-8.50)/(T5-.03-8.50)))**1.9) if t<T5 else lerp(1.24,SUNR/196,1-(1-min(1,(t-T5)/.34))**2.6)
+def gls(t):
+    if t<T5: u=min(1,max(0,(t-8.50)/(T5-.03-8.50))); w_=u**1.9; p=scr(GL0,t); c_=1-sm(u,.1,.8); return ((p[0]*.9*c_,p[1]*.9*c_,.9),0,.9*RG(t))
+    u=min(1,(t-T5)/.34); w_=1-(1-u)**2.6; p=scr(SUN5,t); return ((p[0]*.9*w_,p[1]*.9*w_,.9),0,.9*RG(t))
+lensob(GLS,gls,8.50,T5+.34); show(R_g,8.50,T5+.30); show(GD_,8.50,T5+.34)
+m_=GD_.data.materials[0]; emkey(m_,[(8.50,.9),(8.62,1.4),(T5-.04,1.5),(T5+.34,1.5)])
+hold_cuts([a for a in bpy.data.actions if a not in _b],[]); veil(T1,'#ff8cbe',1.5,.04,.13,.95); veil(T2,'#fff2f4',1.5,.11,.13,.97); veil(T8,'#ffffff',1.7,.03,.07,.97); veil(T12,'#ffe6a0',4.5,.07,.08,.80)
+cover(T2,('#ffffff','#ffe3ec','#f4d6ea'),half=.20,way=90,edge='#ffffff',cell=.09,d=.95,em=.9,H=2.6,seed=8)
+calm_rim(); print('INFO_mark5',round(time.time()-t00,1))
+# 7. WORDS. fr_ = share of the picture's width that the word fills
+LY=[l.upper().replace(',','').split() for l in open('lyrics.txt')]
+NOW=dict(ent='none',gap=0)
+# 1 the swing
+r_=LINE(Z(0,(0,.28)),99,1.50,.90,0,.60,5.1,.88,ent='drop',front='gd:ruby',back='white',em=1.15); hung(r_,.28,1.50,6.6,'#e8c070',.5,.016)
+FL(Z(0,(1,.72)),1.62,1.00,-.64,.70,.10,ent='rise',front='white',back='curt',em=1.1)
+r_=LINE(Z(0,(2,1.20)),99,2.02,1.60,-.02,.54,4.5,.78,ent='pop',front='gd:ice',back='navy_wool',em=1.35); hung(r_,1.20,2.02,6.6,'#e8c070',.5,.014)
+LINE(Z(0,(3,1.64),(4,1.95)),99,T1-HF,2.10,.06,-.58,2.05,.74,ent='pop',front='white',back='navy_wool',em=1.2)
+# 2 the balloons
+LINE(Z(1,(0,2.50)),99,3.20,2.90,0,-.62,3.6,.74,ent='rise',front='white',back='curt',em=1.2)
+r_=LINE(Z(1,(1,2.92)),99,3.62,3.20,0,.60,4.6,.50,ent='pop',front='gd:gold',back='curt',em=1.3); lifted(r_,2.92,3.62,('#ff4a86','#4ac8ff','#ffd23a','#b06aff'),.17,.30)
+r_=LINE(Z(1,(2,3.20)),99,T2-HF,3.42,0,-.60,2.6,.88,ent='pop',front='gd:ruby',back='white',em=1.25)
+# 3 the pond
+r_=LINE(Z(1,(3,3.86)),99,4.52,4.30,-.60,.34,5.2,.27,ent='pop',front='gd:gold',back='navy_wool',em=1.5)
+LINE(Z(1,(4,4.10)),99,4.88,4.50,0,.66,4.4,.76,ent='drop',front='gd:ice',back='navy_wool',em=1.3)
+FL(Z(1,(5,4.34),(6,4.63)),T3-HF,4.58,-.66,.70,-.05,ent='pop',front='white',back='navy_wool',em=1.2)
+# 4 the mirror palace
+LINE(Z(2,(0,5.02)),99,5.86,5.44,0,.66,3.3,.84,ent='flip',front='gd:gold',back='mahog',em=1.2)
+LINE(Z(2,(1,5.80)),99,6.62,6.10,0,.70,3.1,.74,ent='pop',front='gd:ruby',back='white',em=1.35)
+FL(Z(2,(2,6.20),(3,6.37)),6.98,6.46,-.66,.72,ent='rise',front='white',back='curt',em=1.1)
+LINE(Z(2,(4,6.72)),99,T4+.36,7.00,0,.80,4.3,.62,ent='pop',front='gd:gold',back='mahog',em=1.5); LINE(Z(2,(5,7.08)),99,T4+.36,7.00,0,.52,4.3,.76,ent='pop',front='gd:gold',back='mahog',em=1.5)
+ROW(Z(2,(6,7.34),(7,7.48)),7.88,1.75,(PX,-6.10,.72),ent='pop',front='white',back='curt',em=1.3)
+# 5 the museum
+LINE(Z(3,(0,7.69),(1,7.86)),99,8.40,8.02,-.06,.76,4.9,.74,ent='pop',em=1.3,**GD)
+LINE(Z(3,(2,8.11),(3,8.31)),99,T5-HF,8.42,-.04,.58,3.9,.60,ent='pop',front='white',back='emwB',em=1.2)
+GLW=empty('glw'); GLW.parent=GLS
+for f2 in range(int(8.5*60)-1,int((T5+.34)*60)+2): GLW.scale=(min(1,.47/(.70*max(.05,RG(f2/60)))),)*3; GLW.keyframe_insert('scale',frame=f2/2)
+for w_ in (FX(LY[3][4],8.55,99,T5+.26,.058,(0,.27,.07),(-90,0,0),ent='pop',front='emwB',back='gilt',em=.12),FX(LY[3][5],8.79,99,T5+.26,.058,(0,-.28,.07),(-90,0,0),ent='pop',front='emwB',back='gilt',em=.12)): w_.e.parent=GLW
+# 6 the farm
+RF=empty('roofe'); anim(RF,lambda t:(tuple(TRP(t)),),T5-.1,T6+.1); r_=FX(LY[3][6],8.97,99,T6-HF,.085,(PX-.62,TRP(9.9).y-.62,3.16),(0,0,0),ent='pop',front='gd:gold',back='mahog',em=1.6); stick(r_,RF,9.9)
+FL(Z(3,(7,9.38)),10.02,9.74,-.62,.62,.05,ent='rise',front='white',back='curt',em=1.2)
+FL(Z(3,(8,9.70),(9,9.97)),T6-HF,10.16,-.74,.74,ent='rise',front='gd:gold',back='mahog',em=1.2)
+# 7 the terrace
+r_=LINE(Z(4,(0,10.68),(1,11.10)),99,12.28,11.20,0,.70,3.0,.82,ent='pop',front='white',back='mahog',em=1.15)
+LINE(Z(4,(2,11.46),(3,12.17)),99,TBC-HF,11.90,0,-.64,1.45,.78,ent='rise',front='gd:gold',back='mahog',em=1.2)
+r_=LINE(Z(4,(4,12.50)),99,T7+.06,13.10,0,.66,6.0,.84,ent='pop',front='gd:gold',back='curt',em=1.7)
+FL(Z(4,(5,13.02),(6,13.28)),T7+.24,13.30,-.66,.80,ent='rise',front='white',back='curt',em=1.3)
+# 8 the snow
+r_=LINE(Z(5,(0,13.46),(1,13.75)),99,14.12,13.86,0,.68,4.4,.80,ent='pop',front='gd:ruby',back='white',em=1.15)
+LINE(Z(5,(2,14.10)),99,T8-HF,14.36,0,.64,3.8,.74,ent='drop',front='gd:ice',back='navy_wool',em=1.3)
+# 9 Holi
+FL(Z(5,(3,14.84)),15.42,14.98,-.64,.36,ent='pop',front='gd:violet',back='navy_wool',em=1.2)
+LINE(Z(5,(4,15.15)),99,15.80,15.42,0,.60,5.0,.84,ent='pop',front=['gd:ruby','gd:gold','gd:ice','gd:violet'],back='white',em=1.4)
+ROW(Z(5,(5,15.70),(6,15.92)),16.36,3.7,(PX,1.95,.16),rot=(-90,0,0),ent='pop',front='gd:ruby',back='navy_wool',em=1.3)
+# 10 the record
+ROW(Z(6,(0,15.98),(1,16.39)),16.86,3.6,(PX,-2.20,.16),rot=(-90,0,0),ent='pop',front='gd:gold',back='nightcarv',em=1.7)
+LINE(Z(6,(2,16.76)),99,17.72,17.20,0,.70,4.9,.80,ent='pop',front='gd:rose',back='nightcarv',em=1.8); FL(Z(6,(3,17.47)),18.0,17.64,-.62,.28,zf=.06,ent='pop',front='gd:ice',back='nightcarv',em=1.6)
+LINE(Z(6,(4,17.77)),99,T10-HF,18.24,-.02,.60,6.2,.80,ent='pop',front='gd:gold',back='curt',em=1.9)
+FL(Z(6,(5,18.20),(6,18.45)),T10-HF,18.36,-.66,.76,zf=.06,ent='rise',front='white',back='nightcarv',em=1.6)
+# 11 the notebook
+ROW(Z(7,(0,18.72),(1,19.06)),19.56,2.5,(PX-.10,-1.12,.09),rot=(-90,0,0),ent='pop',front='inkD',back='inkB',em=.12)
+LK=LINE(Z(7,(2,19.40)),99,T11+.06,19.80,0,.60,4.6,.80,ent='pop',front='inkD',back='inkB',em=.12)
+FL(Z(7,(3,20.14)),20.62,20.24,-.66,.42,ent='rise',front='gd:gold',back='navy_wool',em=1.3)
+# 12 the swing at night
+r_=LINE(Z(7,(4,20.55)),99,21.18,20.80,0,.62,4.9,.80,ent='pop',front='gd:gold',back='mahog',em=1.8); hung(r_,20.55,21.18,6.6,'#e8c070',.6,.014)
+LINE(Z(7,(5,20.90),(6,21.08)),99,DUR+1,21.06,.02,-.62,1.95,.66,ent='pop',front='white',back='curt',em=1.4)
+# the giant pen follows the ink
+def nib(t):
+    if t<19.36: u=min(1,max(0,(t-18.62)/.60)); return V3((PX+lerp(-1.5,1.5,u),-1.20+.14*sin(t*34),.10))
+    w_=LK[0]; M=TR(*w_.loc)@w_.rot.to_4x4(); hw=wid(w_.text)*w_.vs/2; u=min(1,max(0,(t-19.38)/.42)); p=M@V3((lerp(-hw,hw,u),-.12,3.4*w_.vs*sin(t*30))); return p+V3((1.6,1,2.4))*sm(t,19.82,20.12)*1.0
+pen33(lambda t:nib(t),T10+.02,T11+.02)
+# "the name": the maker's name on the label of the record, then the big neon sign over the city
+LB_=empty('lbl'); anim(LB_,lambda t:((PX,0,.0),(0,0,flatang(max(T9,min(t,16.6)))),1),T9-.05,16.9,True)
+neontag(MARK,.25,'#ffd24a','#ff4ad0',(PX+2.5,13.0,10.6),T9,T10-HF); halo(WD[9],[((PX+2.5,12.6,10.6),9)],'#ffb84a',.42,1.6,.05)
+snapcuts(CH[1:]+[MUS0,TBC]); hold_cuts([o.animation_data.action for o in bpy.data.objects if (o.name.startswith(('boy','girl','gls','glw')) or o in (cam,cam.parent)) and o.animation_data and o.animation_data.action],[T5,T9]); swaying(); check_words(); finish_film()

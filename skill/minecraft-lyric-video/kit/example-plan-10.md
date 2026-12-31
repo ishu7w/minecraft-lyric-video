@@ -1,0 +1,12 @@
+# I Think They Call This Love (Matthew Ifield) - 35.2 s = song 87.3 -> 122.5 (second chorus + repeat), loops
+(The song's words are not included: capital words like LANAB are filler of the same length, so sizes and times stay true.)
+105 bpm grid .5715, bars .93 3.22 5.5 7.79 10.07 12.36 14.64 16.93 19.22 21.5 23.79 26.07 28.36 30.65 32.93 35.22; drums 13.26 18.41 19.55 21.83 22.96 26.96 29.86 33.83
+Story: a shy boy on a flying bed dreams of a girl; his touch wakes her from stone; one milkshake is enough; he plays the fool and falls; no book can tell him what this feeling is, until the last one opens: love. At dawn the bed has two people in it.
+| time | set | act | clothes | words | in -> out |
+|0-5.7|flying bed over a land that is her sleeping face (lakes = eyes, hair = forest with flowers)|leans over the edge, reaches down, the lakes open|striped pyjamas, night cap|BAMA .70 SAT 2.36 I 2.74 KAKAK 3.14 BA MA 3.66 BAHA 4.48 DALA 4.96|out of the light in one lake -> into the other lake's pupil|
+|5.7-10.07|stone garden, all grey|he walks up, fingertips meet, colour runs over everything, a rose|coat and scarf / statue -> spring dress|SAT I 5.84 LASA 6.52 PAP MA 7.02 BAHA 7.9 PABAM 8.46 RAB 9.55|out of her stone eye -> into the red rose|
+|10.07-14.63|tiny 50s diner, the only light in a desert at night. the name = the neon on its roof|one milkshake, two straws|leather jacket / polka dots|LABAHAP 10.3 LAPABARAP 10.97 TAKAK 11.68 LA 12.2 YAMAL 12.65 BALALA 13.15|out of the cherry; YAHA CLOSE; out through the window; the view turns out to be the picture on a card|
+|14.63-19.2|top of a card tower over a card kingdom|juggles hearts, she laughs, he slips and falls|jester / queen of hearts|BAR 14.86 BAK 16.34 KAM 16.74 HASA 17.33 PA A 17.83 YAPA 18.48, all on cards|out of the card in his hand -> falls after him into a red card back|
+|19.2-22.93|round tower of books|lands in books, one hits his head, she gives him the last small one|waistcoat, glasses / cardigan, glasses|RAB I 19.5 YAMA 20.0 RAPA 20.7 SAYA 21.32 RALA 21.98|out of a red book -> into the open page|
+|22.93-29.8|pop-up book on a giant desk|paper town folds up, they waltz|cream dinner jacket / pink prom dress|HAB I 23.0 LARAL 23.64 YABA 24.68 TAMA 25.3 KAPA 26.48 NAYA 27.05|out of the page -> through the O into the paper sun|
+|29.8-35.2|flying bed at sunrise|side by side, she leans on him|warm knits|I 30.14 LARAL 30.6 YABA 31.55 TAMA 32.17 KAPA 33.18 NAYA 33.92|out of the sun; YAHA CLOSE; -> into the lake (= start)|
